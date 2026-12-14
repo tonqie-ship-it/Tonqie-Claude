@@ -46,7 +46,7 @@
     #root .ring circle { fill: none; stroke: #fff; stroke-width: 8; stroke-dasharray: 22 18; filter: drop-shadow(0 0 8px rgba(255,255,255,0.8)); }
 
     /* ---------- CTA ---------- */
-    #root .card { position: absolute; left: 120px; top: 320px; width: 560px; height: 150px; background: rgba(255,255,255,0.96); border-radius: 22px; display: flex; align-items: center; gap: 18px; padding: 0 22px;
+    #root .card { position: absolute; left: 120px; top: 320px; width: 700px; height: 150px; background: rgba(255,255,255,0.96); border-radius: 22px; display: flex; align-items: center; gap: 18px; padding: 0 22px;
       box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
     #root .card .bag { width: 96px; height: 96px; border-radius: 18px; background: #ffd400; display: flex; align-items: center; justify-content: center; flex: none; }
     #root .card .bag svg { width: 60px; height: 60px; }
@@ -57,6 +57,18 @@
       box-shadow: 0 0 34px rgba(255,212,0,0.6), 0 10px 24px rgba(0,0,0,0.35); }
     #root .arrow { position: absolute; left: 150px; top: 1010px; width: 120px; height: 200px; }
     #root .arrow path { fill: #ffd400; filter: drop-shadow(0 0 10px rgba(255,212,0,0.8)); }
+    /* ---------- consideration + BOFU ---------- */
+    #root .sp-h { position: absolute; left: 120px; top: 700px; }
+    #root .sp-h b { display: inline-block; font-weight: 900; font-size: 44px; color: #111; background: #3fd0ff; padding: 10px 24px; border-radius: 12px; }
+    #root .sp-row { position: absolute; left: 120px; width: 640px; height: 92px; display: flex; align-items: center; gap: 20px; padding: 0 26px 0 14px;
+      background: rgba(12,12,14,0.8); border: 2px solid rgba(63,208,255,0.55); border-radius: 22px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    #root .sp-row .ic { width: 64px; height: 64px; border-radius: 50%; background: #3fd0ff; display: flex; align-items: center; justify-content: center; flex: none; }
+    #root .sp-row .ic svg { width: 38px; height: 38px; }
+    #root .sp-b { font-weight: 900; font-size: 40px; color: #fff; line-height: 1; }
+    #root .sp-s { font-weight: 700; font-size: 28px; color: #bdf1ff; line-height: 1.25; }
+    #root .pf { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pf b { display: inline-block; font-weight: 900; font-size: 46px; color: #111; background: #fff; padding: 14px 30px; border-radius: 40px; box-shadow: 0 0 30px rgba(255,212,0,0.55), 0 10px 24px rgba(0,0,0,0.35); }
+    #root #pf2 b { background: #ffd400; }
   </style>
 
   <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
@@ -113,20 +125,25 @@
       <div id="ch7" class="chip" style="top: 910px"><div class="ic ok"><svg viewBox="0 0 32 32"><path d="M6 17 L13 24 L26 8" fill="none" stroke="#0b0b0d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>BAWAH TUDUNG</span></div>
     </div>
 
-    <!-- 7. klip kepit + pakai di tepi -->
-    <div id="o-kepit" class="ov clip" data-start="26.5" data-duration="1.25" data-track-index="0">
-      <svg class="ring" viewBox="0 0 1080 1920"><circle id="ring-c" cx="860" cy="1280" r="200" /></svg>
-      <div id="kp-pill" class="pill dark" style="top: 760px"><b>ADA KLIP KEPIT</b></div>
+    <!-- 7. CONSIDERATION: spesifikasi (bahagian tanpa suara) -->
+    <div id="o-spec" class="ov clip" data-start="25.97" data-duration="4.3" data-track-index="0">
+      <div id="sp-h" class="sp-h"><b>KENAPA PILIH KIPAS NI?</b></div>
+      <div id="sp1" class="sp-row" style="top: 800px"><div class="ic"><svg viewBox="0 0 32 32"><path d="M18 2 L6 18 H15 L13 30 L26 12 H17 Z" fill="#0b0b0d"/></svg></div><div><div class="sp-b">7000 RPM</div><div class="sp-s">3 tahap kelajuan</div></div></div>
+      <div id="sp2" class="sp-row" style="top: 908px"><div class="ic"><svg viewBox="0 0 32 32"><rect x="3" y="9" width="23" height="14" rx="3" fill="none" stroke="#0b0b0d" stroke-width="3"/><rect x="27" y="13" width="3" height="6" fill="#0b0b0d"/><rect x="7" y="13" width="12" height="6" fill="#0b0b0d"/></svg></div><div><div class="sp-b">2000mAh</div><div class="sp-s">tahan sehingga 9 jam</div></div></div>
+      <div id="sp3" class="sp-row" style="top: 1016px"><div class="ic"><svg viewBox="0 0 32 32"><path d="M4 12 H10 L17 6 V26 L10 20 H4 Z" fill="#0b0b0d"/><path d="M21 12 L28 20 M28 12 L21 20" stroke="#0b0b0d" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="sp-b">&#8804;30dB</div><div class="sp-s">senyap, tak bising</div></div></div>
+      <div id="sp4" class="sp-row" style="top: 1124px"><div class="ic"><svg viewBox="0 0 32 32"><path d="M27 4 C14 6 7 14 6 26 L9 26 C10 18 15 12 22 9 C17 13 13 18 11 24 C20 22 26 15 27 4 Z" fill="#0b0b0d"/></svg></div><div><div class="sp-b">90g</div><div class="sp-s">ringan, klip di mana-mana</div></div></div>
     </div>
-    <div id="o-tepi" class="ov clip" data-start="28.25" data-duration="3.3" data-track-index="0">
-      <div id="tp-pill" class="pill dark" style="top: 760px"><b>BOLEH PAKAI DI TEPI</b></div>
+    <!-- 8. BOFU: bukti sosial -->
+    <div id="o-proof" class="ov clip" data-start="30.27" data-duration="1.35" data-track-index="0">
+      <div id="pf1" class="pf" style="top: 820px"><b>&#11088; 96.3% REVIEW POSITIF</b></div>
+      <div id="pf2" class="pf" style="top: 930px"><b>1.2K+ CREATOR CADANG</b></div>
     </div>
 
-    <!-- 8. CTA -->
+    <!-- 9. CTA -->
     <div id="o-cta" class="ov clip" data-start="31.66" data-duration="3.66" data-track-index="0">
       <div id="cta-card" class="card">
         <div class="bag"><svg viewBox="0 0 60 60"><path d="M10 20 H50 L46 54 H14 Z" fill="#111"/><path d="M21 20 V14 A9 9 0 0 1 39 14 V20" fill="none" stroke="#111" stroke-width="5"/></svg></div>
-        <div><div class="t1">KIPAS GANTUNG</div><div class="t2">AIR COOLING &#183; PROMO</div></div>
+        <div><div class="t1">AECOOLY AERO FAN</div><div class="t2">FLASH SALE &#183; FREE SHIPPING</div></div>
       </div>
       <svg id="cta-arrow" class="arrow" viewBox="0 0 120 200"><path d="M40 0 H80 V120 H118 L60 198 L2 120 H40 Z" /></svg>
       <div id="cta-badge" class="badge"><b>SERIUS TAK MENYESAL!</b></div>
@@ -169,15 +186,18 @@
     chip("#ch6", 21.06); chip("#ch7", 23.5);
     tl.to(["#ch6", "#ch7"], { x: -60, opacity: 0, duration: 0.14, ease: "power2.in" }, 25.8);
 
-    // 7. kepit + tepi
-    tl.fromTo("#ring-c", { scale: 0.4, opacity: 0, rotation: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, rotation: 40, duration: 0.35, ease: "back.out(1.5)" }, 26.55);
-    tl.to("#ring-c", { rotation: 110, duration: 0.85, ease: "none" }, 26.9);
-    tl.fromTo("#kp-pill", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "expo.out" }, 26.6);
-    tl.to(["#ring-c", "#kp-pill"], { opacity: 0, duration: 0.12 }, 27.62);
-    tl.fromTo("#tp-pill", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "expo.out" }, 28.3);
-    tl.to("#tp-pill", { opacity: 0, duration: 0.12 }, 31.4);
+    // 7. consideration: spec rows accumulate, one per beat
+    tl.fromTo("#sp-h", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 26.0);
+    [["#sp1", 26.15], ["#sp2", 26.95], ["#sp3", 27.75], ["#sp4", 28.55]].forEach(([id, t]) =>
+      tl.fromTo(id, { x: -90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.32, ease: "expo.out" }, t));
+    tl.to(["#sp-h", "#sp1", "#sp2", "#sp3", "#sp4"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 30.1);
 
-    // 8. CTA
+    // 8. BOFU: social proof
+    tl.fromTo("#pf1", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)" }, 30.3);
+    tl.fromTo("#pf2", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2)" }, 30.42);
+    tl.to(["#pf1", "#pf2"], { opacity: 0, duration: 0.12 }, 31.48);
+
+    // 9. CTA
     tl.fromTo("#cta-card", { x: -520, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 31.7);
     tl.fromTo("#cta-arrow", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 32.52);
     tl.to("#cta-arrow", { y: 26, duration: 0.25, ease: "power1.inOut", yoyo: true, repeat: 5 }, 32.82);
