@@ -1,42 +1,68 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
-    .stk { position: absolute; left: 120px; width: 768px; text-align: center; }
-    .stk.lo { width: 660px; }
-    .word { display: inline-block; }
-    .out { color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; }
-    .chip { display: inline-block; padding: 18px 34px; border-radius: 999px; font-weight: 900; font-size: 46px;
-             letter-spacing: .01em; box-shadow: 0 10px 0 rgba(0,0,0,.28); }
+    .ab { position: absolute; }
+    .lbl { position: absolute; background: #fff; color: #0b0b0b; font-weight: 800; font-size: 34px; letter-spacing: .03em;
+            padding: 6px 16px 5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+    .big { color: #fff; font-weight: 900; letter-spacing: -.01em; line-height: .98; text-transform: uppercase;
+            text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+    .blu { color: #5BB6FF; -webkit-text-stroke: 2px #0a2c6e; paint-order: stroke fill;
+            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 22px rgba(61,169,255,.75), 0 0 46px rgba(30,107,255,.5); }
+    .neon { filter: drop-shadow(0 0 6px #3DA9FF) drop-shadow(0 0 16px #1E6BFF); }
+    .ctr { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .wipe { display: inline-block; }
 
-    #k-t { top: 340px; }
-    #k-t span { font-size: 70px; font-weight: 900; line-height: 1; }
-    #k-bag { top: 380px; }
-    #k-bagi { display:inline-flex; align-items:center; gap: 18px; background:#111; color:#fff; padding: 18px 36px 18px 22px;
-               border-radius: 999px; font-weight: 900; font-size: 40px; box-shadow: 0 10px 0 rgba(0,0,0,.25); }
-    #k-bagi .bag { width: 70px; height: 70px; }
-    #k-bagi b { color: #FFD400; }
-    #k-suka { top: 380px; }
-    #k-sukai { display:inline-block; border: 10px solid #E6007E; color: #E6007E; background: rgba(255,255,255,.92);
-                font-weight: 900; font-size: 52px; padding: 6px 26px; border-radius: 20px; }
+    #kt { left: 120px; top: 292px; width: 768px; transform: rotate(-6deg); text-align: center; }
+    #kt1 { font-size: 66px; } #kt2 { font-size: 78px; }
 
   </style>
   <div id="root" data-composition-id="kartun" data-width="1080" data-height="1920" data-layout-allow-overlap>
 
-    <div id="k-t" class="stk"><span class="out" id="k-ti">BANYAK LAGI<br/>KARAKTER LAIN!</span></div>
-    <div id="k-bag" class="stk"><span id="k-bagi"><svg viewBox="0 0 100 100" class="bag"><path d="M18 34 H82 L76 92 H24Z" fill="#FFD400" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
-<path d="M34 40 V28 a16 16 0 0 1 32 0 V40" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/></svg><span>PILIH DI <b>BEG KUNING</b></span></span></div>
-    <div id="k-suka" class="stk"><span id="k-sukai">ANAK CONFIRM SUKA!</span></div>
+    <div id="kt" class="ab">
+      <div><span id="kt1" class="wipe big">BANYAK LAGI</span></div>
+      <div><span id="kt2" class="wipe big blu">KARAKTER</span></div>
+    </div>
+    <svg class="ab neon" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore><path id="kul" d="M170 500 C 380 490, 620 450, 860 390" fill="none" stroke="#3DA9FF" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
+    <div id="l-beg" class="lbl" data-txt="BEG KUNING" style="left:170px;top:1010px;padding-left:12px">&nbsp;</div>
+    <div id="l-begi" class="ab" style="left:118px;top:1012px;width:46px;height:46px"><svg viewBox="0 0 100 100" style="width:46px;height:46px"><path d="M18 34 H82 L76 92 H24Z" fill="#FFD400" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M34 40 V28 a16 16 0 0 1 32 0 V40" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linecap="round"/></svg></div>
+    <div id="bsuka" class="ab" style="left:460px;top:880px;width:280px;height:280px">
+      <svg id="bsuka-ring" class="ab neon" style="left:0;top:0" width="280" height="280" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 9"/>
+        <circle cx="100" cy="100" r="78" fill="rgba(10,14,24,.55)" stroke="#3DA9FF" stroke-width="4"/></svg>
+      <div class="ab big" style="left:0;top:0;width:280px;height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:42px;line-height:1.02">
+        <span>ANAK</span><span class="blu">SUKA!</span></div>
+    </div>
 
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
+    const typeIn = (sel, t, dur) => {
+      const el = document.querySelector(sel); const txt = el.dataset.txt; const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: dur, ease: "none", immediateRender: false,
+        onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)) || "\u00a0"; } }, t);
+    };
+    const label = (sel, t, out) => {
+      tl.fromTo(sel, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power3.out", transformOrigin: "0% 50%" }, t);
+      typeIn(sel, t + 0.06, Math.min(0.45, 0.035 * document.querySelector(sel).dataset.txt.length));
+      if (out !== undefined) tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out - 0.16);
+    };
+    const wipeIn = (sel, t, dur) => tl.fromTo(sel, { clipPath: "inset(-20% 100% -20% 0%)" },
+      { clipPath: "inset(-20% -15% -20% -15%)", duration: dur || 0.4, ease: "power3.out" }, t);
+    const draw = (sel, t, dur) => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1.1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.5, ease: "power2.inOut" }, t);
+    const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
 
-    tl.fromTo("#k-ti", { opacity: 0, filter: "blur(10px)", scale: 1.15 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "power4.out" }, 0.4);
-    tl.to("#k-t", { opacity: 0, y: -30, duration: 0.18, ease: "power3.in" }, 2.9);
-    tl.fromTo("#k-bagi", { scale: 0, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.42, ease: "back.out(1.8)" }, 3.1333);
-    tl.to("#k-bag", { opacity: 0, scale: 0.85, duration: 0.18, ease: "power3.in" }, 5.0167);
-    tl.fromTo("#k-sukai", { scale: 2.4, opacity: 0, rotation: 0 }, { scale: 1, opacity: 1, rotation: -6, duration: 0.25, ease: "power4.in" }, 6.1333);
-    tl.to("#k-suka", { opacity: 0, duration: 0.15, ease: "power2.in" }, 7.8);
+
+    wipeIn("#kt1", 0.9, 0.36);
+    wipeIn("#kt2", 1.2333, 0.4);
+    draw("#kul", 1.4, 0.5);
+    blurOut("#kt, #kul", 4.2);
+    label("#l-beg", 4.4667, 5.0667);
+    tl.fromTo("#l-begi", { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 4.4667);
+    blurOut("#l-begi", 5.0667);
+    tl.fromTo("#bsuka", { scale: 0, rotation: -40, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 6.8333);
+    tl.fromTo("#bsuka-ring", { rotation: 0 }, { rotation: 120, duration: 2.4, ease: "none" }, 6.8333);
+    blurOut("#bsuka", 7.9667);
 
     tl.set({}, {}, 7.9667);
     window.__timelines["kartun"] = tl;

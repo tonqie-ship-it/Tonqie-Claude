@@ -70,7 +70,7 @@ for s in json.load(open(TRANSCRIPT)):
 raw = [w for w in raw if not (31.0 < w[1] < 37.3)]
 raw += [["Yang", 33.98, 34.10], ["ni", 34.10, 34.24], ["korang,", 34.24, 34.54], ["boleh", 34.54, 34.70],
         ["dapatkan", 34.70, 35.18], ["tuala", 35.18, 35.62], ["cantik,", 35.62, 36.42],
-        ["warna", 36.42, 36.88], ["ceria", 36.88, 37.16], ["kan?", 37.16, 37.36]]
+        ["warna", 36.42, 36.88], ["striking", 36.88, 37.16], ["kan?", 37.16, 37.36]]
 raw.sort(key=lambda w: w[1])
 # merge hyphen halves ("Kadang" + "-kadang")
 words = []
@@ -151,10 +151,10 @@ cam_moves = {
 }
 
 GRADE = {"preset": "skin-soft", "intensity": 0.6,
-         "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12,
-                    "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02,
-                    "vibrance": 0.06, "saturation": 0.04},
-         "details": {"vignette": 0.12}}
+         "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04,
+                    "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02,
+                    "vibrance": 0.06, "saturation": -0.02},
+         "details": {"vignette": 0.24}}
 
 vids, cams_js = [], []
 for i, (sid, os_, od, a, b, r) in enumerate(timeline):
@@ -176,61 +176,78 @@ for i, (sid, os_, od, a, b, r) in enumerate(timeline):
             cams_js.append(f'      tl.to("#cam-{sid}", {{ scale: {sc}, duration: {d}, ease: "{ease}" }}, {q(os_ + off)});')
             base = sc
 
-# ---- SFX plan  (name, file, time, volume)
+# ================================================================ v2: reference style
+# Reference: one-word white captions, minimal premium graphics that track the product
+# (angled wipe text, glowing blue neon lines, typed white label boxes, dashed rings,
+# icon + big white word, round badge, promo card), white flash + red colour wash.
+NEON = "#3DA9FF"
+
+def T(src):  # source second -> output second
+    return src_at(src)
+
+# ---- SFX plan  (name, time, volume)
 SFX = []
-def sfx(name, t, vol=0.55, ms=0.0):
-    SFX.append((name, t, vol, ms))
-sfx("impact-bass-1", 0.03, 0.55)
-sfx("whoosh-short", at("p1") - 0.06, 0.32)
-sfx("pop", at("p3", 0.52), 0.42)            # ABANG chip
-sfx("pop", at("p3", 1.62), 0.42)            # ADIK chip
-sfx("glitch-3", at("p4", 0.75), 0.22)       # mak's towel too
-sfx("whoosh-cinematic", at("rev") - 0.35, 0.42)
-sfx("sparkle", at("rev", 1.65), 0.4)        # cantik
-sfx("whoosh", at("kar") - 0.05, 0.3)
-sfx("pop", at("kar", 3.15), 0.42)           # beg kuning chip
-sfx("ping", at("suka", 1.3), 0.35)         # suka stamp
-sfx("whoosh-short", at("saiz") - 0.05, 0.3)
-sfx("click-soft", src_at(50.16) - 0.05, 0.5)  # 70
-sfx("click-soft", src_at(51.0) - 0.05, 0.5)  # 140
-sfx("pop", at("mak", 0.08), 0.42)
-sfx("whoosh-short", at("broll") - 0.04, 0.3)
-sfx("pop", at("ben2", 0.6), 0.4)
-sfx("pop", at("ben2", 2.75), 0.4)
-sfx("pop", at("ben2", 4.8), 0.4)
-sfx("sparkle", at("lipat", 3.1), 0.32)
-sfx("riser", at("cta1") - 1.6, 0.28)
-sfx("impact-bass-2", at("cta1"), 0.42)
-sfx("click", at("cta3", 0.7), 0.55)
-sfx("pop", at("cta3", 1.6), 0.38)
-sfx("chime", at("cta4", 0.9), 0.3)
+def sfx(name, t, vol=0.5):
+    SFX.append((name, t, vol))
+sfx("impact-bass-1", 0.03, 0.5)
+sfx("whoosh-short", 0.30, 0.28)                    # title wipe
+sfx("key-press", T(17.38), 0.45)                   # ANAK RAMAI label
+sfx("key-press", T(19.86), 0.45)                   # ASYIK TERTUKAR label
+sfx("key-press", T(21.32), 0.45)                   # ABANG
+sfx("key-press", T(22.42), 0.45)                   # ADIK
+sfx("whoosh-short", T(23.38), 0.25)                # neon swap arc
+sfx("glitch-3", T(25.44), 0.2)                     # mak's towel too
+sfx("whoosh-cinematic", at("rev") - 0.35, 0.4)     # white flash cut
+sfx("sparkle", at("rev", 0.3), 0.32)               # icon + TUALA KARTUN
+sfx("whoosh", T(38.64) - 0.05, 0.26)               # BANYAK KARAKTER wipe
+sfx("key-press", T(41.88), 0.45)                   # BEG KUNING label
+sfx("pop", T(45.6), 0.4)                           # ANAK SUKA badge
+sfx("whoosh-short", T(48.3) - 0.05, 0.26)          # SAIZ BESAR
+sfx("whoosh-short", T(49.66), 0.22)                # 70 line
+sfx("key-press", T(49.9), 0.45)
+sfx("whoosh-short", T(50.56), 0.22)                # 140 line
+sfx("key-press", T(50.9), 0.45)
+sfx("key-press", at("mak", 0.05), 0.45)            # MAK-MAK label
+sfx("key-press", T(59.8), 0.45)                    # ATAS DADA
+sfx("whoosh-short", T(60.3), 0.22)                 # neon bracket
+sfx("key-press", T(61.5), 0.45)                    # SAMPAI LUTUT
+sfx("whoosh-short", at("broll") - 0.04, 0.26)
+sfx("pop", T(72.44), 0.36)                         # TUALA SENDIRI
+sfx("pop", T(74.0), 0.36)                          # TAK TERTUKAR
+sfx("pop", T(76.04), 0.36)                         # TAK BEREBUT
+sfx("whoosh", T(81.32) - 0.05, 0.24)               # CORAK CANTIK wipe
+sfx("sparkle", T(83.78), 0.28)                     # WARNA STRIKING
+sfx("riser", at("cta1") - 1.6, 0.24)
+sfx("impact-bass-2", at("cta1"), 0.4)              # red wash
+sfx("pop", T(88.44), 0.38)                         # WAJIB ADA badge
+sfx("notification", at("cta3", 0.15), 0.3)         # promo card
+sfx("key-press", at("cta3", 2.0), 0.45)            # TENGOK HARGA label
+sfx("chime", at("cta4", 0.6), 0.26)
 
 MAN = json.load(open(f"{PROJ}/assets/sfx/manifest.json"))
 audio_tags = []
-for i, (n, tt, vol, ms) in enumerate(SFX):
-    audio_tags.append(f'      <audio id="sfx{i:02d}-{n}" class="clip" src="assets/sfx/{n}.mp3" data-start="{q(max(tt,0))}" data-duration="{min(MAN[n]['duration'], q(TOTAL - max(tt,0)))}" '
-                      f'data-volume="{vol}" data-track-index="9"></audio>')
+for i, (n, tt, vol) in enumerate(SFX):
+    st = q(max(tt, 0))
+    audio_tags.append(f'      <audio id="sfx{i:02d}-{n}" class="clip" src="assets/sfx/{n}.mp3" data-start="{st}" '
+                      f'data-duration="{min(MAN[n]["duration"], q(TOTAL - st))}" data-volume="{vol}" data-track-index="9"></audio>')
 
-# ---- scene hosts (overlay graphics)
-SCENES = []  # (id, start, dur)
+# ---- scene hosts
+SCENES = []
 def scene(sid, start, dur, kind="graphics"):
     SCENES.append((sid, q(start), q(dur), kind))
-
 scene("hook-title", 0, at("p1"))
-scene("pain-chips", at("p1"), at("rev") - at("p1"))
+scene("pain", at("p1"), at("rev") - at("p1"))
 scene("reveal", at("rev") - 0.2, at("kar") - at("rev") + 0.2)
 scene("kartun", at("kar"), at("saiz") - at("kar"))
 scene("size", at("saiz"), at("demo") - at("saiz") + 0.45)
 scene("body", at("demo"), at("ben1") - at("demo"))
 scene("benefit", at("ben1"), at("cta1") - at("ben1"))
-scene("cta", at("cta1"), TOTAL - at("cta1"))
+scene("cta", at("cta1") - 0.2, TOTAL - at("cta1") + 0.2)
 scene("captions", 0, TOTAL, "captions")
-scene("progress", 0, TOTAL)
 
 hosts = []
-for i, (sid, st, du, kind) in enumerate(SCENES):
-    track = 2 if kind == "captions" else (3 if sid == "progress" else 1)
-    z = 60 if kind == "captions" else (70 if sid == "progress" else 50)
+for sid, st, du, kind in SCENES:
+    track, z = (2, 60) if kind == "captions" else (1, 50)
     hosts.append(f'''      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html"
         data-start="{st}" data-duration="{du}" data-track-index="{track}" data-track-kind="{kind}"
         data-width="{W}" data-height="{H}" style="z-index:{z}"></div>''')
@@ -240,6 +257,7 @@ INDEX = f'''<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width={W}, height={H}" />
+    <title>Tuala kartun</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
@@ -247,7 +265,7 @@ INDEX = f'''<!doctype html>
       #root {{ position: relative; width: 100%; height: 100%; overflow: hidden; }}
       .cam, .pz {{ position: absolute; inset: 0; transform-origin: 50% 40%; }}
       .cam video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
-      #flash {{ position: absolute; inset: 0; background: #fff8ea; opacity: 0; z-index: 40; pointer-events: none; }}
+      #flash {{ position: absolute; inset: 0; background: #ffffff; opacity: 0; z-index: 40; pointer-events: none; }}
     </style>
   </head>
   <body>
@@ -265,11 +283,9 @@ INDEX = f'''<!doctype html>
       const tl = gsap.timeline({{ paused: true }});
       // camera: punch-ins / zoom-outs on wrappers (never on the <video>)
 {chr(10).join(cams_js)}
-      // flash on the reveal cut and the CTA cut
-      tl.fromTo("#flash", {{ opacity: 0 }}, {{ opacity: 0.85, duration: 0.08, ease: "power2.in" }}, {q(at("rev") - 0.08)});
-      tl.to("#flash", {{ opacity: 0, duration: 0.35, ease: "power2.out" }}, {q(at("rev") + 0.02)});
-      tl.fromTo("#flash", {{ opacity: 0 }}, {{ opacity: 0.7, duration: 0.07, ease: "power2.in", immediateRender: false }}, {q(at("cta1") - 0.07)});
-      tl.to("#flash", {{ opacity: 0, duration: 0.3, ease: "power2.out" }}, {q(at("cta1") + 0.02)});
+      // white flash into the reveal
+      tl.fromTo("#flash", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.1, ease: "power2.in" }}, {q(at("rev") - 0.1)});
+      tl.to("#flash", {{ opacity: 0, duration: 0.4, ease: "power2.out" }}, {q(at("rev") + 0.02)});
       window.__timelines["main"] = tl;
     </script>
   </body>
@@ -277,23 +293,45 @@ INDEX = f'''<!doctype html>
 '''
 
 # ---------------------------------------------------------------- scene helper
+BASE_CSS = f'''
+    #root {{ position: absolute; inset: 0; pointer-events: none; font-family: {FONT}; }}
+    .ab {{ position: absolute; }}
+    .lbl {{ position: absolute; background: #fff; color: #0b0b0b; font-weight: 800; font-size: 34px; letter-spacing: .03em;
+            padding: 6px 16px 5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 22px rgba(0,0,0,.35); }}
+    .big {{ color: #fff; font-weight: 900; letter-spacing: -.01em; line-height: .98; text-transform: uppercase;
+            text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }}
+    .blu {{ color: #5BB6FF; -webkit-text-stroke: 2px #0a2c6e; paint-order: stroke fill;
+            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 22px rgba(61,169,255,.75), 0 0 46px rgba(30,107,255,.5); }}
+    .neon {{ filter: drop-shadow(0 0 6px {NEON}) drop-shadow(0 0 16px #1E6BFF); }}
+    .ctr {{ position: absolute; left: 120px; width: 768px; text-align: center; }}
+    .wipe {{ display: inline-block; }}
+'''
+TYPE_JS = '''
+    const typeIn = (sel, t, dur) => {
+      const el = document.querySelector(sel); const txt = el.dataset.txt; const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: dur, ease: "none", immediateRender: false,
+        onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)) || "\\u00a0"; } }, t);
+    };
+    const label = (sel, t, out) => {
+      tl.fromTo(sel, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power3.out", transformOrigin: "0% 50%" }, t);
+      typeIn(sel, t + 0.06, Math.min(0.45, 0.035 * document.querySelector(sel).dataset.txt.length));
+      if (out !== undefined) tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out - 0.16);
+    };
+    const wipeIn = (sel, t, dur) => tl.fromTo(sel, { clipPath: "inset(-20% 100% -20% 0%)" },
+      { clipPath: "inset(-20% -15% -20% -15%)", duration: dur || 0.4, ease: "power3.out" }, t);
+    const draw = (sel, t, dur) => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1.1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.5, ease: "power2.inOut" }, t);
+    const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+'''
 def scene_file(sid, css, body, js, dur):
     return f'''<template>
-  <style>
-    #root {{ position: absolute; inset: 0; pointer-events: none; font-family: {FONT}; }}
-    .stk {{ position: absolute; left: 120px; width: 768px; text-align: center; }}
-    .stk.lo {{ width: 660px; }}
-    .word {{ display: inline-block; }}
-    .out {{ color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; }}
-    .chip {{ display: inline-block; padding: 18px 34px; border-radius: 999px; font-weight: 900; font-size: 46px;
-             letter-spacing: .01em; box-shadow: 0 10px 0 rgba(0,0,0,.28); }}
-{css}
+  <style>{BASE_CSS}{css}
   </style>
   <div id="root" data-composition-id="{sid}" data-width="{W}" data-height="{H}" data-layout-allow-overlap>
 {body}
   </div>
   <script>
-    const tl = gsap.timeline({{ paused: true }});
+    const tl = gsap.timeline({{ paused: true }});{TYPE_JS}
 {js}
     tl.set({{}}, {{}}, {dur});
     window.__timelines["{sid}"] = tl;
@@ -301,282 +339,248 @@ def scene_file(sid, css, body, js, dur):
 </template>
 '''
 
-def rel(sid, t):  # absolute -> scene local
+def rel(sid, t):
     st = next(s[1] for s in SCENES if s[0] == sid)
     return q(t - st)
 
+def lbl(id_, txt, x, y, extra=""):
+    return f'    <div id="{id_}" class="lbl" data-txt="{txt}" style="left:{x}px;top:{y}px;{extra}">&nbsp;</div>'
+
+def neon_path(id_, d, w=8):
+    return (f'<path id="{id_}" d="{d}" fill="none" stroke="{NEON}" stroke-width="{w}" stroke-linecap="round" '
+            f'pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>')
+
+SVG_OPEN = f'<svg class="ab neon" style="left:0;top:0" width="{W}" height="{H}" viewBox="0 0 {W} {H}" data-layout-ignore>'
+STAR = f'<svg viewBox="0 0 100 100"><path d="M50 2 L61 39 L98 50 L61 61 L50 98 L39 61 L2 50 L39 39Z" fill="{NEON}"/></svg>'
+CHECK = f'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="{NEON}" stroke-width="8"/><path d="M28 52 L44 67 L73 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+BAG = '<svg viewBox="0 0 100 100" style="width:34px;height:34px;vertical-align:-5px;margin-right:8px"><path d="M18 34 H82 L76 92 H24Z" fill="#FFD400" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M34 40 V28 a16 16 0 0 1 32 0 V40" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linecap="round"/></svg>'
+
+def badge(id_, l1, l2, cx, cy, r=130):
+    return f'''    <div id="{id_}" class="ab" style="left:{cx - r}px;top:{cy - r}px;width:{2*r}px;height:{2*r}px">
+      <svg id="{id_}-ring" class="ab neon" style="left:0;top:0" width="{2*r}" height="{2*r}" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 9"/>
+        <circle cx="100" cy="100" r="78" fill="rgba(10,14,24,.55)" stroke="{NEON}" stroke-width="4"/></svg>
+      <div class="ab big" style="left:0;top:0;width:{2*r}px;height:{2*r}px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:{int(r*0.3)}px;line-height:1.02">
+        <span>{l1}</span><span class="blu">{l2}</span></div>
+    </div>'''
+
+def badge_js(id_, t, out=None):
+    s = (f'    tl.fromTo("#{id_}", {{ scale: 0, rotation: -40, opacity: 0 }}, {{ scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }}, {t});\n'
+         f'    tl.fromTo("#{id_}-ring", {{ rotation: 0 }}, {{ rotation: 120, duration: 2.4, ease: "none" }}, {t});')
+    if out is not None:
+        s += f'\n    blurOut("#{id_}", {out});'
+    return s
+
 files = {}
 
-# ---- hook title: "TUALA ASYIK TERTUKAR?"
+# ---- hook: angled wipe title + neon arc (like "TARIK JE!")
 sd = SCENES[0][2]
 files["hook-title"] = scene_file("hook-title", f'''
-    #h-wrap {{ top: 360px; }}
-    #h-l1, #h-l2 {{ display:block; font-weight: 900; line-height: .98; text-transform: uppercase; }}
-    #h-l1 {{ font-size: 82px; }}
-    #h-l2 {{ font-size: 92px; color: {YEL}; }}
-    #h-tag {{ position:absolute; top: 296px; left: 120px; width:768px; text-align:center; }}
-    #h-tag span {{ background: {PINK}; color:#fff; font-size: 34px; padding: 8px 22px; border-radius: 12px;
-                   font-weight: 800; display:inline-block; transform: rotate(-3deg); }}
+    #ht {{ left: 120px; top: 300px; width: 768px; transform: rotate(-8deg); transform-origin: 50% 50%; text-align: center; }}
+    #ht1 {{ font-size: 86px; }} #ht2 {{ font-size: 104px; }}
 ''', f'''
-    <div id="h-tag"><span id="h-tagi">MAK-MAK, RELATE TAK?</span></div>
-    <div id="h-wrap" class="stk">
-      <span id="h-l1" class="out"><span class="word" id="hw1">TUALA</span> <span class="word" id="hw2">ASYIK</span></span>
-      <span id="h-l2" class="out"><span class="word" id="hw3">TERTUKAR?</span></span>
+    <div id="ht" class="ab">
+      <div><span id="ht1" class="wipe big">TUALA ASYIK</span></div>
+      <div><span id="ht2" class="wipe big blu">TERTUKAR?</span></div>
     </div>
+    {SVG_OPEN}{neon_path("harc", "M150 620 C 330 560, 700 520, 900 380", 9)}</svg>
 ''', f'''
-    tl.fromTo("#hw1", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "expo.out" }}, 0.05);
-    tl.fromTo("#hw2", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "expo.out" }}, 0.22);
-    tl.fromTo("#hw3", {{ scale: 2.6, opacity: 0, rotation: -6 }}, {{ scale: 1, opacity: 1, rotation: -2, duration: 0.34, ease: "back.out(1.6)" }}, 0.42);
-    tl.fromTo("#h-tagi", {{ y: 30, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }}, 0.9);
-    tl.to("#hw3", {{ x: -8, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }}, {rel("hook-title", src_at(3.1))});
-    tl.to("#h-wrap, #h-tag", {{ opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }}, {q(sd - 0.22)});
+    wipeIn("#ht1", 0.12, 0.38);
+    wipeIn("#ht2", 0.42, 0.42);
+    draw("#harc", 0.5, 0.55);
+    tl.to("#harc", {{ attr: {{ "stroke-dashoffset": -1.1 }}, duration: 0.5, ease: "power2.in" }}, {q(sd - 0.75)});
+    blurOut("#ht", {sd});
 ''', sd)
 
-# ---- pain chips
-sd = SCENES[1][2]
-r = lambda t: rel("pain-chips", t)
-files["pain-chips"] = scene_file("pain-chips", f'''
-    #pc-q {{ top: 330px; }}
-    #pc-q span {{ font-size: 64px; font-weight: 900; }}
-    #pc-row {{ top: 360px; display:flex; justify-content:center; align-items:center; gap: 26px; }}
-    #pc-a {{ background: {BLUE}; color:#fff; }}
-    #pc-b {{ background: {PINK}; color:#fff; }}
-    #pc-sw {{ width: 100px; height: 100px; }}
-    #pc-mak {{ top: 380px; }}
-    #pc-mak .chip {{ background: {YEL}; color:#111; font-size: 46px; transform: rotate(-3deg); }}
+# ---- pain: typed labels, neon swap arc
+sd = SCENES[1][2]; r = lambda t: rel("pain", t)
+files["pain"] = scene_file("pain", "", f'''
+{lbl("l-ramai", "ANAK RAMAI?", 170, 1010)}
+{lbl("l-tukar", "ASYIK TERTUKAR", 170, 1010)}
+{lbl("l-abang", "ABANG", 150, 930)}
+{lbl("l-adik", "ADIK", 560, 1100)}
+    {SVG_OPEN}{neon_path("swap", "M300 1000 C 420 1010, 520 1030, 580 1090", 7)}{neon_path("swap2", "M560 1160 C 450 1160, 330 1110, 270 1000", 7)}</svg>
+{lbl("l-mak", "TUALA MAK PUN KENA!", 170, 1010)}
 ''', f'''
-    <div id="pc-q" class="stk"><span class="out">ANAK RAMAI<br/>DEKAT RUMAH?</span></div>
-    <div id="pc-row" class="stk">
-      <span id="pc-a" class="chip">ABANG</span>
-      <svg id="pc-sw" viewBox="0 0 100 100"><g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 38 H78 L64 24"/><path d="M80 62 H22 L36 76"/></g></svg>
-      <span id="pc-b" class="chip">ADIK</span>
-    </div>
-    <div id="pc-mak" class="stk"><span class="chip" id="pc-maki">TUALA MAK PUN KENA!</span></div>
-''', f'''
-    tl.fromTo("#pc-q", {{ opacity: 0, filter: "blur(10px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }}, 0.1);
-    tl.to("#pc-q", {{ opacity: 0, y: -30, duration: 0.18, ease: "power3.in" }}, {r(at("p3")) - 0.2});
-    tl.fromTo("#pc-a", {{ scale: 0, rotation: -12 }}, {{ scale: 1, rotation: -4, duration: 0.4, ease: "back.out(2)" }}, {r(at("p3", 0.52))});
-    tl.fromTo("#pc-sw", {{ opacity: 0, rotation: -180 }}, {{ opacity: 1, rotation: 0, duration: 0.5, ease: "power3.out" }}, {r(at("p3", 1.0))});
-    tl.fromTo("#pc-b", {{ scale: 0, rotation: 12 }}, {{ scale: 1, rotation: 4, duration: 0.4, ease: "back.out(2)" }}, {r(at("p3", 1.62))});
-    tl.to("#pc-sw", {{ rotation: 360, duration: 0.9, ease: "power2.inOut" }}, {r(at("p3", 2.4))});
-    tl.to("#pc-row", {{ opacity: 0, scale: 0.8, duration: 0.18, ease: "power3.in" }}, {r(at("p4")) - 0.18});
-    tl.fromTo("#pc-maki", {{ scale: 2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }}, {r(at("p4", 0.75))});
-    tl.to("#pc-mak", {{ opacity: 0, duration: 0.15, ease: "power2.in" }}, {q(sd - 0.18)});
+    label("#l-ramai", {r(T(17.38))}, {r(at("p2"))});
+    label("#l-tukar", {r(T(19.86))}, {r(at("p3"))});
+    label("#l-abang", {r(T(21.32))}, {r(at("p4"))});
+    label("#l-adik", {r(T(22.42))}, {r(at("p4"))});
+    draw("#swap", {r(T(23.3))}, 0.4);
+    draw("#swap2", {r(T(23.55))}, 0.4);
+    tl.to("#swap, #swap2", {{ opacity: 0, duration: 0.16 }}, {r(at("p4")) - 0.16});
+    label("#l-mak", {r(T(25.44))}, {sd});
 ''', sd)
 
-# ---- reveal
-sd = SCENES[2][2]
-r = lambda t: rel("reveal", t)
+# ---- reveal: icon + big white word + dashed ring round the towel (like "SEMUA DEVICE")
+sd = SCENES[2][2]; r = lambda t: rel("reveal", t)
 files["reveal"] = scene_file("reveal", f'''
-    #rv-k {{ top: 300px; }}
-    #rv-k span {{ font-size: 38px; font-weight: 800; color:#fff; background:#111; padding: 10px 26px; border-radius: 12px; display:inline-block; }}
-    #rv-t {{ top: 358px; }}
-    #rv-t span {{ font-size: 92px; font-weight: 900; line-height: .95; }}
-    #rv-t .y {{ color: {YEL}; }}
-    .spk {{ position:absolute; width: 70px; height: 70px; }}
+    #rv-ic {{ left: 490px; top: 290px; width: 100px; height: 100px; }}
+    #rv-t {{ top: 400px; font-size: 96px; }}
 ''', f'''
-    <div id="rv-k" class="stk"><span id="rv-ki">SOLUSINYA</span></div>
-    <div id="rv-t" class="stk"><span class="out" id="rv-ti">TUALA<br/><span class="y">KARTUN</span></span></div>
-    <svg id="sp1" class="spk" style="left:150px;top:330px" viewBox="0 0 100 100"><path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40Z" fill="{YEL}"/></svg>
-    <svg id="sp2" class="spk" style="left:790px;top:470px" viewBox="0 0 100 100"><path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40Z" fill="#fff"/></svg>
+    <div id="rv-ic" class="ab neon">{STAR}</div>
+    <div id="rv-t" class="ctr big">TUALA <span class="blu">KARTUN</span></div>
+    <svg id="rv-ring" class="ab" style="left:0;top:0" width="{W}" height="{H}" viewBox="0 0 {W} {H}" data-layout-ignore>
+      <ellipse cx="560" cy="1220" rx="400" ry="560" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="18 16"
+        stroke-linecap="round"/></svg>
 ''', f'''
-    tl.fromTo("#rv-ki", {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }}, 0.25);
-    tl.fromTo("#rv-ti", {{ scale: 0.4, opacity: 0, filter: "blur(12px)" }}, {{ scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }}, 0.32);
-    tl.fromTo("#sp1, #sp2", {{ scale: 0, rotation: 0 }}, {{ scale: 1, rotation: 90, duration: 0.5, ease: "back.out(2)", stagger: 0.1 }}, {r(at("rev", 1.65))});
-    tl.to("#sp1, #sp2", {{ scale: 0, duration: 0.25, ease: "power3.in" }}, {r(at("rev", 2.6))});
-    tl.to("#rv-k, #rv-t", {{ opacity: 0, y: -40, duration: 0.2, ease: "power3.in" }}, {q(sd - 0.22)});
+    tl.fromTo("#rv-ic", {{ scale: 0, rotation: -90, opacity: 0 }}, {{ scale: 1, rotation: 0, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }}, 0.32);
+    tl.fromTo("#rv-t", {{ opacity: 0, filter: "blur(14px)", scale: 1.12 }}, {{ opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.32, ease: "power4.out" }}, 0.4);
+    tl.fromTo("#rv-ring", {{ opacity: 0, scale: 0.85, rotation: -8 }}, {{ opacity: 0.9, scale: 1, rotation: 0, duration: 0.6, ease: "power3.out", transformOrigin: "560px 1220px" }}, 0.5);
+    tl.to("#rv-ring", {{ rotation: 6, duration: {q(sd - 1.2)}, ease: "none", transformOrigin: "560px 1220px" }}, 1.1);
+    tl.to("#rv-ic", {{ scale: 1.15, duration: 0.15, ease: "power2.out" }}, {r(T(36.88))});
+    tl.to("#rv-ic", {{ scale: 1, duration: 0.25, ease: "power2.out" }}, {r(T(36.88)) + 0.15});
+    blurOut("#rv-ic, #rv-t, #rv-ring", {sd});
 ''', sd)
 
-# ---- kartun + beg kuning
-sd = SCENES[3][2]
-r = lambda t: rel("kartun", t)
-BAG = f'''<svg viewBox="0 0 100 100" class="bag"><path d="M18 34 H82 L76 92 H24Z" fill="{YEL}" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
-<path d="M34 40 V28 a16 16 0 0 1 32 0 V40" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/></svg>'''
+# ---- kartun: angled wipe text, BEG KUNING label, ANAK SUKA badge
+sd = SCENES[3][2]; r = lambda t: rel("kartun", t)
 files["kartun"] = scene_file("kartun", f'''
-    #k-t {{ top: 340px; }}
-    #k-t span {{ font-size: 70px; font-weight: 900; line-height: 1; }}
-    #k-bag {{ top: 380px; }}
-    #k-bagi {{ display:inline-flex; align-items:center; gap: 18px; background:#111; color:#fff; padding: 18px 36px 18px 22px;
-               border-radius: 999px; font-weight: 900; font-size: 40px; box-shadow: 0 10px 0 rgba(0,0,0,.25); }}
-    #k-bagi .bag {{ width: 70px; height: 70px; }}
-    #k-bagi b {{ color: {YEL}; }}
-    #k-suka {{ top: 380px; }}
-    #k-sukai {{ display:inline-block; border: 10px solid {PINK}; color: {PINK}; background: rgba(255,255,255,.92);
-                font-weight: 900; font-size: 52px; padding: 6px 26px; border-radius: 20px; }}
+    #kt {{ left: 120px; top: 292px; width: 768px; transform: rotate(-6deg); text-align: center; }}
+    #kt1 {{ font-size: 66px; }} #kt2 {{ font-size: 78px; }}
 ''', f'''
-    <div id="k-t" class="stk"><span class="out" id="k-ti">BANYAK LAGI<br/>KARAKTER LAIN!</span></div>
-    <div id="k-bag" class="stk"><span id="k-bagi">{BAG}<span>PILIH DI <b>BEG KUNING</b></span></span></div>
-    <div id="k-suka" class="stk"><span id="k-sukai">ANAK CONFIRM SUKA!</span></div>
-''', f'''
-    tl.fromTo("#k-ti", {{ opacity: 0, filter: "blur(10px)", scale: 1.15 }}, {{ opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "power4.out" }}, 0.4);
-    tl.to("#k-t", {{ opacity: 0, y: -30, duration: 0.18, ease: "power3.in" }}, {r(at("kar", 2.9))});
-    tl.fromTo("#k-bagi", {{ scale: 0, rotation: -8 }}, {{ scale: 1, rotation: 0, duration: 0.42, ease: "back.out(1.8)" }}, {r(at("kar", 3.15))});
-    tl.to("#k-bag", {{ opacity: 0, scale: 0.85, duration: 0.18, ease: "power3.in" }}, {r(at("suka")) - 0.05});
-    tl.fromTo("#k-sukai", {{ scale: 2.4, opacity: 0, rotation: 0 }}, {{ scale: 1, opacity: 1, rotation: -6, duration: 0.25, ease: "power4.in" }}, {r(at("suka", 1.05))});
-    tl.to("#k-suka", {{ opacity: 0, duration: 0.15, ease: "power2.in" }}, {q(sd - 0.18)});
-''', sd)
-
-# ---- size: 70 x 140 cm with dimension lines
-sd = SCENES[4][2]
-r = lambda t: rel("size", t)
-files["size"] = scene_file("size", f'''
-    #s-t {{ top: 300px; }}
-    #s-t span {{ font-size: 82px; font-weight: 900; }}
-    #s-t .y {{ color: {YEL}; }}
-    #s-dim {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; }}
-    #s-num {{ top: 400px; }}
-    #s-num span {{ font-size: 88px; font-weight: 900; color: {YEL}; }}
-    #s-mak {{ top: 390px; }}
-    #s-mak .chip {{ background: {PINK}; color:#fff; font-size: 40px; transform: rotate(-3deg); }}
-''', f'''
-    <svg id="s-dim" viewBox="0 0 {W} {H}" data-layout-ignore>
-      <g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round">
-        <line id="s-hl" x1="150" y1="830" x2="930" y2="830"/>
-        <line x1="150" y1="805" x2="150" y2="855" id="s-hl1"/><line x1="930" y1="805" x2="930" y2="855" id="s-hl2"/>
-        <line id="s-vl" x1="980" y1="880" x2="980" y2="1700"/>
-        <line x1="955" y1="880" x2="1005" y2="880" id="s-vl1"/><line x1="955" y1="1700" x2="1005" y2="1700" id="s-vl2"/>
-      </g>
-    </svg>
-    <div id="s-t" class="stk"><span class="out" id="s-ti">SAIZ <span class="y">BESAR!</span></span></div>
-    <div id="s-num" class="stk"><span class="out"><span id="s-a">0</span> × <span id="s-b">0</span> cm</span></div>
-    <div id="s-mak" class="stk"><span class="chip" id="s-maki">MAK-MAK PUN BOLEH PAKAI</span></div>
-''', f'''
-    tl.fromTo("#s-ti", {{ scale: 1.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }}, {r(src_at(48.3))});
-    tl.fromTo("#s-hl", {{ attr: {{ x2: 150 }} }}, {{ attr: {{ x2: 930 }}, duration: 0.5, ease: "power3.out" }}, {r(src_at(49.6))});
-    tl.fromTo("#s-hl1, #s-hl2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.1 }}, {r(src_at(49.6))});
-    tl.fromTo("#s-vl", {{ attr: {{ y2: 880 }} }}, {{ attr: {{ y2: 1700 }}, duration: 0.6, ease: "power3.out" }}, {r(src_at(50.5))});
-    tl.fromTo("#s-vl1, #s-vl2", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.1 }}, {r(src_at(50.5))});
-    tl.fromTo("#s-num", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }}, {r(src_at(49.6))});
-    const n = {{ a: 0, b: 0 }};
-    tl.fromTo(n, {{ a: 0 }}, {{ a: 70, duration: 0.5, ease: "power2.out", onUpdate: () => {{ document.querySelector("#s-a").textContent = Math.round(n.a); }} }}, {r(src_at(49.66))});
-    tl.fromTo(n, {{ b: 0 }}, {{ b: 140, duration: 0.6, ease: "power2.out", onUpdate: () => {{ document.querySelector("#s-b").textContent = Math.round(n.b); }} }}, {r(src_at(50.56))});
-    tl.to("#s-t, #s-num, #s-dim", {{ opacity: 0, duration: 0.18, ease: "power2.in" }}, {r(at("mak")) - 0.18});
-    tl.fromTo("#s-maki", {{ scale: 0, rotation: -12 }}, {{ scale: 1, rotation: -3, duration: 0.4, ease: "back.out(1.8)" }}, {r(at("mak", 0.08))});
-    tl.to("#s-mak", {{ opacity: 0, duration: 0.15 }}, {q(sd - 0.18)});
-''', sd)
-
-# ---- body: atas dada -> lutut
-sd = SCENES[5][2]
-r = lambda t: rel("body", t)
-files["body"] = scene_file("body", f'''
-    #b-q {{ top: 340px; }}
-    #b-q span {{ font-size: 76px; font-weight: 900; }}
-    #b-br {{ position:absolute; left:0; top:0; width:{W}px; height:{H}px; }}
-    .lbl {{ position:absolute; left: 120px; font-weight: 900; font-size: 38px; color:#111; background:{YEL};
-            padding: 8px 24px; border-radius: 12px; }}
-    #b-d {{ top: 850px; }}
-    #b-l {{ top: 1150px; }}
-''', f'''
-    <div id="b-q" class="stk"><span class="out" id="b-qi">NAMPAK TAK?</span></div>
-    <svg id="b-br" viewBox="0 0 {W} {H}" data-layout-ignore>
-      <path id="b-path" d="M560 880 C 520 880, 510 880, 510 920 L 510 1560 C 510 1600, 520 1600, 560 1600"
-        fill="none" stroke="{YEL}" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>
-    </svg>
-    <div id="b-d" class="lbl">ATAS DADA</div>
-    <div id="b-l" class="lbl">↓ SAMPAI LUTUT</div>
-''', f'''
-    tl.fromTo("#b-qi", {{ scale: 1.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.28, ease: "expo.out" }}, 0.5);
-    tl.to("#b-q", {{ opacity: 0, duration: 0.18 }}, {r(src_at(58.0))});
-    tl.fromTo("#b-d", {{ x: 60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power4.out" }}, {r(src_at(59.8))});
-    tl.fromTo("#b-path", {{ attr: {{ "stroke-dashoffset": 1.1 }} }}, {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 1.4, ease: "power2.inOut" }}, {r(src_at(60.3))});
-    tl.fromTo("#b-l", {{ x: 60, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power4.out" }}, {r(src_at(61.5))});
-    tl.to("#b-d, #b-l, #b-br", {{ opacity: 0, duration: 0.2 }}, {q(sd - 0.25)});
-''', sd)
-
-# ---- benefits checklist
-sd = SCENES[6][2]
-r = lambda t: rel("benefit", t)
-items = [("TUALA SENDIRI", at("ben2", 0.6)), ("TAK TERTUKAR", at("ben2", 2.75)), ("TAK BEREBUT", at("ben2", 4.8))]
-lis = "\n".join(f'      <div class="it" id="bi{i}"><span class="ck">✓</span>{t}</div>' for i, (t, _) in enumerate(items))
-js = "\n".join(f'    tl.fromTo("#bi{i}", {{ x: -80, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.35, ease: "back.out(1.6)" }}, {r(tt)});' for i, (_, tt) in enumerate(items))
-files["benefit"] = scene_file("benefit", f'''
-    #bn {{ position:absolute; left: 130px; top: 296px; display:flex; flex-direction:column; align-items:flex-start; gap: 14px; }}
-    .it {{ display:flex; align-items:center; gap: 22px; background: rgba(255,255,255,.95); color:#111; font-weight:900;
-           font-size: 40px; padding: 10px 28px 10px 12px; border-radius: 20px; box-shadow: 0 10px 0 rgba(0,0,0,.22); }}
-    .ck {{ width: 56px; height: 56px; border-radius: 50%; background: #12924A; color:#fff; display:flex; align-items:center;
-           justify-content:center; font-size: 48px; }}
-    #lp {{ top: 340px; }}
-    #lp span {{ font-size: 70px; font-weight: 900; line-height: 1.02; }}
-    #lp .y {{ color: {YEL}; }}
-''', f'''
-    <div id="bn">
-{lis}
+    <div id="kt" class="ab">
+      <div><span id="kt1" class="wipe big">BANYAK LAGI</span></div>
+      <div><span id="kt2" class="wipe big blu">KARAKTER</span></div>
     </div>
-    <div id="lp" class="stk"><span class="out" id="lpi">CORAK CANTIK<br/><span class="y">SENANG NAMPAK!</span></span></div>
-''', js + f'''
-    tl.to("#bn", {{ opacity: 0, x: -60, duration: 0.2, ease: "power3.in" }}, {r(at("lipat")) - 0.05});
-    tl.fromTo("#lpi", {{ opacity: 0, filter: "blur(10px)", scale: 1.2 }}, {{ opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "power4.out" }}, {r(at("lipat", 1.7))});
-    tl.to("#lp", {{ opacity: 0, duration: 0.18 }}, {q(sd - 0.2)});
+    {SVG_OPEN}{neon_path("kul", "M170 500 C 380 490, 620 450, 860 390", 7)}</svg>
+    <div id="l-beg" class="lbl" data-txt="BEG KUNING" style="left:170px;top:1010px;padding-left:12px">&nbsp;</div>
+    <div id="l-begi" class="ab" style="left:118px;top:1012px;width:46px;height:46px">{BAG.replace('style="width:34px;height:34px;vertical-align:-5px;margin-right:8px"', 'style="width:46px;height:46px"')}</div>
+{badge("bsuka", "ANAK", "SUKA!", 600, 1020, 140)}
+''', f'''
+    wipeIn("#kt1", {r(T(38.3))}, 0.36);
+    wipeIn("#kt2", {r(T(38.64))}, 0.4);
+    draw("#kul", {r(T(38.8))}, 0.5);
+    blurOut("#kt, #kul", {r(T(41.6))});
+    label("#l-beg", {r(T(41.88))}, {r(at("suka"))});
+    tl.fromTo("#l-begi", {{ scale: 0, rotation: -30 }}, {{ scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }}, {r(T(41.88))});
+    blurOut("#l-begi", {r(at("suka"))});
+{badge_js("bsuka", r(T(45.6)), sd)}
 ''', sd)
 
-# ---- CTA
-sd = SCENES[7][2]
-r = lambda t: rel("cta", t)
+# ---- size: glowing dimension lines + typed labels
+sd = SCENES[4][2]; r = lambda t: rel("size", t)
+files["size"] = scene_file("size", f'''
+    #st {{ top: 300px; font-size: 88px; }}
+''', f'''
+    <div id="st" class="ctr big">SAIZ <span class="blu">BESAR</span></div>
+    {SVG_OPEN}
+      {neon_path("dh", "M170 860 L 900 860", 7)}{neon_path("dv", "M960 900 L 960 1720", 7)}
+      <g id="dticks" stroke="{NEON}" stroke-width="7" stroke-linecap="round"><line x1="170" y1="835" x2="170" y2="885"/><line x1="900" y1="835" x2="900" y2="885"/>
+      <line x1="935" y1="900" x2="985" y2="900"/><line x1="935" y1="1720" x2="985" y2="1720"/></g></svg>
+{lbl("l70", "70 CM", 455, 790)}
+{lbl("l140", "140 CM", 600, 1180)}
+{lbl("l-mak", "MAK-MAK PUN BOLEH PAKAI", 170, 1010)}
+''', f'''
+    tl.fromTo("#st", {{ opacity: 0, filter: "blur(12px)", y: 20 }}, {{ opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: "power4.out" }}, {r(T(48.3))});
+    tl.fromTo("#dticks", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.2 }}, {r(T(49.66))});
+    draw("#dh", {r(T(49.66))}, 0.45);
+    label("#l70", {r(T(49.9))});
+    draw("#dv", {r(T(50.56))}, 0.55);
+    label("#l140", {r(T(50.9))});
+    blurOut("#st, #dh, #dv, #dticks, #l70, #l140", {r(at("mak"))});
+    label("#l-mak", {r(at("mak", 0.05))}, {sd});
+''', sd)
+
+# ---- body: neon bracket chest -> knee
+sd = SCENES[5][2]; r = lambda t: rel("body", t)
+files["body"] = scene_file("body", "", f'''
+    {SVG_OPEN}{neon_path("br", "M560 880 C 520 880, 510 880, 510 920 L 510 1560 C 510 1600, 520 1600, 560 1600", 8)}</svg>
+{lbl("l-dada", "ATAS DADA", 130, 850)}
+{lbl("l-lutut", "SAMPAI LUTUT", 130, 1150)}
+''', f'''
+    label("#l-dada", {r(T(59.8))});
+    draw("#br", {r(T(60.3))}, 1.2);
+    label("#l-lutut", {r(T(61.5))});
+    blurOut("#l-dada, #l-lutut, #br", {sd});
+''', sd)
+
+# ---- benefits: icon + big white word, one at a time; then CORAK CANTIK / WARNA STRIKING
+sd = SCENES[6][2]; r = lambda t: rel("benefit", t)
+bens = [("TUALA", "SENDIRI", T(72.44), T(74.0)), ("TAK", "TERTUKAR", T(74.0), T(76.04)), ("TAK", "BEREBUT", T(76.04), at("lipat"))]
+b_html = "\n".join(f'    <div id="bt{i}" class="ctr big" style="top:300px;font-size:64px;display:flex;align-items:center;justify-content:center;gap:16px"><span class="neon" style="display:inline-block;width:72px;height:72px">{CHECK}</span><span>{a} <span class="blu">{b}</span></span></div>' for i, (a, b, _, _) in enumerate(bens))
+b_js = "\n".join(
+    f'    tl.fromTo("#bt{i}", {{ opacity: 0, filter: "blur(14px)", scale: 1.1 }}, {{ opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.26, ease: "power4.out" }}, {r(s)});\n'
+    f'    blurOut("#bt{i}", {r(e)});' for i, (_, _, s, e) in enumerate(bens))
+files["benefit"] = scene_file("benefit", f'''
+    #bic {{ left: 494px; top: 392px; width: 92px; height: 92px; }}
+    #ct {{ left: 120px; top: 296px; width: 768px; transform: rotate(-6deg); text-align: center; white-space: nowrap; }}
+    #ct1 {{ font-size: 62px; }} #ct2 {{ font-size: 70px; }}
+''', f'''
+{b_html}
+    <div id="ct" class="ab">
+      <div><span id="ct1" class="wipe big">CORAK CANTIK</span></div>
+      <div><span id="ct2" class="wipe big blu">WARNA STRIKING</span></div>
+    </div>
+    {SVG_OPEN}{neon_path("carc", "M150 500 C 360 490, 640 450, 880 380", 8)}</svg>
+''', f'''
+{b_js}
+    wipeIn("#ct1", {r(T(81.32))}, 0.38);
+    wipeIn("#ct2", {r(T(83.78))}, 0.42);
+    draw("#carc", {r(T(83.9))}, 0.5);
+    blurOut("#ct, #carc", {sd});
+''', sd)
+
+# ---- CTA: red colour wash, WAJIB ADA badge, promo card, typed price label
+sd = SCENES[7][2]; r = lambda t: rel("cta", t)
 files["cta"] = scene_file("cta", f'''
-    #c-t {{ top: 300px; }}
-    #c-t span {{ font-size: 82px; font-weight: 900; line-height: 1; }}
-    #c-t .y {{ color: {YEL}; }}
-    #c-btn {{ top: 960px; }}
-    #c-btni {{ display:inline-flex; align-items:center; gap: 20px; background: {YEL}; color:#111; font-weight:900; font-size: 48px;
-               padding: 20px 40px 20px 24px; border-radius: 999px; box-shadow: 0 12px 0 #b38f00, 0 20px 40px rgba(0,0,0,.35); }}
-    #c-btni .bag {{ width: 76px; height: 76px; }}
-    #c-arrow {{ position:absolute; left: 90px; top: 960px; width: 200px; height: 260px; }}
-    #c-price {{ top: 478px; }}
-    #c-pricei {{ display:inline-block; background:#111; color:#fff; font-weight:900; font-size: 42px; padding: 12px 30px; line-height: 1.15;
-                 border-radius: 16px; transform: rotate(-2deg); }}
-    #c-pricei b {{ color: {YEL}; }}
+    #wash {{ left: 0; top: 0; width: {W}px; height: {H}px;
+             background: linear-gradient(90deg, rgba(255,40,30,0) 0%, rgba(230,20,20,.85) 30%, rgba(255,60,40,.9) 55%, rgba(255,40,30,0) 100%);
+             mix-blend-mode: screen; }}
+    #ctt {{ top: 300px; font-size: 84px; }}
+    #card {{ left: 130px; top: 930px; width: 650px; height: 230px; border-radius: 34px; background: rgba(255,255,255,.96);
+             box-shadow: 0 18px 50px rgba(0,0,0,.45); display: flex; align-items: center; gap: 22px; padding: 16px; }}
+    #card img {{ width: 196px; height: 198px; object-fit: cover; border-radius: 22px; }}
+    #card .ttl {{ font-weight: 900; font-size: 46px; color: #0b0b0b; line-height: 1; }}
+    #card .sub {{ font-weight: 700; font-size: 30px; color: #4b4f58; margin-top: 8px; }}
+    #card .pill {{ display: inline-flex; align-items: center; margin-top: 14px; background: #0b0b0b; color: #FFD400; font-weight: 900;
+                   font-size: 28px; padding: 8px 18px; border-radius: 999px; }}
+    #tag {{ left: 108px; top: 902px; background: #E8202A; color: #fff; font-weight: 900; font-size: 28px; padding: 6px 14px;
+            border-radius: 12px; transform: rotate(-6deg); }}
 ''', f'''
-    <div id="c-t" class="stk"><span class="out" id="c-ti">NAK TUALA<br/><span class="y">KARTUN?</span></span></div>
-    <div id="c-btn" class="stk lo"><span id="c-btni">{BAG}GRAB SEKARANG</span></div>
-    <div id="c-price" class="stk"><span id="c-pricei">TENGOK HARGA<br/>DI <b>BEG KUNING</b></span></div>
+    <div id="wash" class="ab" data-layout-ignore></div>
+    <div id="ctt" class="ctr big">NAK TUALA <span class="blu">KARTUN?</span></div>
+{badge("bwajib", "WAJIB", "ADA!", 600, 1030, 140)}
+    <div id="card" class="ab">
+      <img src="assets/towel-thumb.jpg" alt="" />
+      <div><div class="ttl">TUALA<br/>KARTUN</div><div class="sub">70 × 140 cm</div>
+        <div class="pill">{BAG}BEG KUNING</div></div>
+    </div>
+    <div id="tag" class="ab">PILIH CORAK</div>
+{lbl("l-harga", "TENGOK HARGA SEKARANG", 170, 1185)}
 ''', f'''
-    tl.fromTo("#c-ti", {{ scale: 1.8, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.32, ease: "expo.out" }}, 0.05);
-    tl.fromTo("#c-btni", {{ y: 160, opacity: 0, scale: 0.7 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }}, {r(at("cta3", 0.1))});
-    tl.to("#c-btni", {{ scale: 0.92, duration: 0.08, ease: "power2.in" }}, {r(at("cta3", 0.7))});
-    tl.to("#c-btni", {{ scale: 1, duration: 0.3, ease: "back.out(3)" }}, {r(at("cta3", 0.78))});
-    tl.fromTo("#c-pricei", {{ opacity: 0, y: 40 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }}, {r(at("cta3", 1.6))});
-    tl.to("#c-btni", {{ scale: 1.06, duration: 0.18, ease: "power2.out" }}, {r(at("cta4", 0.9))});
-    tl.to("#c-btni", {{ scale: 1, duration: 0.3, ease: "power2.out" }}, {r(at("cta4", 1.08))});
+    tl.fromTo("#wash", {{ x: -{W} }}, {{ x: {W}, duration: 0.55, ease: "power2.inOut" }}, 0.0);
+    tl.fromTo("#ctt", {{ opacity: 0, filter: "blur(14px)", scale: 1.12 }}, {{ opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "power4.out" }}, 0.32);
+{badge_js("bwajib", r(T(88.44)), r(at("cta3")))}
+    tl.fromTo("#card", {{ y: 120, opacity: 0, scale: 0.85 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }}, {r(at("cta3", 0.12))});
+    tl.fromTo("#tag", {{ scale: 0, rotation: -30 }}, {{ scale: 1, rotation: -6, duration: 0.3, ease: "back.out(2.2)" }}, {r(at("cta3", 0.45))});
+    label("#l-harga", {r(at("cta3", 2.0))});
+    tl.to("#card", {{ scale: 1.04, duration: 0.16, ease: "power2.out" }}, {r(T(94.46))});
+    tl.to("#card", {{ scale: 1, duration: 0.3, ease: "power2.out" }}, {r(T(94.46)) + 0.16});
 ''', sd)
 
-# ---- progress bar (top, decorative)
-files["progress"] = scene_file("progress", f'''
-    #pg {{ position:absolute; left:0; top:0; width:{W}px; height:10px; background: rgba(255,255,255,.25); }}
-    #pgf {{ width: 100%; height: 100%; background: {YEL}; transform-origin: 0 50%; }}
-''', '''    <div id="pg" data-layout-ignore><div id="pgf"></div></div>''', f'''
-    tl.fromTo("#pgf", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {TOTAL}, ease: "none" }}, 0);
-''', TOTAL)
-
-# ---- captions
+# ---- captions: one word at a time, small white, ~69% down (like the reference)
 cap_html, cap_js = [], []
-for gi, g in enumerate(groups):
-    gs = g[0]["start"]; ge = g[-1]["end"]
-    nxt = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else TOTAL
-    ge = q(min(max(ge + 0.12, gs + 0.45), nxt - 0.02))
-    spans = []
-    for wi, w in enumerate(g):
-        k = clean(w["text"]) in KEY
-        spans.append(f'<span class="cw{" k" if k else ""}" id="c{gi}w{wi}">{html.escape(w["text"].upper().rstrip(".,"))}</span>')
-    cap_html.append(f'    <div class="cg" id="cg{gi}">{" ".join(spans)}</div>')
-    cap_js.append(f'    tl.fromTo("#cg{gi}", {{ opacity: 0, scale: 0.86, y: 14 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.12, ease: "back.out(2)" }}, {max(q(gs - 0.04), 0)});')
-    for wi, w in enumerate(g):
-        if clean(w["text"]) in KEY:
-            cap_js.append(f'    tl.fromTo("#c{gi}w{wi}", {{ scale: 1 }}, {{ scale: 1.14, duration: 0.1, ease: "power2.out" }}, {w["start"]});')
-            cap_js.append(f'    tl.to("#c{gi}w{wi}", {{ scale: 1, duration: 0.18, ease: "power2.out" }}, {q(w["start"] + 0.1)});')
-    cap_js.append(f'    tl.to("#cg{gi}", {{ opacity: 0, duration: 0.07, ease: "power2.in" }}, {q(ge - 0.1)});')
-    cap_js.append(f'    tl.set("#cg{gi}", {{ opacity: 0, visibility: "hidden" }}, {ge});')
+words1 = placed
+for i, w in enumerate(words1):
+    s0 = w["start"]
+    nxt = words1[i + 1]["start"] if i + 1 < len(words1) else TOTAL
+    e0 = q(min(nxt, max(w["end"] + 0.25, s0 + 0.2), TOTAL))
+    if e0 - s0 < 0.08:
+        e0 = q(s0 + 0.08)
+    txt = html.escape(w["text"].upper().strip(".,?!"))
+    cap_html.append(f'    <div class="cw" id="cw{i}">{txt}</div>')
+    cap_js.append(f'    tl.fromTo("#cw{i}", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.05, ease: "power2.out" }}, {max(q(s0 - 0.02), 0)});')
+    cap_js.append(f'    tl.set("#cw{i}", {{ opacity: 0, visibility: "hidden" }}, {e0});')
 
 files["captions"] = f'''<template>
   <style>
     #root {{ position: absolute; inset: 0; pointer-events: none; }}
-    .cg {{ position: absolute; left: 120px; width: 660px; bottom: 430px; text-align: center; opacity: 0; overflow: visible;
-           font-family: {FONT}; font-weight: 900; font-size: 48px; line-height: 1.12; }}
-    .cw {{ display: inline-block; color: #fff; -webkit-text-stroke: 8px #000; paint-order: stroke fill;
-           text-shadow: 0 4px 10px rgba(0,0,0,.45); }}
-    .cw.k {{ color: {YEL}; }}
+    .cw {{ position: absolute; left: 120px; width: 660px; top: 1310px; text-align: center; opacity: 0;
+           font-family: {FONT}; font-weight: 800; font-size: 40px; letter-spacing: .04em; color: #fff;
+           text-shadow: 0 2px 6px rgba(0,0,0,.75), 0 0 18px rgba(0,0,0,.35); }}
   </style>
-  <div id="root" data-composition-id="captions" data-width="{W}" data-height="{H}">
+  <div id="root" data-composition-id="captions" data-width="{W}" data-height="{H}" data-layout-allow-caption-zone>
 {chr(10).join(cap_html)}
   </div>
   <script>

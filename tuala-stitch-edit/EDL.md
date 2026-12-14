@@ -9,7 +9,7 @@ Total: 64.03s (source 95.6s)
 | 3 | 6.53–8.20 | 19.15–20.80 | 1.0x | mesti asyik tertukar tuala kan? |
 | 4 | 8.20–11.70 | 20.80–24.30 | 1.0x | Kadang-kadang abang pakai tuala, adik-adik pakai tuala abang. |
 | 5 | 11.70–14.27 | 24.70–27.25 | 1.0x | Kadang-kadang tuala kita pun dia pakai juga. |
-| 6 | 14.27–17.70 | 33.98–37.40 | 1.0x | Yang ni korang, boleh dapatkan tuala cantik, warna ceria kan? |
+| 6 | 14.27–17.70 | 33.98–37.40 | 1.0x | Yang ni korang, boleh dapatkan tuala cantik, warna striking kan? |
 | 7 | 17.70–22.77 | 37.40–42.48 | 1.0x | Yang ni kan banyak lagi karakter kartun yang lain tau. So korang boleh buat pilihan dekat beg kuning. |
 | 8 | 22.77–25.67 | 43.85–46.75 | 1.0x | Tunjuk dekat anak-anak, confirm anak-anak suka tau. |
 | 9 | 25.67–31.17 | 46.80–52.30 | 1.0x | Lagi satu, yang ni dia saiz besar tau. Yang ni saiz 70 × 140 cm |

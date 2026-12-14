@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
+    <title>Tuala kartun</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -10,7 +11,7 @@
       #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
       .cam, .pz { position: absolute; inset: 0; transform-origin: 50% 40%; }
       .cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      #flash { position: absolute; inset: 0; background: #fff8ea; opacity: 0; z-index: 40; pointer-events: none; }
+      #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; z-index: 40; pointer-events: none; }
     </style>
   </head>
   <body>
@@ -20,109 +21,109 @@
       <div id="cam-hook" class="cam" style="z-index:1"><div id="pz-hook" class="pz">
         <video id="v-hook" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="0.0" data-duration="3.8" data-media-start="0.8" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-p1" class="cam" style="z-index:2"><div id="pz-p1" class="pz">
         <video id="v-p1" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="3.8" data-duration="2.7333" data-media-start="15.72" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-p2" class="cam" style="z-index:3"><div id="pz-p2" class="pz">
         <video id="v-p2" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="6.5333" data-duration="1.6667" data-media-start="19.15" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-p3" class="cam" style="z-index:4"><div id="pz-p3" class="pz">
         <video id="v-p3" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="8.2" data-duration="3.5" data-media-start="20.8" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-p4" class="cam" style="z-index:5"><div id="pz-p4" class="pz">
         <video id="v-p4" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="11.7" data-duration="2.5667" data-media-start="24.7" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-rev" class="cam" style="z-index:6"><div id="pz-rev" class="pz">
         <video id="v-rev" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="14.2667" data-duration="3.4333" data-media-start="33.98" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-kar" class="cam" style="z-index:7"><div id="pz-kar" class="pz">
         <video id="v-kar" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="17.7" data-duration="5.0667" data-media-start="37.4" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-suka" class="cam" style="z-index:8"><div id="pz-suka" class="pz">
         <video id="v-suka" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="22.7667" data-duration="2.9" data-media-start="43.85" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-saiz" class="cam" style="z-index:9"><div id="pz-saiz" class="pz">
         <video id="v-saiz" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="25.6667" data-duration="5.5" data-media-start="46.8" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-mak" class="cam" style="z-index:10"><div id="pz-mak" class="pz">
         <video id="v-mak" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="31.1667" data-duration="1.5667" data-media-start="53.05" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-demo" class="cam" style="z-index:11"><div id="pz-demo" class="pz">
         <video id="v-demo" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="32.7333" data-duration="3.1" data-media-start="55.85" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-dada" class="cam" style="z-index:12"><div id="pz-dada" class="pz">
         <video id="v-dada" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="35.8333" data-duration="2.7" data-media-start="59.65" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-broll" class="cam" style="z-index:13"><div id="pz-broll" class="pz">
         <video id="v-broll" class="clip src" src="assets/footage.mp4" playsinline muted
           data-start="38.5333" data-duration="2.0" data-media-start="63.0" data-playback-rate="2.0" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-ben1" class="cam" style="z-index:14"><div id="pz-ben1" class="pz">
         <video id="v-ben1" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="40.5333" data-duration="1.4" data-media-start="69.05" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-ben2" class="cam" style="z-index:15"><div id="pz-ben2" class="pz">
         <video id="v-ben2" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="41.9333" data-duration="6.7333" data-media-start="70.98" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-lipat" class="cam" style="z-index:16"><div id="pz-lipat" class="pz">
         <video id="v-lipat" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="48.6667" data-duration="6.8" data-media-start="78.15" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-cta1" class="cam" style="z-index:17"><div id="pz-cta1" class="pz">
         <video id="v-cta1" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="55.4667" data-duration="1.8333" data-media-start="85.45" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-cta2" class="cam" style="z-index:18"><div id="pz-cta2" class="pz">
         <video id="v-cta2" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="57.3" data-duration="2.0333" data-media-start="87.88" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-cta3" class="cam" style="z-index:19"><div id="pz-cta3" class="pz">
         <video id="v-cta3" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="59.3333" data-duration="3.1" data-media-start="90.35" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="cam-cta4" class="cam" style="z-index:20"><div id="pz-cta4" class="pz">
         <video id="v-cta4" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
           data-start="62.4333" data-duration="1.6" data-media-start="93.85" data-track-index="0"
-          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": 0.04, "contrast": 0.07, "highlights": -0.14, "shadows": 0.12, "whites": 0.02, "blacks": -0.03, "temperature": 0.05, "tint": 0.02, "vibrance": 0.06, "saturation": 0.04}, "details": {"vignette": 0.12}}'></video>
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.6, "adjust": {"exposure": -0.03, "contrast": 0.14, "highlights": -0.16, "shadows": 0.04, "whites": 0.0, "blacks": -0.08, "temperature": 0.02, "tint": 0.02, "vibrance": 0.06, "saturation": -0.02}, "details": {"vignette": 0.24}}'></video>
       </div></div>
       <div id="flash"></div>
       <!-- OVERLAYS (graphics) + CAPTIONS -->
       <div id="hook-title" data-composition-id="hook-title" data-composition-src="compositions/hook-title.html"
         data-start="0.0" data-duration="3.8" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index:50"></div>
-      <div id="pain-chips" data-composition-id="pain-chips" data-composition-src="compositions/pain-chips.html"
+      <div id="pain" data-composition-id="pain" data-composition-src="compositions/pain.html"
         data-start="3.8" data-duration="10.4667" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index:50"></div>
       <div id="reveal" data-composition-id="reveal" data-composition-src="compositions/reveal.html"
@@ -141,39 +142,46 @@
         data-start="40.5333" data-duration="14.9333" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index:50"></div>
       <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
-        data-start="55.4667" data-duration="8.5667" data-track-index="1" data-track-kind="graphics"
+        data-start="55.2667" data-duration="8.7667" data-track-index="1" data-track-kind="graphics"
         data-width="1080" data-height="1920" style="z-index:50"></div>
       <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
         data-start="0.0" data-duration="64.0333" data-track-index="2" data-track-kind="captions"
         data-width="1080" data-height="1920" style="z-index:60"></div>
-      <div id="progress" data-composition-id="progress" data-composition-src="compositions/progress.html"
-        data-start="0.0" data-duration="64.0333" data-track-index="3" data-track-kind="graphics"
-        data-width="1080" data-height="1920" style="z-index:70"></div>
       <!-- SFX -->
-      <audio id="sfx00-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.0333" data-duration="2.12" data-volume="0.55" data-track-index="9"></audio>
-      <audio id="sfx01-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.7333" data-duration="0.57" data-volume="0.32" data-track-index="9"></audio>
-      <audio id="sfx02-pop" class="clip" src="assets/sfx/pop.mp3" data-start="8.7333" data-duration="0.72" data-volume="0.42" data-track-index="9"></audio>
-      <audio id="sfx03-pop" class="clip" src="assets/sfx/pop.mp3" data-start="9.8333" data-duration="0.72" data-volume="0.42" data-track-index="9"></audio>
-      <audio id="sfx04-glitch-3" class="clip" src="assets/sfx/glitch-3.mp3" data-start="12.4667" data-duration="3.1" data-volume="0.22" data-track-index="9"></audio>
-      <audio id="sfx05-whoosh-cinematic" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="13.9333" data-duration="5.54" data-volume="0.42" data-track-index="9"></audio>
-      <audio id="sfx06-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="15.9333" data-duration="1.8" data-volume="0.4" data-track-index="9"></audio>
-      <audio id="sfx07-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="17.6667" data-duration="0.57" data-volume="0.3" data-track-index="9"></audio>
-      <audio id="sfx08-pop" class="clip" src="assets/sfx/pop.mp3" data-start="20.8333" data-duration="0.72" data-volume="0.42" data-track-index="9"></audio>
-      <audio id="sfx09-ping" class="clip" src="assets/sfx/ping.mp3" data-start="24.0667" data-duration="1.32" data-volume="0.35" data-track-index="9"></audio>
-      <audio id="sfx10-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="25.6333" data-duration="0.57" data-volume="0.3" data-track-index="9"></audio>
-      <audio id="sfx11-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="28.9667" data-duration="0.37" data-volume="0.5" data-track-index="9"></audio>
-      <audio id="sfx12-click-soft" class="clip" src="assets/sfx/click-soft.mp3" data-start="29.8333" data-duration="0.37" data-volume="0.5" data-track-index="9"></audio>
-      <audio id="sfx13-pop" class="clip" src="assets/sfx/pop.mp3" data-start="31.2333" data-duration="0.72" data-volume="0.42" data-track-index="9"></audio>
-      <audio id="sfx14-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="38.5" data-duration="0.57" data-volume="0.3" data-track-index="9"></audio>
-      <audio id="sfx15-pop" class="clip" src="assets/sfx/pop.mp3" data-start="42.5333" data-duration="0.72" data-volume="0.4" data-track-index="9"></audio>
-      <audio id="sfx16-pop" class="clip" src="assets/sfx/pop.mp3" data-start="44.6667" data-duration="0.72" data-volume="0.4" data-track-index="9"></audio>
-      <audio id="sfx17-pop" class="clip" src="assets/sfx/pop.mp3" data-start="46.7333" data-duration="0.72" data-volume="0.4" data-track-index="9"></audio>
-      <audio id="sfx18-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="51.7667" data-duration="1.8" data-volume="0.32" data-track-index="9"></audio>
-      <audio id="sfx19-riser" class="clip" src="assets/sfx/riser.mp3" data-start="53.8667" data-duration="10.03" data-volume="0.28" data-track-index="9"></audio>
-      <audio id="sfx20-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="55.4667" data-duration="2.59" data-volume="0.42" data-track-index="9"></audio>
-      <audio id="sfx21-click" class="clip" src="assets/sfx/click.mp3" data-start="60.0333" data-duration="0.37" data-volume="0.55" data-track-index="9"></audio>
-      <audio id="sfx22-pop" class="clip" src="assets/sfx/pop.mp3" data-start="60.9333" data-duration="0.72" data-volume="0.38" data-track-index="9"></audio>
-      <audio id="sfx23-chime" class="clip" src="assets/sfx/chime.mp3" data-start="63.3333" data-duration="0.7" data-volume="0.3" data-track-index="9"></audio>
+      <audio id="sfx00-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.0333" data-duration="2.12" data-volume="0.5" data-track-index="9"></audio>
+      <audio id="sfx01-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="0.3" data-duration="0.57" data-volume="0.28" data-track-index="9"></audio>
+      <audio id="sfx02-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="5.4667" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx03-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="7.2333" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx04-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="8.7333" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx05-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="9.8333" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx06-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="10.7667" data-duration="0.57" data-volume="0.25" data-track-index="9"></audio>
+      <audio id="sfx07-glitch-3" class="clip" src="assets/sfx/glitch-3.mp3" data-start="12.4333" data-duration="3.1" data-volume="0.2" data-track-index="9"></audio>
+      <audio id="sfx08-whoosh-cinematic" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="13.9333" data-duration="5.54" data-volume="0.4" data-track-index="9"></audio>
+      <audio id="sfx09-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="14.5667" data-duration="1.8" data-volume="0.32" data-track-index="9"></audio>
+      <audio id="sfx10-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="18.8667" data-duration="0.57" data-volume="0.26" data-track-index="9"></audio>
+      <audio id="sfx11-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="22.1667" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx12-pop" class="clip" src="assets/sfx/pop.mp3" data-start="24.5333" data-duration="0.72" data-volume="0.4" data-track-index="9"></audio>
+      <audio id="sfx13-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="27.1333" data-duration="0.57" data-volume="0.26" data-track-index="9"></audio>
+      <audio id="sfx14-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="28.5333" data-duration="0.57" data-volume="0.22" data-track-index="9"></audio>
+      <audio id="sfx15-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="28.7667" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx16-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="29.4333" data-duration="0.57" data-volume="0.22" data-track-index="9"></audio>
+      <audio id="sfx17-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="29.7667" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx18-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="31.2333" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx19-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="35.9667" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx20-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="36.4667" data-duration="0.57" data-volume="0.22" data-track-index="9"></audio>
+      <audio id="sfx21-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="37.6667" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx22-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="38.5" data-duration="0.57" data-volume="0.26" data-track-index="9"></audio>
+      <audio id="sfx23-pop" class="clip" src="assets/sfx/pop.mp3" data-start="43.4" data-duration="0.72" data-volume="0.36" data-track-index="9"></audio>
+      <audio id="sfx24-pop" class="clip" src="assets/sfx/pop.mp3" data-start="44.9667" data-duration="0.72" data-volume="0.36" data-track-index="9"></audio>
+      <audio id="sfx25-pop" class="clip" src="assets/sfx/pop.mp3" data-start="47.0" data-duration="0.72" data-volume="0.36" data-track-index="9"></audio>
+      <audio id="sfx26-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="51.7667" data-duration="0.57" data-volume="0.24" data-track-index="9"></audio>
+      <audio id="sfx27-sparkle" class="clip" src="assets/sfx/sparkle.mp3" data-start="54.3" data-duration="1.8" data-volume="0.28" data-track-index="9"></audio>
+      <audio id="sfx28-riser" class="clip" src="assets/sfx/riser.mp3" data-start="53.8667" data-duration="10.03" data-volume="0.24" data-track-index="9"></audio>
+      <audio id="sfx29-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="55.4667" data-duration="2.59" data-volume="0.4" data-track-index="9"></audio>
+      <audio id="sfx30-pop" class="clip" src="assets/sfx/pop.mp3" data-start="57.8667" data-duration="0.72" data-volume="0.38" data-track-index="9"></audio>
+      <audio id="sfx31-notification" class="clip" src="assets/sfx/notification.mp3" data-start="59.4667" data-duration="2.46" data-volume="0.3" data-track-index="9"></audio>
+      <audio id="sfx32-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="61.3333" data-duration="0.4" data-volume="0.45" data-track-index="9"></audio>
+      <audio id="sfx33-chime" class="clip" src="assets/sfx/chime.mp3" data-start="63.0333" data-duration="1.0" data-volume="0.26" data-track-index="9"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -220,11 +228,9 @@
       tl.fromTo("#pz-cta3", { scale: 1 }, { scale: 1.057, duration: 0.2, ease: "power3.out", immediateRender: false }, 60.0333);
       tl.set("#cam-cta4", { scale: 1.2 }, 62.4333);
       tl.fromTo("#pz-cta4", { scale: 1 }, { scale: 1.083, duration: 0.25, ease: "power3.out", immediateRender: false }, 63.3333);
-      // flash on the reveal cut and the CTA cut
-      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.85, duration: 0.08, ease: "power2.in" }, 14.2);
-      tl.to("#flash", { opacity: 0, duration: 0.35, ease: "power2.out" }, 14.3);
-      tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.7, duration: 0.07, ease: "power2.in", immediateRender: false }, 55.4);
-      tl.to("#flash", { opacity: 0, duration: 0.3, ease: "power2.out" }, 55.5);
+      // white flash into the reveal
+      tl.fromTo("#flash", { opacity: 0 }, { opacity: 1, duration: 0.1, ease: "power2.in" }, 14.1667);
+      tl.to("#flash", { opacity: 0, duration: 0.4, ease: "power2.out" }, 14.3);
       window.__timelines["main"] = tl;
     </script>
   </body>
