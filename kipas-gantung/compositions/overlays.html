@@ -1,0 +1,188 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    #root .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+
+    /* ---------- hook title ---------- */
+    #root .hook-box { position: absolute; left: 160px; top: 350px; width: 740px; transform: rotate(-7deg); transform-origin: 0 50%; }
+    #root .hk { display: block; font-weight: 900; line-height: 0.95; letter-spacing: 0.01em; }
+    #root .hk1 { font-size: 100px; color: #fff; -webkit-text-stroke: 3px #0b0b0d; paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,0.75); }
+    #root .hk2 { font-size: 118px; color: #3fd0ff; -webkit-text-stroke: 3px #062a3a; paint-order: stroke fill; text-shadow: 0 0 18px rgba(63,208,255,0.9), 0 0 42px rgba(63,208,255,0.55), 0 6px 20px rgba(0,0,0,0.5); }
+    #root .wind { position: absolute; left: 640px; top: 560px; width: 300px; height: 160px; }
+    #root .wind path { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 0 8px rgba(63,208,255,0.9)); }
+
+    /* ---------- chips ---------- */
+    #root .chip { position: absolute; left: 120px; height: 76px; display: flex; align-items: center; gap: 16px; padding: 0 30px 0 12px;
+      background: rgba(12,12,14,0.78); border: 2px solid rgba(255,255,255,0.18); border-radius: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    #root .chip .ic { width: 54px; height: 54px; border-radius: 50%; background: #3fd0ff; display: flex; align-items: center; justify-content: center; }
+    #root .chip .ic svg { width: 32px; height: 32px; }
+    #root .chip .ic.ok { background: #2fd26b; }
+    #root .chip span { font-weight: 800; font-size: 34px; color: #fff; letter-spacing: 0.02em; white-space: nowrap; }
+
+    /* ---------- pills / labels ---------- */
+    #root .pill { position: absolute; left: 0; width: 1080px; text-align: center; }
+    #root .pill b { display: inline-block; font-weight: 900; font-size: 52px; color: #fff; padding: 14px 34px; border-radius: 16px; letter-spacing: 0.02em; }
+    #root .pill.red b { background: #e8202a; box-shadow: 0 0 30px rgba(232,32,42,0.6); }
+    #root .pill.dark b { background: rgba(12,12,14,0.8); border: 2px solid rgba(63,208,255,0.8); box-shadow: 0 0 24px rgba(63,208,255,0.45); font-size: 40px; }
+    #root .drop { position: absolute; width: 40px; height: 56px; }
+
+    /* ---------- neon arc ---------- */
+    #root .arc { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .arc path { fill: none; stroke: #3fd0ff; stroke-width: 10; stroke-linecap: round; filter: drop-shadow(0 0 10px #3fd0ff) drop-shadow(0 0 26px rgba(63,208,255,0.7)); }
+    #root .arc-lbl { position: absolute; left: 0; top: 452px; width: 1080px; text-align: center; font-weight: 800; font-size: 44px; color: #fff; text-shadow: 0 0 14px rgba(63,208,255,0.9), 0 4px 14px rgba(0,0,0,0.6); }
+
+    /* ---------- air cooling ---------- */
+    #root .tag { position: absolute; left: 0; top: 340px; width: 1080px; text-align: center; }
+    #root .tag b { display: inline-block; background: #fff; color: #111; font-weight: 900; font-size: 36px; padding: 10px 24px; border-radius: 10px; letter-spacing: 0.06em; }
+    #root .cool { position: absolute; left: 0; top: 420px; width: 1080px; text-align: center; }
+    #root .cool .cw { display: inline-block; font-weight: 900; font-size: 128px; line-height: 1; letter-spacing: 0.01em;
+      background: linear-gradient(180deg, #ffffff 0%, #bdf1ff 45%, #36c4ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 16px rgba(63,208,255,0.85)) drop-shadow(0 6px 16px rgba(0,0,0,0.45)); }
+    #root .flake { position: absolute; left: 470px; top: 590px; width: 140px; height: 140px; }
+    #root .flake path { stroke: #e9fbff; stroke-width: 9; stroke-linecap: round; fill: none; filter: drop-shadow(0 0 10px #3fd0ff); }
+
+    /* ---------- kepit ring ---------- */
+    #root .ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #root .ring circle { fill: none; stroke: #fff; stroke-width: 8; stroke-dasharray: 22 18; filter: drop-shadow(0 0 8px rgba(255,255,255,0.8)); }
+
+    /* ---------- CTA ---------- */
+    #root .card { position: absolute; left: 120px; top: 320px; width: 560px; height: 150px; background: rgba(255,255,255,0.96); border-radius: 22px; display: flex; align-items: center; gap: 18px; padding: 0 22px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+    #root .card .bag { width: 96px; height: 96px; border-radius: 18px; background: #ffd400; display: flex; align-items: center; justify-content: center; flex: none; }
+    #root .card .bag svg { width: 60px; height: 60px; }
+    #root .card .t1 { font-weight: 900; font-size: 36px; color: #111; line-height: 1.05; }
+    #root .card .t2 { font-weight: 800; font-size: 28px; color: #ff5a00; line-height: 1.3; }
+    #root .badge { position: absolute; left: 0; top: 500px; width: 1080px; text-align: center; }
+    #root .badge b { display: inline-block; font-weight: 900; font-size: 50px; color: #111; background: #ffd400; padding: 14px 30px; border-radius: 14px; transform: rotate(-4deg);
+      box-shadow: 0 0 34px rgba(255,212,0,0.6), 0 10px 24px rgba(0,0,0,0.35); }
+    #root .arrow { position: absolute; left: 150px; top: 1010px; width: 120px; height: 200px; }
+    #root .arrow path { fill: #ffd400; filter: drop-shadow(0 0 10px rgba(255,212,0,0.8)); }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <!-- 1. HOOK: KIPAS GANTUNG (kinetic, like "TARIK JE!") -->
+    <div id="o-hook" class="ov clip" data-start="0.12" data-duration="3.1" data-track-index="0" data-layout-allow-overflow>
+      <div class="hook-box">
+        <span id="hk1" class="hk hk1">KIPAS</span>
+        <span id="hk2" class="hk hk2">GANTUNG!</span>
+      </div>
+      <svg id="hk-wind" class="wind" viewBox="0 0 300 160">
+        <path id="wd1" d="M10 40 H190 a30 30 0 1 0 -30 -30" />
+        <path id="wd2" d="M10 85 H250 a28 28 0 1 1 -28 28" />
+        <path id="wd3" d="M40 130 H150" />
+      </svg>
+    </div>
+
+    <!-- 2. SITUASI chips -->
+    <div id="o-chips" class="ov clip" data-start="6.0" data-duration="4.0" data-track-index="0">
+      <div id="ch1" class="chip" style="top: 820px"><div class="ic"><svg viewBox="0 0 32 32"><path d="M4 14 L16 5 L28 14 V28 H4 Z M13 28 V20 H19 V28" fill="#0b0b0d"/></svg></div><span>SEKOLAH ANAK</span></div>
+      <div id="ch2" class="chip" style="top: 910px"><div class="ic"><svg viewBox="0 0 32 32"><path d="M8 4 H24 V10 A8 8 0 0 1 8 10 Z M14 18 H18 V24 H22 V28 H10 V24 H14 Z" fill="#0b0b0d"/></svg></div><span>SUKAN SEKOLAH</span></div>
+      <div id="ch3" class="chip" style="top: 1000px"><div class="ic"><svg viewBox="0 0 32 32"><path d="M3 5 H8 L11 20 H25 L28 9 H10" fill="none" stroke="#0b0b0d" stroke-width="3.2" stroke-linejoin="round"/><circle cx="13" cy="26" r="2.6" fill="#0b0b0d"/><circle cx="23" cy="26" r="2.6" fill="#0b0b0d"/></svg></div><span>PERGI PASAR</span></div>
+    </div>
+    <div id="o-chips2" class="ov clip" data-start="11.1" data-duration="2.9" data-track-index="0">
+      <div id="ch4" class="chip" style="top: 820px"><div class="ic"><svg viewBox="0 0 32 32"><path d="M3 12 V20 M7 9 V23 M25 9 V23 M29 12 V20 M7 16 H25" fill="none" stroke="#0b0b0d" stroke-width="3.4" stroke-linecap="round"/></svg></div><span>BERSENAM</span></div>
+      <div id="ch5" class="chip" style="top: 910px"><div class="ic"><svg viewBox="0 0 32 32"><path d="M4 15 L16 5 L28 15 M8 12 V28 H24 V12" fill="none" stroke="#0b0b0d" stroke-width="3.2" stroke-linejoin="round"/></svg></div><span>KERJA RUMAH</span></div>
+    </div>
+
+    <!-- 3. CEPAT BERPELUH? -->
+    <div id="o-sweat" class="ov clip" data-start="14.95" data-duration="1.3" data-track-index="0">
+      <div id="sw-pill" class="pill red" style="top: 830px"><b>CEPAT BERPELUH?</b></div>
+      <svg id="sw-d1" class="drop" style="left: 170px; top: 760px" viewBox="0 0 40 56"><path d="M20 2 C20 2 4 24 4 36 A16 16 0 0 0 36 36 C36 24 20 2 20 2 Z" fill="#7fe0ff" stroke="#fff" stroke-width="3"/></svg>
+      <svg id="sw-d2" class="drop" style="left: 860px; top: 740px" viewBox="0 0 40 56"><path d="M20 2 C20 2 4 24 4 36 A16 16 0 0 0 36 36 C36 24 20 2 20 2 Z" fill="#7fe0ff" stroke="#fff" stroke-width="3"/></svg>
+    </div>
+
+    <!-- 4. neon arc over the product close-up -->
+    <div id="o-arc" class="ov clip" data-start="16.28" data-duration="1.62" data-track-index="0">
+      <svg class="arc" viewBox="0 0 1080 1920"><path id="arc-p" d="M150 760 Q540 380 930 760" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" /></svg>
+      <div id="arc-l" class="arc-lbl">&#9889; KIPAS MUDAH ALIH</div>
+    </div>
+
+    <!-- 5. KIPAS TERBARU / AIR COOLING -->
+    <div id="o-cool" class="ov clip" data-start="17.98" data-duration="2.45" data-track-index="0">
+      <div id="cool-tag" class="tag"><b>KIPAS TERBARU</b></div>
+      <div class="cool"><span id="cool-w" class="cw">AIR COOLING</span></div>
+      <svg id="cool-f" class="flake" viewBox="0 0 140 140">
+        <path d="M70 10 V130 M18 40 L122 100 M18 100 L122 40 M70 10 L56 24 M70 10 L84 24 M70 130 L56 116 M70 130 L84 116" />
+      </svg>
+    </div>
+
+    <!-- 6. cara pakai -->
+    <div id="o-wear" class="ov clip" data-start="21.0" data-duration="4.95" data-track-index="0">
+      <div id="ch6" class="chip" style="top: 820px"><div class="ic ok"><svg viewBox="0 0 32 32"><path d="M6 17 L13 24 L26 8" fill="none" stroke="#0b0b0d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>PAKAI DI LUAR</span></div>
+      <div id="ch7" class="chip" style="top: 910px"><div class="ic ok"><svg viewBox="0 0 32 32"><path d="M6 17 L13 24 L26 8" fill="none" stroke="#0b0b0d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span>BAWAH TUDUNG</span></div>
+    </div>
+
+    <!-- 7. klip kepit + pakai di tepi -->
+    <div id="o-kepit" class="ov clip" data-start="26.5" data-duration="1.25" data-track-index="0">
+      <svg class="ring" viewBox="0 0 1080 1920"><circle id="ring-c" cx="860" cy="1280" r="200" /></svg>
+      <div id="kp-pill" class="pill dark" style="top: 760px"><b>ADA KLIP KEPIT</b></div>
+    </div>
+    <div id="o-tepi" class="ov clip" data-start="28.25" data-duration="3.3" data-track-index="0">
+      <div id="tp-pill" class="pill dark" style="top: 760px"><b>BOLEH PAKAI DI TEPI</b></div>
+    </div>
+
+    <!-- 8. CTA -->
+    <div id="o-cta" class="ov clip" data-start="31.66" data-duration="3.84" data-track-index="0">
+      <div id="cta-card" class="card">
+        <div class="bag"><svg viewBox="0 0 60 60"><path d="M10 20 H50 L46 54 H14 Z" fill="#111"/><path d="M21 20 V14 A9 9 0 0 1 39 14 V20" fill="none" stroke="#111" stroke-width="5"/></svg></div>
+        <div><div class="t1">KIPAS GANTUNG</div><div class="t2">AIR COOLING &#183; PROMO</div></div>
+      </div>
+      <svg id="cta-arrow" class="arrow" viewBox="0 0 120 200"><path d="M40 0 H80 V120 H118 L60 198 L2 120 H40 Z" /></svg>
+      <div id="cta-badge" class="badge"><b>SERIUS TAK MENYESAL!</b></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // 1. hook
+    tl.fromTo("#hk1", { x: -260, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.15);
+    tl.fromTo("#hk2", { scale: 1.8, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out", transformOrigin: "0% 50%" }, 1.64);
+    tl.fromTo(["#wd1", "#wd2", "#wd3"], { x: -140, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger: 0.06 }, 1.7);
+    tl.to(["#hk1", "#hk2", "#hk-wind"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 3.05);
+
+    // 2. chips
+    const chip = (id, t) => tl.fromTo(id, { x: -80, opacity: 0, scale: 0.9 }, { x: 0, opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.6)" }, t);
+    chip("#ch1", 6.04); chip("#ch2", 7.54); chip("#ch3", 9.28);
+    tl.to(["#ch1", "#ch2", "#ch3"], { x: -60, opacity: 0, duration: 0.14, ease: "power2.in" }, 9.84);
+    chip("#ch4", 11.2); chip("#ch5", 12.7);
+    tl.to(["#ch4", "#ch5"], { x: -60, opacity: 0, duration: 0.14, ease: "power2.in" }, 13.84);
+
+    // 3. berpeluh
+    tl.fromTo("#sw-pill", { scale: 1.6, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.2, ease: "back.out(2)" }, 14.98);
+    tl.fromTo(["#sw-d1", "#sw-d2"], { y: -40, opacity: 0 }, { y: 40, opacity: 1, duration: 0.7, ease: "power2.in", stagger: 0.12 }, 15.05);
+    tl.to(["#sw-pill", "#sw-d1", "#sw-d2"], { opacity: 0, duration: 0.12 }, 16.12);
+
+    // 4. neon arc
+    tl.fromTo("#arc-p", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.45, ease: "power3.out" }, 16.3);
+    tl.fromTo("#arc-l", { y: 20, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "expo.out" }, 16.5);
+    tl.to(["#arc-p", "#arc-l"], { opacity: 0, duration: 0.12 }, 17.76);
+
+    // 5. air cooling
+    tl.fromTo("#cool-tag", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "expo.out" }, 18.0);
+    tl.fromTo("#cool-w", { scale: 0.6, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "expo.out" }, 19.7);
+    tl.fromTo("#cool-f", { rotation: -90, scale: 0, opacity: 0 }, { rotation: 0, scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)", transformOrigin: "50% 50%" }, 19.78);
+    tl.to(["#cool-tag", "#cool-w", "#cool-f"], { opacity: 0, filter: "blur(8px)", duration: 0.14 }, 20.3);
+
+    // 6. cara pakai
+    chip("#ch6", 21.06); chip("#ch7", 23.5);
+    tl.to(["#ch6", "#ch7"], { x: -60, opacity: 0, duration: 0.14, ease: "power2.in" }, 25.8);
+
+    // 7. kepit + tepi
+    tl.fromTo("#ring-c", { scale: 0.4, opacity: 0, rotation: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, rotation: 40, duration: 0.35, ease: "back.out(1.5)" }, 26.55);
+    tl.to("#ring-c", { rotation: 110, duration: 0.85, ease: "none" }, 26.9);
+    tl.fromTo("#kp-pill", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "expo.out" }, 26.6);
+    tl.to(["#ring-c", "#kp-pill"], { opacity: 0, duration: 0.12 }, 27.62);
+    tl.fromTo("#tp-pill", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "expo.out" }, 28.3);
+    tl.to("#tp-pill", { opacity: 0, duration: 0.12 }, 31.4);
+
+    // 8. CTA
+    tl.fromTo("#cta-card", { x: -520, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 31.7);
+    tl.fromTo("#cta-arrow", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 32.7);
+    tl.to("#cta-arrow", { y: 26, duration: 0.25, ease: "power1.inOut", yoyo: true, repeat: 5 }, 33.0);
+    tl.fromTo("#cta-badge", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2)" }, 33.6);
+
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
