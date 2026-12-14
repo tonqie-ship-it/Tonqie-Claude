@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+
+    .gt { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+    .gt-in { position: relative; text-align: center; }
+    .gt-t { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; font-style: italic; color: #fff;
+             text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; text-shadow: 0 0 6px rgba(255,255,255,.55), 0 0 18px rgba(47,123,255,.95), 0 0 42px rgba(47,123,255,.75); white-space: nowrap; padding: 0 20px; }
+    .gt-t b { color: #2F7BFF; font-weight: 900; text-shadow: 0 0 10px rgba(47,123,255,.9), 0 0 30px rgba(47,123,255,.7); }
+    .sw { position: absolute; left: -6%; width: 112%; height: 90px; bottom: -58px; overflow: visible; filter: drop-shadow(0 0 8px #2F7BFF) drop-shadow(0 0 18px #2F7BFF); }
+    .bl { position: absolute; display: flex; align-items: center; background: #fff; color: #0b0b0b; font-family: "Inter", sans-serif; font-weight: 800;
+           letter-spacing: .02em; line-height: 1; padding: 12px 22px 14px; border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.45); white-space: nowrap; }
+    .cur { display: inline-block; width: 5px; height: 1em; margin-left: 8px; background: #0b0b0b; }
+    .arc { position: absolute; left: 0; width: 1080px; height: 300px; overflow: visible; }
+    .arc svg.line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 6px #2F7BFF) drop-shadow(0 0 16px #2F7BFF); }
+    .arc .lab { position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-family: "Inter", sans-serif; font-weight: 700; color: #fff;
+                 font-size: 40px; text-shadow: 0 0 10px rgba(255,255,255,.5), 0 2px 10px rgba(0,0,0,.7); }
+    .arc .ic { display: block; margin: 0 auto 8px; width: 40px; height: 40px; }
+    .ring { position: absolute; border-radius: 50%; border: 16px solid rgba(47,123,255,.9);
+             box-shadow: 0 0 30px rgba(47,123,255,.9), inset 0 0 30px rgba(47,123,255,.8), 0 0 80px rgba(47,123,255,.5); }
+    .ring-ic { position: absolute; width: 80px; height: 80px; filter: drop-shadow(0 0 10px #fff); }
+    .dash { position: absolute; overflow: visible; }
+    .chk { position: absolute; display: flex; align-items: center; }
+    .chk .cc { width: 84px; height: 84px; border-radius: 50%; background: rgba(10,20,10,.75); border: 7px solid #3BE07A; box-shadow: 0 0 22px rgba(59,224,122,.9);
+                display: flex; align-items: center; justify-content: center; flex: none; }
+    .chk .bx { margin-left: -10px; background: #fff; color: #0b0b0b; font-family: "Inter", sans-serif; font-weight: 900; font-size: 50px; line-height: 1;
+                padding: 12px 22px 14px 26px; border-radius: 6px; white-space: nowrap; }
+    .promo { position: absolute; width: 640px; height: 250px; background: #fff; border-radius: 28px; box-shadow: 0 18px 50px rgba(0,0,0,.5);
+              display: flex; align-items: center; gap: 22px; padding: 22px; }
+    .promo img { width: 206px; height: 206px; border-radius: 18px; object-fit: cover; flex: none; }
+    .promo .bd { position: absolute; left: -16px; top: -24px; background: #E5192C; color: #fff; font-family: "Inter", sans-serif; font-weight: 900; font-size: 32px;
+                  padding: 8px 16px; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
+    .promo .t1 { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 50px; line-height: .95; color: #0b0b0b; }
+    .promo .t2 { font-family: "Inter", sans-serif; font-weight: 700; font-size: 28px; color: #666; margin-top: 6px; letter-spacing: .08em; }
+    .promo .t3 { font-family: "Inter", sans-serif; font-weight: 900; font-size: 36px; color: #D9480F; margin-top: 12px; }
+    .promo .t4 { font-family: "Inter", sans-serif; font-weight: 800; font-size: 28px; color: #B50F22; margin-top: 6px; }
+    .fl { position: absolute; inset: 0; }
+
+  </style>
+  <div id="root" data-composition-id="r-hairfall" data-width="1080" data-height="1920" data-layout-allow-overlap>
+<div id="r-hairfall" style="position:absolute; inset:0"><div class="ring" style="left:250px; top:570px; width:580px; height:580px"></div><svg viewBox="0 0 40 40" class="ring-ic" style="left:500px; top:450px"><path d="M20 3 C27 13 32 19 32 26 a12 12 0 0 1 -24 0 C8 19 13 13 20 3 Z" fill="#fff"/></svg><div class="gt" style="top:932px"><div class="gt-in" style="transform: perspective(800px) rotateY(-12deg) rotate(-4deg)"><span class="gt-t" style="font-size:64px">ANTI-HAIRFALL</span></div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#r-hairfall .ring", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo("#r-hairfall .ring-ic", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.1);
+    tl.fromTo("#r-hairfall .gt-t", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.35, ease: "power3.out" }, 0.25);
+    tl.to("#r-hairfall", { opacity: 0, scale: 1.08, duration: 0.15, ease: "power2.in" }, 3.197 - 0.16);
+    window.__timelines["r-hairfall"] = tl;
+  </script>
+</template>

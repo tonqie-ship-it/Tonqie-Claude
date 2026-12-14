@@ -1,0 +1,8 @@
+# media & build output (footage lives in Google Drive)
+ugc-elseve/*/assets/*.mp4
+ugc-elseve/*/assets/*.jpg
+ugc-elseve/preview/
+ugc-elseve/*/renders/
+ugc-elseve/*/.hyperframes/
+ugc-elseve/*/.media/
+__pycache__/

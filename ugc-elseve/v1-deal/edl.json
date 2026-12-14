@@ -1,0 +1,531 @@
+{
+ "beats": [
+  {
+   "id": "a1-hook",
+   "src": "assets/a1-hook.mp4",
+   "duration": 4.7,
+   "cuts": [],
+   "words": [
+    {
+     "text": "Dua",
+     "start": 0.0,
+     "end": 0.325
+    },
+    {
+     "text": "botol",
+     "start": 0.325,
+     "end": 0.685
+    },
+    {
+     "text": "macam",
+     "start": 0.685,
+     "end": 0.925
+    },
+    {
+     "text": "ni",
+     "start": 0.925,
+     "end": 1.265
+    },
+    {
+     "text": "dengan",
+     "start": 1.265,
+     "end": 1.545
+    },
+    {
+     "text": "satu",
+     "start": 1.545,
+     "end": 1.925
+    },
+    {
+     "text": "harga",
+     "start": 1.925,
+     "end": 2.725
+    },
+    {
+     "text": "memang",
+     "start": 2.725,
+     "end": 2.945
+    },
+    {
+     "text": "tak",
+     "start": 2.945,
+     "end": 3.345
+    },
+    {
+     "text": "masuk",
+     "start": 3.345,
+     "end": 3.665
+    },
+    {
+     "text": "akal",
+     "start": 3.665,
+     "end": 4.125
+    },
+    {
+     "text": "sangat.",
+     "start": 4.125,
+     "end": 4.505
+    }
+   ],
+   "removed": 0.4
+  },
+  {
+   "id": "a2-problem",
+   "src": "assets/a2-problem.mp4",
+   "duration": 8.4,
+   "cuts": [
+    0.197,
+    1.131,
+    4.849
+   ],
+   "words": [
+    {
+     "text": "Akak-akak,",
+     "start": 0.197,
+     "end": 0.92
+    },
+    {
+     "text": "kalau",
+     "start": 0.94,
+     "end": 1.131
+    },
+    {
+     "text": "korang",
+     "start": 1.268,
+     "end": 1.668
+    },
+    {
+     "text": "ada",
+     "start": 1.668,
+     "end": 1.788
+    },
+    {
+     "text": "masalah",
+     "start": 1.788,
+     "end": 2.248
+    },
+    {
+     "text": "rambut",
+     "start": 2.248,
+     "end": 2.828
+    },
+    {
+     "text": "gugur,",
+     "start": 2.828,
+     "end": 3.248
+    },
+    {
+     "text": "rambut",
+     "start": 3.348,
+     "end": 3.748
+    },
+    {
+     "text": "cepat",
+     "start": 3.748,
+     "end": 4.028
+    },
+    {
+     "text": "patah",
+     "start": 4.028,
+     "end": 4.488
+    },
+    {
+     "text": "kan,",
+     "start": 4.488,
+     "end": 4.628
+    },
+    {
+     "text": "korang",
+     "start": 4.849,
+     "end": 5.031
+    },
+    {
+     "text": "boleh",
+     "start": 5.031,
+     "end": 5.171
+    },
+    {
+     "text": "try",
+     "start": 5.171,
+     "end": 5.491
+    },
+    {
+     "text": "guna",
+     "start": 5.491,
+     "end": 6.011
+    },
+    {
+     "text": "shampoo",
+     "start": 6.011,
+     "end": 6.351
+    },
+    {
+     "text": "L'Oréal",
+     "start": 6.351,
+     "end": 6.891
+    },
+    {
+     "text": "Elseve",
+     "start": 7.251,
+     "end": 7.731
+    },
+    {
+     "text": "yang",
+     "start": 7.731,
+     "end": 7.871
+    },
+    {
+     "text": "ni",
+     "start": 7.871,
+     "end": 8.071
+    },
+    {
+     "text": "tau.",
+     "start": 8.071,
+     "end": 8.211
+    }
+   ],
+   "removed": 0.6
+  },
+  {
+   "id": "a3-arginine",
+   "src": "assets/a3-arginine.mp4",
+   "duration": 2.6,
+   "cuts": [
+    0.196,
+    1.24
+   ],
+   "words": [
+    {
+     "text": "Dalam",
+     "start": 0.196,
+     "end": 0.616
+    },
+    {
+     "text": "ni",
+     "start": 0.616,
+     "end": 0.696
+    },
+    {
+     "text": "korang,",
+     "start": 0.696,
+     "end": 1.056
+    },
+    {
+     "text": "dia",
+     "start": 1.24,
+     "end": 1.386
+    },
+    {
+     "text": "ada",
+     "start": 1.386,
+     "end": 1.586
+    },
+    {
+     "text": "arginine",
+     "start": 1.586,
+     "end": 2.126
+    },
+    {
+     "text": "essence.",
+     "start": 2.126,
+     "end": 2.446
+    }
+   ],
+   "removed": 0.42
+  },
+  {
+   "id": "a4-benefit",
+   "src": "assets/a4-benefit.mp4",
+   "duration": 5.0,
+   "cuts": [],
+   "words": [
+    {
+     "text": "memang",
+     "start": 0.02,
+     "end": 0.06
+    },
+    {
+     "text": "difokus",
+     "start": 0.06,
+     "end": 0.68
+    },
+    {
+     "text": "tau",
+     "start": 0.68,
+     "end": 0.92
+    },
+    {
+     "text": "untuk",
+     "start": 0.92,
+     "end": 1.1
+    },
+    {
+     "text": "bantu",
+     "start": 1.1,
+     "end": 1.58
+    },
+    {
+     "text": "rawat",
+     "start": 1.58,
+     "end": 1.82
+    },
+    {
+     "text": "masalah",
+     "start": 1.82,
+     "end": 2.18
+    },
+    {
+     "text": "rambut",
+     "start": 2.18,
+     "end": 2.6
+    },
+    {
+     "text": "gugur",
+     "start": 2.6,
+     "end": 3.0
+    },
+    {
+     "text": "dan",
+     "start": 3.0,
+     "end": 3.2
+    },
+    {
+     "text": "rambut",
+     "start": 3.2,
+     "end": 3.68
+    },
+    {
+     "text": "yang",
+     "start": 3.68,
+     "end": 3.84
+    },
+    {
+     "text": "cepat",
+     "start": 3.84,
+     "end": 4.42
+    },
+    {
+     "text": "patah.",
+     "start": 4.42,
+     "end": 4.92
+    }
+   ],
+   "removed": -0.04
+  },
+  {
+   "id": "a5-combo",
+   "src": "assets/a5-combo.mp4",
+   "duration": 2.912,
+   "cuts": [],
+   "words": [
+    {
+     "text": "Beli",
+     "start": 0.0,
+     "end": 0.352
+    },
+    {
+     "text": "kombo",
+     "start": 0.352,
+     "end": 0.812
+    },
+    {
+     "text": "macam",
+     "start": 0.812,
+     "end": 0.972
+    },
+    {
+     "text": "ni",
+     "start": 0.972,
+     "end": 1.212
+    },
+    {
+     "text": "kan,",
+     "start": 1.212,
+     "end": 1.332
+    },
+    {
+     "text": "lagi",
+     "start": 1.392,
+     "end": 1.592
+    },
+    {
+     "text": "jimat",
+     "start": 1.592,
+     "end": 1.852
+    },
+    {
+     "text": "lagi",
+     "start": 1.852,
+     "end": 2.052
+    },
+    {
+     "text": "berbaloi.",
+     "start": 2.052,
+     "end": 2.792
+    }
+   ],
+   "removed": 0.21
+  },
+  {
+   "id": "a6-stock",
+   "src": "assets/a6-stock.mp4",
+   "duration": 2.567,
+   "cuts": [],
+   "words": [
+    {
+     "text": "Sementara",
+     "start": 0.08,
+     "end": 0.54
+    },
+    {
+     "text": "masih",
+     "start": 0.54,
+     "end": 0.82
+    },
+    {
+     "text": "ada",
+     "start": 0.82,
+     "end": 1.06
+    },
+    {
+     "text": "stok",
+     "start": 1.06,
+     "end": 1.4
+    },
+    {
+     "text": "kan,",
+     "start": 1.4,
+     "end": 1.52
+    },
+    {
+     "text": "pergilah",
+     "start": 1.62,
+     "end": 2.2
+    },
+    {
+     "text": "korang.",
+     "start": 2.2,
+     "end": 2.44
+    }
+   ],
+   "removed": -0.01
+  },
+  {
+   "id": "a7-cta",
+   "src": "assets/a7-cta.mp4",
+   "duration": 3.2,
+   "cuts": [],
+   "words": [
+    {
+     "text": "Yang",
+     "start": 0.0,
+     "end": 0.412
+    },
+    {
+     "text": "mana",
+     "start": 0.412,
+     "end": 0.612
+    },
+    {
+     "text": "nak",
+     "start": 0.612,
+     "end": 0.772
+    },
+    {
+     "text": "grab,",
+     "start": 0.772,
+     "end": 1.052
+    },
+    {
+     "text": "pergi",
+     "start": 1.212,
+     "end": 1.432
+    },
+    {
+     "text": "grab",
+     "start": 1.432,
+     "end": 1.672
+    },
+    {
+     "text": "laju-laju",
+     "start": 1.672,
+     "end": 2.092
+    },
+    {
+     "text": "dekat",
+     "start": 2.092,
+     "end": 2.252
+    },
+    {
+     "text": "bag",
+     "start": 2.252,
+     "end": 2.392
+    },
+    {
+     "text": "kuning",
+     "start": 2.392,
+     "end": 2.772
+    },
+    {
+     "text": "korang.",
+     "start": 2.772,
+     "end": 3.072
+    }
+   ],
+   "removed": 0.28
+  }
+ ],
+ "broll": [
+  {
+   "id": "r-bottles",
+   "src": "assets/r-bottles.mp4",
+   "duration": 3.0
+  },
+  {
+   "id": "r-label",
+   "src": "assets/r-label.mp4",
+   "duration": 3.2
+  },
+  {
+   "id": "r-pump",
+   "src": "assets/r-pump.mp4",
+   "duration": 3.0
+  },
+  {
+   "id": "r-lather",
+   "src": "assets/r-lather.mp4",
+   "duration": 3.2
+  },
+  {
+   "id": "r-duo",
+   "src": "assets/r-duo.mp4",
+   "duration": 3.0
+  },
+  {
+   "id": "r-hero",
+   "src": "assets/r-hero.mp4",
+   "duration": 3.6
+  },
+  {
+   "id": "r-gel",
+   "src": "assets/r-gel.mp4",
+   "duration": 3.6
+  },
+  {
+   "id": "r-touch",
+   "src": "assets/r-touch.mp4",
+   "duration": 3.5
+  },
+  {
+   "id": "r-back",
+   "src": "assets/r-back.mp4",
+   "duration": 3.4
+  },
+  {
+   "id": "r-foam",
+   "src": "assets/r-foam.mp4",
+   "duration": 3.0
+  }
+ ]
+}
