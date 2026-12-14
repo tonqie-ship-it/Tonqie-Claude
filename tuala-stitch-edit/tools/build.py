@@ -17,16 +17,15 @@ SEGS = [
     ("p3",   20.80, 24.30, 1.0),   # Kadang-kadang abang pakai tuala, adik-adik pakai tuala abang
     ("p4",   24.70, 27.25, 1.0),   # Kadang-kadang tuala kita pun dia pakai juga
     ("rev",  33.98, 37.40, 1.0),   # Yang ni korang, boleh dapatkan tuala cantik, warna ceria kan
-    ("kar",  37.40, 42.48, 1.0),   # banyak lagi karakter kartun ... beg kuning
+    ("kar",  37.40, 40.15, 1.0),   # banyak lagi karakter kartun yang lain tau
     ("suka", 43.85, 46.75, 1.0),   # Tunjuk dekat anak-anak, confirm anak-anak suka tau
     ("saiz", 46.80, 52.30, 1.0),   # saiz besar ... 70 x 140 cm
     ("mak",  53.05, 54.62, 1.0),   # Mak-mak pun boleh pakai
-    ("demo", 55.85, 58.95, 1.0),   # Nampak tak korang? Kalau kita pakai dekat atas ni kan?
+    ("demo", 56.60, 58.95, 1.0),   # Kalau kita pakai dekat atas ni kan?
     ("dada", 59.65, 62.35, 1.0),   # Atas dada, sampai dekat lutut
-    ("broll",63.00, 67.00, 2.0),   # silent demo, 2x
-    ("ben1", 69.05, 70.45, 1.0),   # Yang ni korang, bila
+    ("lipat",78.15, 84.95, 1.0),   # CONSIDERATION: lipat ... colour striking
+    ("ben1", 69.05, 70.45, 1.0),   # BOFU: Yang ni korang, bila
     ("ben2", 70.98, 77.70, 1.0),   # anak-anak dah ada tuala sendiri ... berebut-rebut
-    ("lipat",78.15, 84.95, 1.0),   # lipat ... colour striking
     ("cta1", 85.45, 87.30, 1.0),   # Mak-mak yang mana nak dapatkan tuala?
     ("cta2", 87.88, 89.90, 1.0),   # Tuala kartun macam ni kan?
     ("cta3", 90.35, 93.45, 1.0),   # Pergi grab laju-laju dekat beg kuning
@@ -134,11 +133,11 @@ cam_moves = {
     "p3":    [(0, 1.0, None, 0, 0), (1.55, 1.14, "power3.out", 0.22, 0)],
     "p4":    [(0, 1.2, None, 0, 0), (0.0, 1.26, "none", 2.5, 0)],
     "rev":   [(0, 1.45, None, 0, 0), (0.0, 1.0, "expo.out", 0.6, 0), (1.65, 1.1, "power3.out", 0.25, 0)],
-    "kar":   [(0, 1.0, None, 0, 0), (0.0, 1.07, "none", 5.0, 0)],
+    "kar":   [(0, 1.0, None, 0, 0), (0.0, 1.05, "none", 2.7, 0)],
     "suka":  [(0, 1.18, None, 0, 0), (1.3, 1.28, "power3.out", 0.2, 0)],
     "saiz":  [(0, 1.0, None, 0, 0), (3.85, 1.12, "power3.out", 0.22, 0)],
     "mak":   [(0, 1.2, None, 0, 0), (0.0, 1.26, "none", 1.5, 0)],
-    "demo":  [(0, 1.0, None, 0, 0), (0.0, 1.05, "none", 3.0, 0)],
+    "demo":  [(0, 1.0, None, 0, 0), (0.0, 1.05, "none", 2.3, 0)],
     "dada":  [(0, 1.0, None, 0, 0)],
     "broll": [(0, 1.12, None, 0, 0), (0.0, 1.0, "power2.inOut", 2.0, 0)],
     "ben1":  [(0, 1.18, None, 0, 0)],
@@ -191,7 +190,7 @@ def sfx(name, t, vol=0.5):
     SFX.append((name, t, vol))
 sfx("impact-bass-1", 0.03, 0.5)
 sfx("whoosh-short", 0.30, 0.28)                    # title wipe
-sfx("key-press", T(17.38), 0.45)                   # ANAK RAMAI label
+sfx("key-press", at("p1", 0.2), 0.45)                   # ANAK RAMAI label
 sfx("key-press", T(19.86), 0.45)                   # ASYIK TERTUKAR label
 sfx("key-press", T(21.32), 0.45)                   # ABANG
 sfx("key-press", T(22.42), 0.45)                   # ADIK
@@ -200,7 +199,6 @@ sfx("glitch-3", T(25.44), 0.2)                     # mak's towel too
 sfx("whoosh-cinematic", at("rev") - 0.35, 0.4)     # white flash cut
 sfx("sparkle", at("rev", 0.3), 0.32)               # icon + TUALA KARTUN
 sfx("whoosh", T(38.64) - 0.05, 0.26)               # BANYAK KARAKTER wipe
-sfx("key-press", T(41.88), 0.45)                   # BEG KUNING label
 sfx("pop", T(45.6), 0.4)                           # ANAK SUKA badge
 sfx("whoosh-short", T(48.3) - 0.05, 0.26)          # SAIZ BESAR
 sfx("whoosh-short", T(49.66), 0.22)                # 70 line
@@ -211,7 +209,8 @@ sfx("key-press", at("mak", 0.05), 0.45)            # MAK-MAK label
 sfx("key-press", T(59.8), 0.45)                    # ATAS DADA
 sfx("whoosh-short", T(60.3), 0.22)                 # neon bracket
 sfx("key-press", T(61.5), 0.45)                    # SAMPAI LUTUT
-sfx("whoosh-short", at("broll") - 0.04, 0.26)
+sfx("whoosh-short", at("lipat") - 0.04, 0.26)
+sfx("whoosh-short", at("ben1") - 0.04, 0.26)
 sfx("pop", T(72.44), 0.36)                         # TUALA SENDIRI
 sfx("pop", T(74.0), 0.36)                          # TAK TERTUKAR
 sfx("pop", T(76.04), 0.36)                         # TAK BEREBUT
@@ -240,8 +239,8 @@ scene("pain", at("p1"), at("rev") - at("p1"))
 scene("reveal", at("rev") - 0.2, at("kar") - at("rev") + 0.2)
 scene("kartun", at("kar"), at("saiz") - at("kar"))
 scene("size", at("saiz"), at("demo") - at("saiz") + 0.45)
-scene("body", at("demo"), at("ben1") - at("demo"))
-scene("benefit", at("ben1"), at("cta1") - at("ben1"))
+scene("body", at("demo"), at("lipat") - at("demo"))
+scene("benefit", at("lipat"), at("cta1") - at("lipat"))
 scene("cta", at("cta1") - 0.2, TOTAL - at("cta1") + 0.2)
 scene("captions", 0, TOTAL, "captions")
 
@@ -395,14 +394,14 @@ files["hook-title"] = scene_file("hook-title", f'''
 # ---- pain: typed labels, neon swap arc
 sd = SCENES[1][2]; r = lambda t: rel("pain", t)
 files["pain"] = scene_file("pain", "", f'''
-{lbl("l-ramai", "ANAK RAMAI?", 170, 1010)}
+{lbl("l-ramai", "MAK-MAK, ANAK RAMAI?", 170, 1010)}
 {lbl("l-tukar", "ASYIK TERTUKAR", 170, 1010)}
 {lbl("l-abang", "ABANG", 150, 930)}
 {lbl("l-adik", "ADIK", 560, 1100)}
     {SVG_OPEN}{neon_path("swap", "M300 1000 C 420 1010, 520 1030, 580 1090", 7)}{neon_path("swap2", "M560 1160 C 450 1160, 330 1110, 270 1000", 7)}</svg>
 {lbl("l-mak", "TUALA MAK PUN KENA!", 170, 1010)}
 ''', f'''
-    label("#l-ramai", {r(T(17.38))}, {r(at("p2"))});
+    label("#l-ramai", {r(at("p1", 0.15))}, {r(at("p2"))});
     label("#l-tukar", {r(T(19.86))}, {r(at("p3"))});
     label("#l-abang", {r(T(21.32))}, {r(at("p4"))});
     label("#l-adik", {r(T(22.42))}, {r(at("p4"))});
@@ -444,17 +443,12 @@ files["kartun"] = scene_file("kartun", f'''
       <div><span id="kt2" class="wipe big blu">KARAKTER</span></div>
     </div>
     {SVG_OPEN}{neon_path("kul", "M170 500 C 380 490, 620 450, 860 390", 7)}</svg>
-    <div id="l-beg" class="lbl" data-txt="BEG KUNING" style="left:170px;top:1010px;padding-left:12px">&nbsp;</div>
-    <div id="l-begi" class="ab" style="left:118px;top:1012px;width:46px;height:46px">{BAG.replace('style="width:34px;height:34px;vertical-align:-5px;margin-right:8px"', 'style="width:46px;height:46px"')}</div>
 {badge("bsuka", "ANAK", "SUKA!", 600, 1020, 140)}
 ''', f'''
     wipeIn("#kt1", {r(T(38.3))}, 0.36);
     wipeIn("#kt2", {r(T(38.64))}, 0.4);
     draw("#kul", {r(T(38.8))}, 0.5);
-    blurOut("#kt, #kul", {r(T(41.6))});
-    label("#l-beg", {r(T(41.88))}, {r(at("suka"))});
-    tl.fromTo("#l-begi", {{ scale: 0, rotation: -30 }}, {{ scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }}, {r(T(41.88))});
-    blurOut("#l-begi", {r(at("suka"))});
+    blurOut("#kt, #kul", {r(at("suka"))});
 {badge_js("bsuka", r(T(45.6)), sd)}
 ''', sd)
 
@@ -497,7 +491,7 @@ files["body"] = scene_file("body", "", f'''
 
 # ---- benefits: icon + big white word, one at a time; then CORAK CANTIK / WARNA STRIKING
 sd = SCENES[6][2]; r = lambda t: rel("benefit", t)
-bens = [("TUALA", "SENDIRI", T(72.44), T(74.0)), ("TAK", "TERTUKAR", T(74.0), T(76.04)), ("TAK", "BEREBUT", T(76.04), at("lipat"))]
+bens = [("TUALA", "SENDIRI", T(72.44), T(74.0)), ("TAK", "TERTUKAR", T(74.0), T(76.04)), ("TAK", "BEREBUT", T(76.04), at("cta1"))]
 b_html = "\n".join(f'    <div id="bt{i}" class="ctr big" style="top:300px;font-size:64px;display:flex;align-items:center;justify-content:center;gap:16px"><span class="neon" style="display:inline-block;width:72px;height:72px">{CHECK}</span><span>{a} <span class="blu">{b}</span></span></div>' for i, (a, b, _, _) in enumerate(bens))
 b_js = "\n".join(
     f'    tl.fromTo("#bt{i}", {{ opacity: 0, filter: "blur(14px)", scale: 1.1 }}, {{ opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.26, ease: "power4.out" }}, {r(s)});\n'
@@ -518,7 +512,7 @@ files["benefit"] = scene_file("benefit", f'''
     wipeIn("#ct1", {r(T(81.32))}, 0.38);
     wipeIn("#ct2", {r(T(83.78))}, 0.42);
     draw("#carc", {r(T(83.9))}, 0.5);
-    blurOut("#ct, #carc", {sd});
+    blurOut("#ct, #carc", {r(at("ben1"))});
 ''', sd)
 
 # ---- CTA: red colour wash, WAJIB ADA badge, promo card, typed price label

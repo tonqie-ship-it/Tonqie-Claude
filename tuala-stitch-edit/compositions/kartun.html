@@ -23,8 +23,6 @@
       <div><span id="kt2" class="wipe big blu">KARAKTER</span></div>
     </div>
     <svg class="ab neon" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore><path id="kul" d="M170 500 C 380 490, 620 450, 860 390" fill="none" stroke="#3DA9FF" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
-    <div id="l-beg" class="lbl" data-txt="BEG KUNING" style="left:170px;top:1010px;padding-left:12px">&nbsp;</div>
-    <div id="l-begi" class="ab" style="left:118px;top:1012px;width:46px;height:46px"><svg viewBox="0 0 100 100" style="width:46px;height:46px"><path d="M18 34 H82 L76 92 H24Z" fill="#FFD400" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round"/><path d="M34 40 V28 a16 16 0 0 1 32 0 V40" fill="none" stroke="#0b0b0b" stroke-width="7" stroke-linecap="round"/></svg></div>
     <div id="bsuka" class="ab" style="left:460px;top:880px;width:280px;height:280px">
       <svg id="bsuka-ring" class="ab neon" style="left:0;top:0" width="280" height="280" viewBox="0 0 200 200">
         <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 9"/>
@@ -56,15 +54,12 @@
     wipeIn("#kt1", 0.9, 0.36);
     wipeIn("#kt2", 1.2333, 0.4);
     draw("#kul", 1.4, 0.5);
-    blurOut("#kt, #kul", 4.2);
-    label("#l-beg", 4.4667, 5.0667);
-    tl.fromTo("#l-begi", { scale: 0, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2)" }, 4.4667);
-    blurOut("#l-begi", 5.0667);
-    tl.fromTo("#bsuka", { scale: 0, rotation: -40, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 6.8333);
-    tl.fromTo("#bsuka-ring", { rotation: 0 }, { rotation: 120, duration: 2.4, ease: "none" }, 6.8333);
-    blurOut("#bsuka", 7.9667);
+    blurOut("#kt, #kul", 2.7333);
+    tl.fromTo("#bsuka", { scale: 0, rotation: -40, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 4.4667);
+    tl.fromTo("#bsuka-ring", { rotation: 0 }, { rotation: 120, duration: 2.4, ease: "none" }, 4.4667);
+    blurOut("#bsuka", 5.6333);
 
-    tl.set({}, {}, 7.9667);
+    tl.set({}, {}, 5.6333);
     window.__timelines["kartun"] = tl;
   </script>
 </template>

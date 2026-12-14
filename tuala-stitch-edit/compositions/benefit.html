@@ -48,16 +48,16 @@
     const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
 
 
-    tl.fromTo("#bt0", { opacity: 0, filter: "blur(14px)", scale: 1.1 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.26, ease: "power4.out" }, 2.8667);
-    blurOut("#bt0", 4.4333);
-    tl.fromTo("#bt1", { opacity: 0, filter: "blur(14px)", scale: 1.1 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.26, ease: "power4.out" }, 4.4333);
-    blurOut("#bt1", 6.4667);
-    tl.fromTo("#bt2", { opacity: 0, filter: "blur(14px)", scale: 1.1 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.26, ease: "power4.out" }, 6.4667);
-    blurOut("#bt2", 8.1333);
-    wipeIn("#ct1", 11.3, 0.38);
-    wipeIn("#ct2", 13.7667, 0.42);
-    draw("#carc", 13.9, 0.5);
-    blurOut("#ct, #carc", 14.9333);
+    tl.fromTo("#bt0", { opacity: 0, filter: "blur(14px)", scale: 1.1 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.26, ease: "power4.out" }, 9.6667);
+    blurOut("#bt0", 11.2333);
+    tl.fromTo("#bt1", { opacity: 0, filter: "blur(14px)", scale: 1.1 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.26, ease: "power4.out" }, 11.2333);
+    blurOut("#bt1", 13.2667);
+    tl.fromTo("#bt2", { opacity: 0, filter: "blur(14px)", scale: 1.1 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.26, ease: "power4.out" }, 13.2667);
+    blurOut("#bt2", 14.9333);
+    wipeIn("#ct1", 3.1667, 0.38);
+    wipeIn("#ct2", 5.6333, 0.42);
+    draw("#carc", 5.7667, 0.5);
+    blurOut("#ct, #carc", 6.8);
 
     tl.set({}, {}, 14.9333);
     window.__timelines["benefit"] = tl;
