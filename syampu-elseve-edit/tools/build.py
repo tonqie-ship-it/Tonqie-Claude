@@ -16,8 +16,8 @@ SEGS = [
     ("p1",    49.88, 52.65),  # Kalau setiap kali mandi ataupun sikat rambut,
     ("p2",    53.08, 59.35),  # penuh rambut pada sikat ... atas lantai kan, korang patut tukar tau syampu dekat rumah tu.
     ("sol",   32.05, 35.60),  # korang boleh try guna syampu L'Oreal Elseve yang ni tau.
-    ("ess",   36.95, 39.46),  # Dalam ni korang, dia ada arginine essence.
-    ("fok",   42.84, 49.24),  # (So) yang ni memang difokus tau untuk bantu rawat masalah rambut gugur dan rambut yang cepat patah.
+    ("ess",   36.95, 39.95),  # Dalam ni korang, dia ada arginine essence.
+    ("fok",   44.36, 49.24),  # memang difokus tau untuk bantu rawat masalah rambut gugur dan rambut yang cepat patah.
     ("dua",   21.40, 26.62),  # Dua botol macam ni dengan satu harga memang tak masuk akal sangat.
     ("hrg1",   1.08,  1.84),  # Harga ni
     ("hrg2",   2.22,  6.97),  # saya rasa memang sangat berbaloi. ... bukan dapat botol kecil, yang ni dapat botol besar.
@@ -107,7 +107,7 @@ cam_moves = {
     "p2":   [(0, 1.16, None, 0), (0.25, 1.24, "power3.out", 0.2)],
     "sol":  [(0, 1.32, None, 0), (0.0, 1.0, "expo.out", 0.6)],
     "ess":  [(0, 1.0, None, 0), (1.5, 1.12, "power3.out", 0.22)],
-    "fok":  [(0, 1.0, None, 0), (0.0, 1.07, "none", 6.4)],
+    "fok":  [(0, 1.0, None, 0), (0.0, 1.07, "none", 5.0)],
     "dua":  [(0, 1.14, None, 0), (0.0, 1.0, "power2.out", 1.4)],
     "hrg1": [(0, 1.18, None, 0)],
     "hrg2": [(0, 1.0, None, 0), (0.45, 1.1, "power3.out", 0.22)],
