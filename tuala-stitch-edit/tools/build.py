@@ -11,25 +11,25 @@ W, H = 1080, 1920
 # ---------------------------------------------------------------- cut list
 # (id, src_in, src_out, rate, framing)  framing: (scale, x, y) of the camera wrapper
 SEGS = [
-    ("hook",  0.80,  4.60, 1.0),   # Tak adalah tuala anak dengan mak asyik tertukar korang
-    ("p1",   15.72, 18.45, 1.0),   # Korang yang mana ada anak ramai dekat rumah
+    ("hook",  0.80, 4.62, 1.0),   # Tak adalah tuala anak dengan mak asyik tertukar korang
+    ("p1",   15.72, 18.78, 1.0),   # Korang yang mana ada anak ramai dekat rumah
     ("p2",   19.15, 20.80, 1.0),   # mesti asyik tertukar tuala kan?
-    ("p3",   20.80, 24.30, 1.0),   # Kadang-kadang abang pakai tuala, adik-adik pakai tuala abang
-    ("p4",   24.70, 27.25, 1.0),   # Kadang-kadang tuala kita pun dia pakai juga
+    ("p3",   20.80, 24.35, 1.0),   # Kadang-kadang abang pakai tuala, adik-adik pakai tuala abang
+    ("p4",   24.76, 27.31, 1.0),   # Kadang-kadang tuala kita pun dia pakai juga
     ("rev",  33.98, 37.40, 1.0),   # Yang ni korang, boleh dapatkan tuala cantik, warna ceria kan
-    ("kar",  37.40, 40.15, 1.0),   # banyak lagi karakter kartun yang lain tau
-    ("suka", 43.85, 46.75, 1.0),   # Tunjuk dekat anak-anak, confirm anak-anak suka tau
-    ("saiz", 46.80, 52.30, 1.0),   # saiz besar ... 70 x 140 cm
-    ("mak",  53.05, 54.62, 1.0),   # Mak-mak pun boleh pakai
-    ("demo", 56.60, 58.95, 1.0),   # Kalau kita pakai dekat atas ni kan?
-    ("dada", 59.65, 62.35, 1.0),   # Atas dada, sampai dekat lutut
-    ("lipat",78.15, 84.95, 1.0),   # CONSIDERATION: lipat ... colour striking
-    ("ben1", 69.05, 70.45, 1.0),   # BOFU: Yang ni korang, bila
-    ("ben2", 70.98, 77.70, 1.0),   # anak-anak dah ada tuala sendiri ... berebut-rebut
-    ("cta1", 85.45, 87.30, 1.0),   # Mak-mak yang mana nak dapatkan tuala?
-    ("cta2", 87.88, 89.90, 1.0),   # Tuala kartun macam ni kan?
+    ("kar",  37.40, 40.24, 1.0),   # banyak lagi karakter kartun yang lain tau
+    ("suka", 44.12, 46.80, 1.0),   # Tunjuk dekat anak-anak, confirm anak-anak suka tau
+    ("saiz", 46.80, 52.35, 1.0),   # saiz besar ... 70 x 140 cm
+    ("mak",  53.10, 54.70, 1.0),   # Mak-mak pun boleh pakai
+    ("demo", 56.70, 59.00, 1.0),   # Kalau kita pakai dekat atas ni kan?
+    ("dada", 59.45, 62.30, 1.0),   # Atas dada, sampai dekat lutut
+    ("lipat",78.20, 84.95, 1.0),   # CONSIDERATION: lipat ... colour striking
+    ("ben1", 69.10, 70.45, 1.0),   # BOFU: Yang ni korang, bila
+    ("ben2", 70.98, 77.80, 1.0),   # anak-anak dah ada tuala sendiri ... berebut-rebut
+    ("cta1", 85.48, 87.30, 1.0),   # Mak-mak yang mana nak dapatkan tuala?
+    ("cta2", 87.88, 89.92, 1.0),   # Tuala kartun macam ni kan?
     ("cta3", 90.35, 93.45, 1.0),   # Pergi grab laju-laju dekat beg kuning
-    ("cta4", 93.85, 95.45, 1.0),   # Tengok korang dapat harga berapa
+    ("cta4", 93.85, 95.53, 1.0),   # Tengok korang dapat harga berapa
 ]
 FPS = 30
 def q(t):  # snap to frame grid
