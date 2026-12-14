@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .ab { position: absolute; }
+    .lbl { position: absolute; background: #fff; color: #0b0b0b; font-weight: 800; font-size: 34px; letter-spacing: .03em;
+            padding: 6px 16px 5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+    .big { color: #fff; font-weight: 900; letter-spacing: -.01em; line-height: .98; text-transform: uppercase;
+            text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+    .blu { color: #5BB6FF; -webkit-text-stroke: 2px #0a2c6e; paint-order: stroke fill;
+            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 22px rgba(61,169,255,.75), 0 0 46px rgba(30,107,255,.5); }
+    .neon { filter: drop-shadow(0 0 6px #3DA9FF) drop-shadow(0 0 16px #1E6BFF); }
+    .ctr { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .wipe { display: inline-block; }
+
+  </style>
+  <div id="root" data-composition-id="focus" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="l-fok" class="lbl" data-txt="DIFOKUS UNTUK BANTU RAWAT" style="left:228px;top:150px;">&nbsp;</div>
+    <div id="fk0" class="ctr big" style="left:60px;width:960px;top:230px;font-size:66px;display:flex;align-items:center;justify-content:center;gap:16px"><span class="neon" style="display:inline-block;width:70px;height:70px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#3DA9FF" stroke-width="8"/><path d="M28 52 L44 67 L73 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>RAMBUT <span class="blu">GUGUR</span></span></div>
+    <div id="fk1" class="ctr big" style="left:60px;width:960px;top:326px;font-size:66px;display:flex;align-items:center;justify-content:center;gap:16px"><span class="neon" style="display:inline-block;width:70px;height:70px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#3DA9FF" stroke-width="8"/><path d="M28 52 L44 67 L73 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>RAMBUT <span class="blu">CEPAT PATAH</span></span></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const typeIn = (sel, t, dur) => {
+      const el = document.querySelector(sel); const txt = el.dataset.txt; const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: dur, ease: "none", immediateRender: false,
+        onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)) || "\u00a0"; } }, t);
+    };
+    const label = (sel, t, out) => {
+      tl.fromTo(sel, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power3.out", transformOrigin: "0% 50%" }, t);
+      typeIn(sel, t + 0.06, Math.min(0.45, 0.035 * document.querySelector(sel).dataset.txt.length));
+      if (out !== undefined) tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out - 0.16);
+    };
+    const wipeIn = (sel, t, dur) => tl.fromTo(sel, { clipPath: "inset(-20% 100% -20% 0%)" },
+      { clipPath: "inset(-20% -15% -20% -15%)", duration: dur || 0.4, ease: "power3.out" }, t);
+    const draw = (sel, t, dur) => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1.1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.5, ease: "power2.inOut" }, t);
+    const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+
+
+    label("#l-fok", 1.5667);
+    tl.fromTo("#fk0", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 3.5667);
+    tl.fromTo("#fk1", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 4.7667);
+    blurOut("#l-fok, #fk0, #fk1", 6.4);
+
+    tl.set({}, {}, 6.4);
+    window.__timelines["focus"] = tl;
+  </script>
+</template>

@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .ab { position: absolute; }
+    .lbl { position: absolute; background: #fff; color: #0b0b0b; font-weight: 800; font-size: 34px; letter-spacing: .03em;
+            padding: 6px 16px 5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+    .big { color: #fff; font-weight: 900; letter-spacing: -.01em; line-height: .98; text-transform: uppercase;
+            text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+    .blu { color: #5BB6FF; -webkit-text-stroke: 2px #0a2c6e; paint-order: stroke fill;
+            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 22px rgba(61,169,255,.75), 0 0 46px rgba(30,107,255,.5); }
+    .neon { filter: drop-shadow(0 0 6px #3DA9FF) drop-shadow(0 0 16px #1E6BFF); }
+    .ctr { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .wipe { display: inline-block; }
+
+    #rv-ic { left: 490px; top: 140px; width: 100px; height: 100px; }
+    #rv-t { top: 250px; font-size: 84px; left: 60px; width: 960px; }
+    #es-ic { left: 494px; top: 140px; width: 92px; height: 92px; }
+    #es-t { top: 242px; left: 60px; width: 960px; font-size: 72px; }
+
+  </style>
+  <div id="root" data-composition-id="reveal" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="rv-ic" class="ab neon"><svg viewBox="0 0 100 100"><path d="M50 2 L61 39 L98 50 L61 61 L50 98 L39 61 L2 50 L39 39Z" fill="#3DA9FF"/></svg></div>
+    <div id="rv-t" class="ctr big">SYAMPU <span class="blu">ELSEVE</span></div>
+    <div id="es-ic" class="ab neon"><svg viewBox="0 0 100 100"><path d="M50 6 C 50 6, 18 44, 18 64 a32 32 0 0 0 64 0 C 82 44, 50 6, 50 6Z" fill="none" stroke="#3DA9FF" stroke-width="8"/><path d="M36 66 a14 14 0 0 0 14 14" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg></div>
+    <div id="es-t" class="ctr big">ARGININE <span class="blu">ESSENCE</span></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const typeIn = (sel, t, dur) => {
+      const el = document.querySelector(sel); const txt = el.dataset.txt; const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: dur, ease: "none", immediateRender: false,
+        onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)) || "\u00a0"; } }, t);
+    };
+    const label = (sel, t, out) => {
+      tl.fromTo(sel, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power3.out", transformOrigin: "0% 50%" }, t);
+      typeIn(sel, t + 0.06, Math.min(0.45, 0.035 * document.querySelector(sel).dataset.txt.length));
+      if (out !== undefined) tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out - 0.16);
+    };
+    const wipeIn = (sel, t, dur) => tl.fromTo(sel, { clipPath: "inset(-20% 100% -20% 0%)" },
+      { clipPath: "inset(-20% -15% -20% -15%)", duration: dur || 0.4, ease: "power3.out" }, t);
+    const draw = (sel, t, dur) => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1.1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.5, ease: "power2.inOut" }, t);
+    const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+
+
+    tl.fromTo("#rv-ic", { scale: 0, rotation: -90, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.5, ease: "back.out(1.8)" }, 0.3);
+    tl.fromTo("#rv-t", { opacity: 0, filter: "blur(14px)", scale: 1.12 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.32, ease: "power4.out" }, 0.38);
+    blurOut("#rv-ic, #rv-t", 3.7667);
+    tl.fromTo("#es-ic", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 5.2667);
+    tl.fromTo("#es-t", { opacity: 0, filter: "blur(14px)", scale: 1.12 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "power4.out" }, 5.3667);
+    blurOut("#es-ic, #es-t", 6.2667);
+
+    tl.set({}, {}, 6.2667);
+    window.__timelines["reveal"] = tl;
+  </script>
+</template>
