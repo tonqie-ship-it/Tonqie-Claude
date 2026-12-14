@@ -93,7 +93,7 @@ placed = [w for w in placed if not (w["seg"] == "ess" and w["text"].lower() == "
 
 # ---------------------------------------------------------------- look
 FONT = "'Montserrat', sans-serif"
-NEON = "#3DA9FF"
+NEON = "#E9A882"   # rose gold, matched to the pump caps
 GRADE = {"preset": "skin-soft", "intensity": 0.5,
          "adjust": {"exposure": -0.02, "contrast": 0.12, "highlights": -0.14, "shadows": 0.03,
                     "whites": -0.02, "blacks": -0.07, "temperature": 0.015, "tint": 0.0,
