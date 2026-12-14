@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .stk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .stk.lo { width: 660px; }
+    .word { display: inline-block; }
+    .out { color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; }
+    .chip { display: inline-block; padding: 18px 34px; border-radius: 999px; font-weight: 900; font-size: 46px;
+             letter-spacing: .01em; box-shadow: 0 10px 0 rgba(0,0,0,.28); }
+
+    #s-t { top: 300px; }
+    #s-t span { font-size: 82px; font-weight: 900; }
+    #s-t .y { color: #FFD400; }
+    #s-dim { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    #s-num { top: 400px; }
+    #s-num span { font-size: 88px; font-weight: 900; color: #FFD400; }
+    #s-mak { top: 390px; }
+    #s-mak .chip { background: #E6007E; color:#fff; font-size: 40px; transform: rotate(-3deg); }
+
+  </style>
+  <div id="root" data-composition-id="size" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <svg id="s-dim" viewBox="0 0 1080 1920" data-layout-ignore>
+      <g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round">
+        <line id="s-hl" x1="150" y1="830" x2="930" y2="830"/>
+        <line x1="150" y1="805" x2="150" y2="855" id="s-hl1"/><line x1="930" y1="805" x2="930" y2="855" id="s-hl2"/>
+        <line id="s-vl" x1="980" y1="880" x2="980" y2="1700"/>
+        <line x1="955" y1="880" x2="1005" y2="880" id="s-vl1"/><line x1="955" y1="1700" x2="1005" y2="1700" id="s-vl2"/>
+      </g>
+    </svg>
+    <div id="s-t" class="stk"><span class="out" id="s-ti">SAIZ <span class="y">BESAR!</span></span></div>
+    <div id="s-num" class="stk"><span class="out"><span id="s-a">0</span> × <span id="s-b">0</span> cm</span></div>
+    <div id="s-mak" class="stk"><span class="chip" id="s-maki">MAK-MAK PUN BOLEH PAKAI</span></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s-ti", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "expo.out" }, 1.5);
+    tl.fromTo("#s-hl", { attr: { x2: 150 } }, { attr: { x2: 930 }, duration: 0.5, ease: "power3.out" }, 2.8);
+    tl.fromTo("#s-hl1, #s-hl2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 2.8);
+    tl.fromTo("#s-vl", { attr: { y2: 880 } }, { attr: { y2: 1700 }, duration: 0.6, ease: "power3.out" }, 3.7);
+    tl.fromTo("#s-vl1, #s-vl2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, 3.7);
+    tl.fromTo("#s-num", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 2.8);
+    const n = { a: 0, b: 0 };
+    tl.fromTo(n, { a: 0 }, { a: 70, duration: 0.5, ease: "power2.out", onUpdate: () => { document.querySelector("#s-a").textContent = Math.round(n.a); } }, 2.8667);
+    tl.fromTo(n, { b: 0 }, { b: 140, duration: 0.6, ease: "power2.out", onUpdate: () => { document.querySelector("#s-b").textContent = Math.round(n.b); } }, 3.7667);
+    tl.to("#s-t, #s-num, #s-dim", { opacity: 0, duration: 0.18, ease: "power2.in" }, 5.32);
+    tl.fromTo("#s-maki", { scale: 0, rotation: -12 }, { scale: 1, rotation: -3, duration: 0.4, ease: "back.out(1.8)" }, 5.5667);
+    tl.to("#s-mak", { opacity: 0, duration: 0.15 }, 7.3333);
+
+    tl.set({}, {}, 7.5);
+    window.__timelines["size"] = tl;
+  </script>
+</template>

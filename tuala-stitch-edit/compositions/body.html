@@ -1,0 +1,44 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .stk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .stk.lo { width: 660px; }
+    .word { display: inline-block; }
+    .out { color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; }
+    .chip { display: inline-block; padding: 18px 34px; border-radius: 999px; font-weight: 900; font-size: 46px;
+             letter-spacing: .01em; box-shadow: 0 10px 0 rgba(0,0,0,.28); }
+
+    #b-q { top: 340px; }
+    #b-q span { font-size: 76px; font-weight: 900; }
+    #b-br { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+    .lbl { position:absolute; left: 120px; font-weight: 900; font-size: 38px; color:#111; background:#FFD400;
+            padding: 8px 24px; border-radius: 12px; }
+    #b-d { top: 850px; }
+    #b-l { top: 1150px; }
+
+  </style>
+  <div id="root" data-composition-id="body" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="b-q" class="stk"><span class="out" id="b-qi">NAMPAK TAK?</span></div>
+    <svg id="b-br" viewBox="0 0 1080 1920" data-layout-ignore>
+      <path id="b-path" d="M560 880 C 520 880, 510 880, 510 920 L 510 1560 C 510 1600, 520 1600, 560 1600"
+        fill="none" stroke="#FFD400" stroke-width="10" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/>
+    </svg>
+    <div id="b-d" class="lbl">ATAS DADA</div>
+    <div id="b-l" class="lbl">↓ SAMPAI LUTUT</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#b-qi", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "expo.out" }, 0.5);
+    tl.to("#b-q", { opacity: 0, duration: 0.18 }, 2.1333);
+    tl.fromTo("#b-d", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 3.2333);
+    tl.fromTo("#b-path", { attr: { "stroke-dashoffset": 1.1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 1.4, ease: "power2.inOut" }, 3.7333);
+    tl.fromTo("#b-l", { x: 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 4.9333);
+    tl.to("#b-d, #b-l, #b-br", { opacity: 0, duration: 0.2 }, 7.5333);
+
+    tl.set({}, {}, 7.8);
+    window.__timelines["body"] = tl;
+  </script>
+</template>

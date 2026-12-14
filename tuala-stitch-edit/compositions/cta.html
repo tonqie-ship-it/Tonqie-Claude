@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .stk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .stk.lo { width: 660px; }
+    .word { display: inline-block; }
+    .out { color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; }
+    .chip { display: inline-block; padding: 18px 34px; border-radius: 999px; font-weight: 900; font-size: 46px;
+             letter-spacing: .01em; box-shadow: 0 10px 0 rgba(0,0,0,.28); }
+
+    #c-t { top: 300px; }
+    #c-t span { font-size: 82px; font-weight: 900; line-height: 1; }
+    #c-t .y { color: #FFD400; }
+    #c-btn { top: 960px; }
+    #c-btni { display:inline-flex; align-items:center; gap: 20px; background: #FFD400; color:#111; font-weight:900; font-size: 48px;
+               padding: 20px 40px 20px 24px; border-radius: 999px; box-shadow: 0 12px 0 #b38f00, 0 20px 40px rgba(0,0,0,.35); }
+    #c-btni .bag { width: 76px; height: 76px; }
+    #c-arrow { position:absolute; left: 90px; top: 960px; width: 200px; height: 260px; }
+    #c-price { top: 478px; }
+    #c-pricei { display:inline-block; background:#111; color:#fff; font-weight:900; font-size: 42px; padding: 12px 30px; line-height: 1.15;
+                 border-radius: 16px; transform: rotate(-2deg); }
+    #c-pricei b { color: #FFD400; }
+
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="c-t" class="stk"><span class="out" id="c-ti">NAK TUALA<br/><span class="y">KARTUN?</span></span></div>
+    <div id="c-btn" class="stk lo"><span id="c-btni"><svg viewBox="0 0 100 100" class="bag"><path d="M18 34 H82 L76 92 H24Z" fill="#FFD400" stroke="#111" stroke-width="6" stroke-linejoin="round"/>
+<path d="M34 40 V28 a16 16 0 0 1 32 0 V40" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/></svg>GRAB SEKARANG</span></div>
+    <div id="c-price" class="stk"><span id="c-pricei">TENGOK HARGA<br/>DI <b>BEG KUNING</b></span></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#c-ti", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "expo.out" }, 0.05);
+    tl.fromTo("#c-btni", { y: 160, opacity: 0, scale: 0.7 }, { y: 0, opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 3.9667);
+    tl.to("#c-btni", { scale: 0.92, duration: 0.08, ease: "power2.in" }, 4.5667);
+    tl.to("#c-btni", { scale: 1, duration: 0.3, ease: "back.out(3)" }, 4.6333);
+    tl.fromTo("#c-pricei", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 5.4667);
+    tl.to("#c-btni", { scale: 1.06, duration: 0.18, ease: "power2.out" }, 7.8667);
+    tl.to("#c-btni", { scale: 1, duration: 0.3, ease: "power2.out" }, 8.0333);
+
+    tl.set({}, {}, 8.5667);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

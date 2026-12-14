@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .stk { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .stk.lo { width: 660px; }
+    .word { display: inline-block; }
+    .out { color: #fff; -webkit-text-stroke: 10px #111; paint-order: stroke fill; }
+    .chip { display: inline-block; padding: 18px 34px; border-radius: 999px; font-weight: 900; font-size: 46px;
+             letter-spacing: .01em; box-shadow: 0 10px 0 rgba(0,0,0,.28); }
+
+    #h-wrap { top: 360px; }
+    #h-l1, #h-l2 { display:block; font-weight: 900; line-height: .98; text-transform: uppercase; }
+    #h-l1 { font-size: 82px; }
+    #h-l2 { font-size: 92px; color: #FFD400; }
+    #h-tag { position:absolute; top: 296px; left: 120px; width:768px; text-align:center; }
+    #h-tag span { background: #E6007E; color:#fff; font-size: 34px; padding: 8px 22px; border-radius: 12px;
+                   font-weight: 800; display:inline-block; transform: rotate(-3deg); }
+
+  </style>
+  <div id="root" data-composition-id="hook-title" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="h-tag"><span id="h-tagi">MAK-MAK, RELATE TAK?</span></div>
+    <div id="h-wrap" class="stk">
+      <span id="h-l1" class="out"><span class="word" id="hw1">TUALA</span> <span class="word" id="hw2">ASYIK</span></span>
+      <span id="h-l2" class="out"><span class="word" id="hw3">TERTUKAR?</span></span>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#hw1", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "expo.out" }, 0.05);
+    tl.fromTo("#hw2", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: "expo.out" }, 0.22);
+    tl.fromTo("#hw3", { scale: 2.6, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: -2, duration: 0.34, ease: "back.out(1.6)" }, 0.42);
+    tl.fromTo("#h-tagi", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power4.out" }, 0.9);
+    tl.to("#hw3", { x: -8, duration: 0.05, yoyo: true, repeat: 5, ease: "none" }, 2.3);
+    tl.to("#h-wrap, #h-tag", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.5667);
+
+    tl.set({}, {}, 3.8);
+    window.__timelines["hook-title"] = tl;
+  </script>
+</template>
