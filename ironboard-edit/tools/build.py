@@ -26,7 +26,7 @@ SEGS = [
     ("cabut",  22.60, 25.11, "close"),  # So yang ni dia boleh cabut dan mudah nak basuh.
     ("lagi",   25.78, 27.24, "wide"),   # Lagi satu, kalau korang tengok,
     ("kain1",  28.17, 28.82, "wide"),   # yang ni kan
-    ("kain2",  29.05, 31.00, "wide"),   # (dia) jenis kain penebat haba tau.
+    ("kain2",  29.20, 31.00, "wide"),   # (dia) jenis kain penebat haba tau.
     ("hangus", 32.16, 34.52, "close"),  # So dia tak mudah hangus, dia tak mudah terbakar.
     ("besi",   34.52, 39.40, "side"),   # Lagi satu, ironboard ni kan semua full body dia daripada besi kukuh.
     ("laras",  39.69, 43.20, "side"),   # Yang lagi best korang, dia dah siap ada besi laras dekat bawah ni.
@@ -83,7 +83,8 @@ for txt, s, e in words:
     best = None
     for seg in timeline:
         ov = min(e, seg[4]) - max(s, seg[3])
-        if ov > 0 and (ov >= 0.12 or ov >= 0.5 * (e - s) or (seg[3] <= e <= seg[4] and ov >= 0.06)) and (best is None or ov > best[0]):
+        if ov > 0 and (ov >= 0.12 or ov >= 0.5 * (e - s) or (seg[3] <= e <= seg[4] and ov >= 0.06)
+                       or (seg[3] <= e <= seg[4] and e - s >= 0.5 and ov > 0)) and (best is None or ov > best[0]):
             best = (ov, seg)
     if best:
         sid, os_, od, a, b = best[1]
@@ -286,8 +287,8 @@ sfx("glitch-1", T(33.92), 0.14)
 # ---- 5 frame: FULL BODY BESI KUKUH, BESI LARAS, LARAS SEHINGGA 90 CM (board upright: left column)
 sd = SCENES[4][2]; r = lambda t: rel("frame", t)
 files["frame"] = scene_file("frame", f'''
-    #ft {{ left: 720px; top: 250px; width: 320px; text-align: right; }}
-    #ft1 {{ font-size: 48px; white-space: nowrap; }} #ft2 {{ font-size: 64px; line-height: 1.0; }}
+    #ft {{ left: 640px; top: 250px; width: 300px; text-align: right; }}
+    #ft1 {{ font-size: 42px; white-space: nowrap; }} #ft2 {{ font-size: 60px; line-height: 1.0; }}
     #nn {{ left: 40px; top: 480px; width: 440px; text-align: left; font-size: 118px; }}
 ''', f'''
     <div id="ft" class="ab">
@@ -330,7 +331,7 @@ files["cta"] = scene_file("cta", f'''
     #card .sub {{ font-weight: 700; font-size: 28px; color: #4b4f58; margin-top: 8px; }}
     #card .pill {{ display: inline-flex; align-items: center; margin-top: 12px; background: #0b0b0b; color: #FFD400; font-weight: 900;
                    font-size: 28px; padding: 8px 18px; border-radius: 999px; }}
-    #tag {{ left: 480px; top: 850px; background: #E8202A; color: #fff; font-weight: 900; font-size: 28px; padding: 6px 14px;
+    #tag {{ left: 400px; top: 850px; background: #E8202A; color: #fff; font-weight: 900; font-size: 28px; padding: 6px 14px;
             border-radius: 12px; transform: rotate(-4deg); white-space: nowrap; }}
 ''', f'''
     <div id="wash" class="ab" data-layout-ignore></div>
@@ -413,7 +414,7 @@ CANDS_BY = {
 LABEL_TIMES = []
 def cap_box(y, side, txtw):
     w = txtw + 40
-    x = {"c": (W - w) / 2, "l": 40, "r": W - 40 - w}[side]
+    x = {"c": (W - w) / 2, "l": 70, "r": W - 140 - w}[side]   # right: clear of the TikTok button column
     return x, y, w, 64
 
 # timing + per-word frame masks

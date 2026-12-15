@@ -45,14 +45,14 @@
     const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
 
 
-    wipeIn("#kt1", 2.4333, 0.3);
-    wipeIn("#kt2", 2.8333, 0.4);
-    blurOut("#kt", 4.0333);
-    tl.fromTo("#hk0", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 4.8);
-    tl.fromTo("#hk1", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 5.8);
-    blurOut("#hk0, #hk1", 6.4);
+    wipeIn("#kt1", 2.3, 0.3);
+    wipeIn("#kt2", 2.6667, 0.4);
+    blurOut("#kt", 3.9);
+    tl.fromTo("#hk0", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 4.6667);
+    tl.fromTo("#hk1", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 5.6667);
+    blurOut("#hk0, #hk1", 6.2667);
 
-    tl.set({}, {}, 6.4);
+    tl.set({}, {}, 6.2667);
     window.__timelines["heat"] = tl;
   </script>
 </template>
