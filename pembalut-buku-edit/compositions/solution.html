@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .ab { position: absolute; }
+    .lbl { position: absolute; background: #fff; color: #0b0b0b; font-weight: 800; font-size: 34px; letter-spacing: .03em;
+            padding: 6px 16px 5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+    .big { color: #fff; font-weight: 900; letter-spacing: -.01em; line-height: .98; text-transform: uppercase;
+            text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+    .blu { color: #FFE066; -webkit-text-stroke: 2px #3A2A00; paint-order: stroke fill;
+            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 20px rgba(255,204,51,.55), 0 0 42px rgba(200,140,0,.4); }
+    .neon { filter: drop-shadow(0 0 6px #FFC83D) drop-shadow(0 0 14px #C98A00); }
+    .ctr { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .wipe { display: inline-block; }
+
+    #st { left: 60px; top: 240px; width: 960px; transform: rotate(-5deg); text-align: center; }
+    #st1 { font-size: 60px; white-space: nowrap; } #st2 { font-size: 92px; white-space: nowrap; }
+    #pt { left: 60px; top: 240px; width: 960px; transform: rotate(-5deg); text-align: center; }
+    #pt1 { font-size: 84px; white-space: nowrap; } #pt2 { font-size: 84px; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="solution" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="st" class="ab">
+      <div><span id="st1" class="wipe big">YANG NI JENIS</span></div>
+      <div><span id="st2" class="wipe big blu">ADHESIVE</span></div>
+    </div>
+    <div id="sc0" class="ab big" style="left:70px;width:940px;top:450px;font-size:54px;display:flex;align-items:center;justify-content:flex-start;gap:16px;white-space:nowrap"><span class="neon" style="display:inline-block;width:60px;height:60px;flex:none"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#FFC83D" stroke-width="8"/><path d="M28 52 L44 67 L73 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>TAMPAL <span class="blu">TERUS</span></span></div>
+    <div id="sc1" class="ab big" style="left:70px;width:940px;top:530px;font-size:54px;display:flex;align-items:center;justify-content:flex-start;gap:16px;white-space:nowrap"><span class="neon" style="display:inline-block;width:60px;height:60px;flex:none"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#FFC83D" stroke-width="8"/><path d="M28 52 L44 67 L73 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>TAK PERLU <span class="blu">SELOTIP</span></span></div>
+    <div id="sc2" class="ab big" style="left:70px;width:940px;top:610px;font-size:54px;display:flex;align-items:center;justify-content:flex-start;gap:16px;white-space:nowrap"><span class="neon" style="display:inline-block;width:60px;height:60px;flex:none"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#FFC83D" stroke-width="8"/><path d="M28 52 L44 67 L73 35" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>LEKAT <span class="blu">KEMAS</span></span></div>
+    <div id="pt" class="ab">
+      <div><span id="pt1" class="wipe big">PLASTIK JERNIH</span></div>
+      <div><span id="pt2" class="wipe big blu">&amp; TEBAL</span></div>
+    </div>
+    <div id="l-nama" class="lbl" data-txt="JELAS TULIS NAMA" style="left:70px;top:490px;">&nbsp;</div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const typeIn = (sel, t, dur) => {
+      const el = document.querySelector(sel); const txt = el.dataset.txt; const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: dur, ease: "none", immediateRender: false,
+        onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)) || "\u00a0"; } }, t);
+    };
+    const label = (sel, t, out) => {
+      tl.fromTo(sel, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power3.out", transformOrigin: "0% 50%" }, t);
+      typeIn(sel, t + 0.06, Math.min(0.45, 0.035 * document.querySelector(sel).dataset.txt.length));
+      if (out !== undefined) tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out - 0.16);
+    };
+    const wipeIn = (sel, t, dur) => tl.fromTo(sel, { clipPath: "inset(-20% 100% -20% 0%)" },
+      { clipPath: "inset(-20% -15% -20% -15%)", duration: dur || 0.4, ease: "power3.out" }, t);
+    const draw = (sel, t, dur) => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1.1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.5, ease: "power2.inOut" }, t);
+    const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+
+
+    wipeIn("#st1", 0.1667, 0.3);
+    wipeIn("#st2", 0.6333, 0.4);
+    tl.fromTo("#sc0", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 1.3333);
+    tl.fromTo("#sc1", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 2.1);
+    tl.fromTo("#sc2", { opacity: 0, x: -40, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 3.5333);
+    blurOut("#st, #sc0, #sc1, #sc2", 4.5667);
+    wipeIn("#pt1", 4.7667, 0.34);
+    wipeIn("#pt2", 5.4333, 0.34);
+    label("#l-nama", 5.9333);
+    blurOut("#pt, #l-nama", 7.4667);
+
+    tl.set({}, {}, 7.4667);
+    window.__timelines["solution"] = tl;
+  </script>
+</template>

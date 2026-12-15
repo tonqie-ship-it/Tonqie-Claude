@@ -1,0 +1,71 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .ab { position: absolute; }
+    .lbl { position: absolute; background: #fff; color: #0b0b0b; font-weight: 800; font-size: 34px; letter-spacing: .03em;
+            padding: 6px 16px 5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+    .big { color: #fff; font-weight: 900; letter-spacing: -.01em; line-height: .98; text-transform: uppercase;
+            text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+    .blu { color: #FFE066; -webkit-text-stroke: 2px #3A2A00; paint-order: stroke fill;
+            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 20px rgba(255,204,51,.55), 0 0 42px rgba(200,140,0,.4); }
+    .neon { filter: drop-shadow(0 0 6px #FFC83D) drop-shadow(0 0 14px #C98A00); }
+    .ctr { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .wipe { display: inline-block; }
+
+    #o30 { left: 60px; top: 1380px; width: 960px; text-align: center; font-size: 104px; white-space: nowrap; }
+    #o40 { left: 60px; top: 1360px; width: 960px; text-align: center; transform: rotate(-5deg); }
+    #o40a { font-size: 64px; } #o40b { font-size: 120px; }
+
+  </style>
+  <div id="root" data-composition-id="offer" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="o30" class="ab big">30 KEPING <span class="blu">JE?</span></div>
+    <svg class="ab neon" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" data-layout-ignore><path id="strike" d="M150 1450 L 930 1410" fill="none" stroke="#FF4D4D" stroke-width="12" stroke-linecap="round"
+      pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1.1"/></svg>
+    <div id="l-seller" class="lbl" data-txt="SELLER BAIK HATI SANGAT" style="left:70px;top:1290px;">&nbsp;</div>
+    <div id="pl0" class="ab" style="left:60px;top:1390px;width:300px;height:150px;border-radius:28px;background:rgba(12,12,16,.72);border:4px solid #FFC83D;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="big" style="font-size:40px">SIZE S</div><div class="big blu" style="font-size:48px;white-space:nowrap">10 KEPING</div></div>
+    <div id="pl1" class="ab" style="left:390px;top:1390px;width:300px;height:150px;border-radius:28px;background:rgba(12,12,16,.72);border:4px solid #FFC83D;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="big" style="font-size:40px">SIZE M</div><div class="big blu" style="font-size:48px;white-space:nowrap">20 KEPING</div></div>
+    <div id="pl2" class="ab" style="left:720px;top:1390px;width:300px;height:150px;border-radius:28px;background:rgba(12,12,16,.72);border:4px solid #FFC83D;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="big" style="font-size:40px">SIZE L</div><div class="big blu" style="font-size:48px;white-space:nowrap">10 KEPING</div></div>
+    <div id="o40" class="ab">
+      <div><span id="o40a" class="wipe big">TOTAL</span></div>
+      <div><span id="o40b" class="wipe big blu">40 KEPING</span></div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const typeIn = (sel, t, dur) => {
+      const el = document.querySelector(sel); const txt = el.dataset.txt; const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: dur, ease: "none", immediateRender: false,
+        onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)) || "\u00a0"; } }, t);
+    };
+    const label = (sel, t, out) => {
+      tl.fromTo(sel, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power3.out", transformOrigin: "0% 50%" }, t);
+      typeIn(sel, t + 0.06, Math.min(0.45, 0.035 * document.querySelector(sel).dataset.txt.length));
+      if (out !== undefined) tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out - 0.16);
+    };
+    const wipeIn = (sel, t, dur) => tl.fromTo(sel, { clipPath: "inset(-20% 100% -20% 0%)" },
+      { clipPath: "inset(-20% -15% -20% -15%)", duration: dur || 0.4, ease: "power3.out" }, t);
+    const draw = (sel, t, dur) => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1.1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.5, ease: "power2.inOut" }, t);
+    const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+
+
+    tl.fromTo("#o30", { opacity: 0, scale: 1.3, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 1.4);
+    draw("#strike", 3.5333, 0.3);
+    blurOut("#o30, #strike", 4.9667);
+    label("#l-seller", 5.0333, 7.0333);
+    tl.fromTo("#pl0", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 7.2);
+    tl.fromTo("#pl1", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 8.7667);
+    tl.fromTo("#pl2", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.8)" }, 10.8667);
+    blurOut("#pl0, #pl1, #pl2", 12.6);
+    wipeIn("#o40a", 12.5, 0.3);
+    wipeIn("#o40b", 12.7, 0.4);
+    tl.to("#o40b", { scale: 1.08, duration: 0.14, ease: "power2.out" }, 13.2);
+    tl.to("#o40b", { scale: 1, duration: 0.25, ease: "power2.out" }, 13.3667);
+    blurOut("#o40", 13.8333);
+
+    tl.set({}, {}, 13.8333);
+    window.__timelines["offer"] = tl;
+  </script>
+</template>
