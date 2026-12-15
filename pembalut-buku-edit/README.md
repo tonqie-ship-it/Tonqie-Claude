@@ -25,3 +25,11 @@ python3 tools/eyebag.py footage_proxy.mp4 assets/footage.mp4 22.6 1.0
 ```
 
 Ia perlukan `opencv-python-headless` dan model YuNet (`face_detection_yunet_2023mar.onnx`).
+
+## Segmen diperlahankan
+
+`assets/szL.mp4` (tidak dimasukkan ke repo) ialah sumber 31.84–34.98 s pada 0.88x, dengan jeda 0.43 s selepas "A4":
+
+```
+ffmpeg -ss 31.84 -t 3.54 -i assets/footage.mp4 -filter_complex "[0:v]setpts=PTS/0.88,fps=30[v];[0:a]atrim=0:3.14,asetpts=PTS-STARTPTS,atempo=0.88,apad=whole_dur=4.0227[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 17 -c:a aac -t 4.0 assets/szL.mp4
+```

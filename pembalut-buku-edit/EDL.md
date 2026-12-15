@@ -1,6 +1,6 @@
 # Edit decision list
 
-Total: 50.47s (source 54.94s, 1 clip)
+Total: 51.33s (source 54.94s, 1 clip)
 
 | # | Out | Source | Line |
 |---|---|---|---|
@@ -14,8 +14,9 @@ Total: 50.47s (source 54.94s, 1 clip)
 | 8 | 26.30–27.20 | 18.20–19.10 | Dan size L |
 | 9 | 27.20–28.03 | 19.32–20.16 | 10 keping. |
 | 10 | 28.03–29.90 | 20.46–22.32 | Total korang akan dapat 40 keping. |
-| 11 | 29.90–42.53 | 22.34–34.98 | Size small korang boleh guna untuk buku exercise coklat anak tu. Size medium korang boleh guna untuk buku teks. Tapi yang ni buku teks aktiviti je. Untuk buku teks hak milik sekolah korang tak boleh guna. Size large pula korang boleh guna untuk buku teks yang bersaiz A4. |
-| 12 | 42.53–50.47 | 46.52–54.45 | Untuk mak-mak yang ada anak sekolah, inilah benda simpel dan jimat yang perlu korang ada. Kalau korang nak dapatkan sampul buku ni, korang boleh check dekat beg kuning. Korang tengok korang dapat harga berapa. |
+| 11 | 29.90–39.40 | 22.34–31.84 | Size small korang boleh guna untuk buku exercise coklat anak tu. Size medium korang boleh guna untuk buku teks. Tapi yang ni buku teks aktiviti je. Untuk buku teks hak milik sekolah korang tak boleh guna. |
+| 12 | 39.40–43.40 | 31.84–34.98 | Size large pula korang boleh guna untuk buku teks yang bersaiz A4. |
+| 13 | 43.40–51.33 | 46.52–54.45 | Untuk mak-mak yang ada anak sekolah, inilah benda simpel dan jimat yang perlu korang ada. Kalau korang nak dapatkan sampul buku ni, korang boleh check dekat beg kuning. Korang tengok korang dapat harga berapa. |
 
 ## B-roll (gambar sahaja, suara terus)
 

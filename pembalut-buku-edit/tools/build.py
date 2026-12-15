@@ -25,19 +25,23 @@ SEGS = [
     ("o6",   18.20, 19.10, "talk"),   # Dan size L
     ("o7",   19.32, 20.16, "talk"),   # 10 keping.
     ("o8",   20.46, 22.32, "talk"),   # Total korang akan dapat 40 keping.
-    ("sz",   22.34, 34.98, "demo"),   # Size small ... buku teks yang bersaiz A4.
+    ("sz",   22.34, 31.84, "demo"),   # Size small ... hak milik sekolah korang tak boleh guna.
+    ("szL",  31.84, 34.98, "demo"),   # Size large pula ... bersaiz A4.  (slowed, see OVR)
     ("end",  46.52, 54.45, "demo"),   # Untuk mak-mak yang ada anak sekolah ... dapat harga berapa.
 ]
 LAYOUT = {sid: lay for sid, a, b, lay in SEGS}
 SEGS = [(sid, a, b) for sid, a, b, lay in SEGS]
 BROLL = []
+# segments played from their own pre-rendered file: (file, speed, duration). szL = source 31.84-34.98 at 0.88x
+# (she says it very fast) plus a 0.43 s breath after "A4" (picture runs on, audio silent)
+OVR = {"szL": ("assets/szL.mp4", 0.88, 4.0)}
 
 def q(t):
     return round(round(t * FPS) / FPS, 4)
 
 timeline, t = [], 0.0
 for sid, a, b in SEGS:
-    d = q(b - a)
+    d = q(OVR[sid][2]) if sid in OVR else q(b - a)
     timeline.append((sid, q(t), d, a, b))
     t = q(t + d)
 TOTAL = q(t)
@@ -49,7 +53,7 @@ def at(sid, off=0.0):
 def T(src):
     for sid, os_, od, a, b in timeline:
         if a - 1e-6 <= src <= b + 1e-6:
-            return q(os_ + (src - a))
+            return q(os_ + (src - a) / (OVR[sid][1] if sid in OVR else 1.0))
     raise AssertionError(src)
 
 # ---------------------------------------------------------------- words
@@ -115,15 +119,16 @@ cam_moves = {
     "o6":    [(0, 1.12, None, 0)],
     "o7":    [(0, 1.0, None, 0)],
     "o8":    [(0, 1.0, None, 0), (0.7, 1.14, "power3.out", 0.22)],
-    "sz":    [(0, 1.0, None, 0), (0.0, 1.06, "none", 12.6)],
+    "sz":    [(0, 1.0, None, 0), (0.0, 1.06, "none", 9.5)],
+    "szL":   [(0, 1.0, None, 0), (0.0, 1.05, "none", 4.0)],
     "end":   [(0, 1.0, None, 0), (0.0, 1.05, "none", 3.5), (3.6, 1.1, "power3.out", 0.22)],
 }
 
 vids, cams_js = [], []
 for i, (sid, os_, od, a, b) in enumerate(timeline):
     vids.append(f'''      <div id="cam-{sid}" class="cam" style="z-index:{i + 1}"><div id="pz-{sid}" class="pz">
-        <video id="v-{sid}" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true"
-          data-start="{os_}" data-duration="{od}" data-media-start="{a}" data-track-index="0"
+        <video id="v-{sid}" class="clip src" src="{OVR[sid][0] if sid in OVR else 'assets/footage.mp4'}" playsinline data-has-audio="true"
+          data-start="{os_}" data-duration="{od}" data-media-start="{0 if sid in OVR else a}" data-track-index="0"
           data-color-grading='{json.dumps(GRADE)}'></video>
       </div></div>''')
     moves = cam_moves[sid]
@@ -382,8 +387,8 @@ import subprocess
 import numpy as np
 SW, SH = 270, 480          # analysis frame size (1/4)
 
-def frame_at(src_t):
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{max(src_t, 0):.3f}", "-i", f"{PROJ}/assets/footage.mp4",
+def frame_at(src_t, path="assets/footage.mp4"):
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{max(src_t, 0):.3f}", "-i", f"{PROJ}/{path}",
                           "-frames:v", "1", "-vf", f"scale={SW}:{SH}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                          capture_output=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(SH, SW, 3).astype(np.float32)
@@ -447,7 +452,8 @@ for i, w in enumerate(placed):
         if bst <= tm < bst + bd:
             src = next(x[2] for x in BROLL if x[0] == bid) + (tm - bst)
             scale = 1.12 + (1.0 - 1.12) * ((tm - bst) / bd); br = bid
-    w["mask"], w["scale"], w["br"], w["tm"] = busy_mask(frame_at(src), LAYOUT[w["seg"]]), scale, br, tm
+    fr_ = frame_at(tm - os_, OVR[sid][0]) if sid in OVR else frame_at(src)
+    w["mask"], w["scale"], w["br"], w["tm"] = busy_mask(fr_, LAYOUT[w["seg"]]), scale, br, tm
     w["low"] = any(ls - 0.05 <= tm <= le + 0.05 for ls, le in LABEL_TIMES)
 
 # phrases: one position per phrase so the caption doesn't hop word to word
