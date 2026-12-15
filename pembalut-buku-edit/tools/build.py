@@ -232,8 +232,6 @@ files["problem"] = scene_file("problem", "", f'''
 sfx("whoosh-cinematic", at("demo1") - 0.3, 0.3)
 sfx("key-press", T(35.52), 0.4)
 sfx("glitch-1", T(36.24), 0.14)
-sfx("glitch-2", T(37.14), 0.12)
-sfx("glitch-1", T(37.86), 0.14)
 
 # ---- 3 solution: JENIS ADHESIVE + checks, then PLASTIK JERNIH & TEBAL
 sd = SCENES[2][2]; r = lambda t: rel("solution", t)
@@ -264,9 +262,6 @@ files["solution"] = scene_file("solution", f'''
     label("#l-nama", {r(T(45.0))});
     blurOut("#pt, #l-nama", {sd});
 ''', sd)
-sfx("impact-bass-2", T(39.07), 0.34)
-sfx("whoosh", T(39.70), 0.24)
-sfx("pop", T(40.38), 0.32)
 sfx("pop", T(41.16), 0.32)
 sfx("pop", T(42.58), 0.32)
 sfx("whoosh-short", T(43.84), 0.22)
@@ -313,8 +308,6 @@ files["offer"] = scene_file("offer", f'''
 ''', sd)
 sfx("whoosh-short", at("o1") - 0.03, 0.2)
 sfx("impact-bass-1", T(7.02), 0.3)
-sfx("glitch-2", at("o2"), 0.14)
-sfx("key-press", T(11.30), 0.4)
 sfx("pop", T(13.46), 0.34)
 sfx("pop", T(15.40), 0.34)
 sfx("pop", T(18.84), 0.34)
