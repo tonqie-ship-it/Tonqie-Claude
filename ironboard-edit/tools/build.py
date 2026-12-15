@@ -215,7 +215,6 @@ files["hook-title"] = scene_file("hook-title", f'''
 sfx("impact-bass-1", 0.03, 0.45)
 sfx("whoosh-short", 0.06, 0.28)
 sfx("whoosh-short", T(11.32), 0.24)
-sfx("glitch-2", at("jgn2"), 0.16)
 
 # ---- 2 audience: SELALU GOSOK BAJU DEKAT RUMAH?
 sd = SCENES[1][2]; r = lambda t: rel("audience", t)
@@ -224,7 +223,6 @@ files["audience"] = scene_file("audience", "", f'''
 ''', f'''
     label("#l-gosok", {r(T(8.26))}, {sd});
 ''', sd)
-sfx("key-press", T(8.26), 0.42)
 
 # ---- 3 the pad (close shots: top band over her shirt)
 sd = SCENES[2][2]; r = lambda t: rel("pad", t)
@@ -282,7 +280,6 @@ files["heat"] = scene_file("heat", f'''
 sfx("whoosh-short", at("lagi") - 0.03, 0.22)
 sfx("whoosh", T(29.40), 0.24)
 sfx("pop", T(32.94), 0.34)
-sfx("glitch-1", T(33.92), 0.14)
 
 # ---- 5 frame: FULL BODY BESI KUKUH, BESI LARAS, LARAS SEHINGGA 90 CM (board upright: left column)
 sd = SCENES[4][2]; r = lambda t: rel("frame", t)
