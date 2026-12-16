@@ -220,7 +220,6 @@ files["pain"] = scene_file("pain", f'''
 sfx("key-press", T(50.30), 0.42)
 sfx("whoosh-short", at("p2", 0.02), 0.24)
 sfx("key-press", T(55.15), 0.42)
-sfx("glitch-2", T(57.40), 0.18)
 
 # ---- 3 reveal + ingredient: white flash, star + product name, ARGININE ESSENCE
 sd = SCENES[2][2]; r = lambda t: rel("reveal", t)
@@ -242,9 +241,6 @@ files["reveal"] = scene_file("reveal", f'''
     tl.fromTo("#es-t", {{ opacity: 0, filter: "blur(14px)", scale: 1.12 }}, {{ opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.3, ease: "power4.out" }}, {r(T(38.55))});
     blurOut("#es-ic, #es-t", {sd});
 ''', sd)
-sfx("whoosh-cinematic", at("sol") - 0.35, 0.38)
-sfx("sparkle", at("sol", 0.3), 0.3)
-sfx("whoosh-short", BR["br-pour"][0] - 0.04, 0.22)
 sfx("pop", T(38.45), 0.36)
 
 # ---- 4 focus: her words "difokus untuk bantu rawat" -> two checks
