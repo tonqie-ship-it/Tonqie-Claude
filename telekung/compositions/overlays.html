@@ -18,6 +18,11 @@
       text-shadow: 0 2px 10px rgba(0,0,0,0.5); margin-top: 2px; }
     #root .ttl-s svg { width: 30px; height: 30px; }
 
+    /* spec line under the title, top of frame (kept out of the middle) */
+    #root .sp { position: absolute; left: 120px; top: 478px; width: 840px; text-align: center; }
+    #root .sp span { display: inline-block; font-weight: 700; font-size: 34px; color: #fff; padding: 10px 26px; border-radius: 40px;
+      background: rgba(20,16,14,0.42); border: 1.5px solid rgba(255,236,214,0.55); text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+    #root .sp b { font-weight: 900; color: #ffe7a8; }
   </style>
 
   <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
@@ -29,11 +34,21 @@
     <!-- TITLE (stays on) -->
     <div id="o-title" class="ov clip" data-start="3.0" data-duration="23.0" data-track-index="1">
       <div class="ttl">
-        <span id="tt-b" class="ttl-b">Hiqmah</span>
+        <span id="tt-b" class="ttl-b">Nur Travelite</span>
         <span id="tt-s" class="ttl-s">telekung travel <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span>
       </div>
     </div>
 
+
+    <!-- SPEC LINES -->
+    <div id="o-s1" class="ov clip" data-start="3.55" data-duration="2.05" data-track-index="2"><div class="sp"><span id="s1">beg <b>16.5 × 16.5 cm</b></span></div></div>
+    <div id="o-s2" class="ov clip" data-start="5.55" data-duration="3.05" data-track-index="2"><div class="sp"><span id="s2">muat handbag &amp; boleh disangkut</span></div></div>
+    <div id="o-s3" class="ov clip" data-start="8.55" data-duration="2.55" data-track-index="2"><div class="sp"><span id="s3">ringan <b>± 230 g</b></span></div></div>
+    <div id="o-s4" class="ov clip" data-start="11.05" data-duration="3.55" data-track-index="2"><div class="sp"><span id="s4">nylon Korea · nipis, tak jarang</span></div></div>
+    <div id="o-s5" class="ov clip" data-start="14.55" data-duration="2.85" data-track-index="2"><div class="sp"><span id="s5">dagu &amp; awning <b>lycra</b> stretch</span></div></div>
+    <div id="o-s6" class="ov clip" data-start="17.35" data-duration="2.55" data-track-index="2"><div class="sp"><span id="s6">labuh kain <b>120 cm</b></span></div></div>
+    <div id="o-s7" class="ov clip" data-start="19.85" data-duration="2.55" data-track-index="2"><div class="sp"><span id="s7">anti-terbang, tak mudah terlangkup</span></div></div>
+    <div id="o-s8" class="ov clip" data-start="22.35" data-duration="3.65" data-track-index="2"><div class="sp"><span id="s8">border <b>lace</b> keliling · <b>XS – 2XL</b></span></div></div>
   </div>
 
   <script>
@@ -48,6 +63,23 @@
     // title
     tl.fromTo("#tt-b", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.02);
     tl.fromTo("#tt-s", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, 3.3);
+
+    // spec lines
+    tl.fromTo("#s1", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 3.6);
+    tl.to("#s1", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 5.4);
+    tl.fromTo("#s2", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 5.6);
+    tl.to("#s2", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 8.4);
+    tl.fromTo("#s3", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 8.6);
+    tl.to("#s3", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 10.9);
+    tl.fromTo("#s4", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 11.1);
+    tl.to("#s4", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 14.4);
+    tl.fromTo("#s5", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 14.6);
+    tl.to("#s5", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 17.2);
+    tl.fromTo("#s6", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 17.4);
+    tl.to("#s6", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 19.7);
+    tl.fromTo("#s7", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 19.9);
+    tl.to("#s7", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 22.2);
+    tl.fromTo("#s8", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 22.4);
 
     window.__timelines["overlays"] = tl;
   </script>
