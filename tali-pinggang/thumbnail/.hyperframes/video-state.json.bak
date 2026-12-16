@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "historyId": "353d1c43-23bd-46c2-aa7c-501e8b2d6e04",
+  "currentRevision": "532e0282-2e05-4d2b-bca0-62137c3016f2",
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/GreatVibes.woff2": {
+      "hash": "c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856",
+      "content": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/c5/c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856"
+    },
+    "assets/frame.png": {
+      "hash": "7f2751016d5069d536f9f04b8297f9ff4c97852cf05ef654832e0eb14f63a897",
+      "content": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/7f/7f2751016d5069d536f9f04b8297f9ff4c97852cf05ef654832e0eb14f63a897"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "660f6dfc2b68156a01940193df276372bfc9bd74df5bcd7a322af0f8de90ed13",
+      "content": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/66/660f6dfc2b68156a01940193df276372bfc9bd74df5bcd7a322af0f8de90ed13"
+    },
+    "package.json": {
+      "hash": "a1e97360c6b465dfa3b5de0300d20be9dc989d77b30e4e57418a59d5e97c6692",
+      "content": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/a1/a1e97360c6b465dfa3b5de0300d20be9dc989d77b30e4e57418a59d5e97c6692"
+    }
+  },
+  "revisions": {
+    "5f02592f-dd88-4d09-9ce6-e9cfb256d8e0": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "hyperframes media-treatment",
+      "startedAt": 1797422623724,
+      "endedAt": 1797422623725,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/9d/9d07ff269786abc58ebb80be8be404dc14af626f56d89cc8a33fbefc2fa1b648",
+          "after": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/b9/b9f843ffdfabbb2ceb080d7b9ccbeba446a266dd4b7fa9d5f2d38d55328ec970"
+        }
+      }
+    },
+    "532e0282-2e05-4d2b-bca0-62137c3016f2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797422646617,
+      "endedAt": 1797422646619,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/b9/b9f843ffdfabbb2ceb080d7b9ccbeba446a266dd4b7fa9d5f2d38d55328ec970",
+          "after": "/root/.cache/hyperframes/history/353d1c43-23bd-46c2-aa7c-501e8b2d6e04/blobs/66/660f6dfc2b68156a01940193df276372bfc9bd74df5bcd7a322af0f8de90ed13"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "5f02592f-dd88-4d09-9ce6-e9cfb256d8e0",
+      "id": "c6107a95-163b-401c-bb43-e2c8fb03f84c"
+    },
+    "revisions": {
+      "5f02592f-dd88-4d09-9ce6-e9cfb256d8e0": [
+        {
+          "id": "c6107a95-163b-401c-bb43-e2c8fb03f84c",
+          "scope": "project",
+          "report": "/home/user/Tonqie-Claude/tali-pinggang/thumbnail/.hyperframes/artifacts/checks/c6107a95-163b-401c-bb43-e2c8fb03f84c.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797422633285,
+          "contentHash": "288b52a0306285cfb47f8ad655e05302c4ef61a1072e5d07898580ee5a8d24bb",
+          "revision": "5f02592f-dd88-4d09-9ce6-e9cfb256d8e0",
+          "inputFingerprint": "a77b71803e058645282417c66ff2c6529071079a383e2f3388dc2c36f9bb6cb3",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "4e971974-dc23-45f4-925e-8551de2ac873-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "4e971974-dc23-45f4-925e-8551de2ac873-0",
+        "image": "/home/user/Tonqie-Claude/tali-pinggang/thumbnail/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797422638107,
+        "contentHash": "11c8d4b238bb4246190eee1e6336b3b98f60a1b9164ffe68cb97af3fd22c8d17",
+        "revision": null,
+        "inputFingerprint": "a77b71803e058645282417c66ff2c6529071079a383e2f3388dc2c36f9bb6cb3",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
