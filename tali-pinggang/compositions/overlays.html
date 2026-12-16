@@ -49,30 +49,6 @@
       </div>
     </div>
 
-    <!-- LABELS -->
-    <div id="o-l1" class="ov clip" data-start="5.1" data-duration="1.8" data-track-index="0">
-      <div class="lb"><span id="l1" class="pill"><svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#c58b4a"/></svg><b>lentur &amp; kemas</b></span></div>
-    </div>
-    <div id="o-l2" class="ov clip" data-start="7.1" data-duration="2.85" data-track-index="0">
-      <div class="lb"><span id="l2" class="pill"><svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#c58b4a"/></svg><b>masuk, tarik, siap</b></span></div>
-    </div>
-    <div id="o-l3" class="ov clip" data-start="12.1" data-duration="4.3" data-track-index="0">
-      <div class="lb"><span id="l3" class="pill"><svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#c58b4a"/></svg><b>tanpa lubang</b></span><span id="l3s" class="sub">laras ikut saiz pinggang</span></div>
-    </div>
-    <div id="o-l4" class="ov clip" data-start="16.6" data-duration="2.35" data-track-index="0">
-      <div class="lb"><span id="l4" class="pill"><svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#c58b4a"/></svg><b>kulit lembu asli</b></span><span id="l4s" class="sub">gesper aloi &#183; kancing automatik</span></div>
-    </div>
-    <div id="o-l5" class="ov clip" data-start="19.1" data-duration="1.95" data-track-index="0">
-      <div class="lb"><span id="l5" class="pill"><svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#c58b4a"/></svg><b>tekan sekali, terus lock</b></span></div>
-    </div>
-    <div id="o-spec" class="ov clip" data-start="21.05" data-duration="1.45" data-track-index="0">
-      <div class="lb"><span id="l6" class="pill"><svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#c58b4a"/></svg><b>warna kopi &amp; hitam</b></span><span id="l6s" class="sub">lebar 3.5cm &#183; panjang 120 / 125cm</span></div>
-    </div>
-    <div id="o-proof" class="ov clip" data-start="22.5" data-duration="3.5" data-track-index="1">
-      <div class="pf" style="top: 880px"><span id="pf1" class="pfp"><b>822</b> review positif</span></div>
-      <div class="pf" style="top: 960px"><span id="pf2" class="pfp"><b>1.5J+</b> jualan kedai</span></div>
-      <div class="pf" style="top: 1040px"><span id="pf3" class="pfp"><b>flash sale</b> &#183; free shipping</span></div>
-    </div>
   </div>
 
   <script>
@@ -87,16 +63,6 @@
     // title
     tl.fromTo("#tt-b", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.02);
     tl.fromTo("#tt-s", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, 3.3);
-
-    // labels: soft blur-in, clean exit
-    const lab = (id, t, out) => {
-      tl.fromTo(id, { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, t);
-      tl.to(id, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out);
-    };
-    lab("#l1", 5.15, 6.7); lab("#l2", 7.15, 9.75); lab("#l3", 12.15, 16.2); lab("#l3s", 12.5, 16.2);
-    lab("#l4", 16.65, 18.75); lab("#l4s", 16.95, 18.75); lab("#l5", 19.15, 20.9);
-    lab("#l6", 21.1, 22.35); lab("#l6s", 21.3, 22.35);
-    tl.fromTo(["#pf1", "#pf2", "#pf3"], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out", stagger: 0.25 }, 22.55);
 
     window.__timelines["overlays"] = tl;
   </script>
