@@ -1,0 +1,379 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #root .cg { position: absolute; left: 0; top: 1150px; width: 1080px; height: 100px; text-align: center; opacity: 0; visibility: hidden; overflow: visible; }
+    #root .w { display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 62px; line-height: 100px; letter-spacing: 0.02em; color: #fff;
+      text-shadow: 0 4px 14px rgba(0,0,0,0.75), 0 0 2px rgba(0,0,0,0.9); -webkit-text-stroke: 1.5px rgba(0,0,0,0.35); }
+    #root .w.hl { color: #ffd400; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-layout-allow-caption-zone>
+    <div id="cw0" class="cg"><span class="w hl">MALAS</span></div>
+    <div id="cw1" class="cg"><span class="w">NAK</span></div>
+    <div id="cw2" class="cg"><span class="w">SAPU</span></div>
+    <div id="cw3" class="cg"><span class="w">LANTAI</span></div>
+    <div id="cw4" class="cg"><span class="w">HARI-HARI</span></div>
+    <div id="cw5" class="cg"><span class="w">BIAR</span></div>
+    <div id="cw6" class="cg"><span class="w hl">ROBOT</span></div>
+    <div id="cw7" class="cg"><span class="w">NI</span></div>
+    <div id="cw8" class="cg"><span class="w">BUAT</span></div>
+    <div id="cw9" class="cg"><span class="w">TEKAN</span></div>
+    <div id="cw10" class="cg"><span class="w">SEKALI</span></div>
+    <div id="cw11" class="cg"><span class="w">JE</span></div>
+    <div id="cw12" class="cg"><span class="w">DIA</span></div>
+    <div id="cw13" class="cg"><span class="w">TERUS</span></div>
+    <div id="cw14" class="cg"><span class="w">KELUAR</span></div>
+    <div id="cw15" class="cg"><span class="w">DAN</span></div>
+    <div id="cw16" class="cg"><span class="w">MULA</span></div>
+    <div id="cw17" class="cg"><span class="w">VAKUM</span></div>
+    <div id="cw18" class="cg"><span class="w hl">SENDIRI</span></div>
+    <div id="cw19" class="cg"><span class="w">KITA</span></div>
+    <div id="cw20" class="cg"><span class="w">BOLEH</span></div>
+    <div id="cw21" class="cg"><span class="w">REHAT</span></div>
+    <div id="cw22" class="cg"><span class="w">BUAT</span></div>
+    <div id="cw23" class="cg"><span class="w">KERJA</span></div>
+    <div id="cw24" class="cg"><span class="w">LAIN</span></div>
+    <div id="cw25" class="cg"><span class="w">DIA</span></div>
+    <div id="cw26" class="cg"><span class="w">YANG</span></div>
+    <div id="cw27" class="cg"><span class="w">URUSKAN</span></div>
+    <div id="cw28" class="cg"><span class="w">LANTAI</span></div>
+    <div id="cw29" class="cg"><span class="w">BAWAH</span></div>
+    <div id="cw30" class="cg"><span class="w hl">KABINET</span></div>
+    <div id="cw31" class="cg"><span class="w">YANG</span></div>
+    <div id="cw32" class="cg"><span class="w">RENDAH</span></div>
+    <div id="cw33" class="cg"><span class="w">PUN</span></div>
+    <div id="cw34" class="cg"><span class="w">DIA</span></div>
+    <div id="cw35" class="cg"><span class="w">BOLEH</span></div>
+    <div id="cw36" class="cg"><span class="w">MASUK</span></div>
+    <div id="cw37" class="cg"><span class="w">TEMPAT</span></div>
+    <div id="cw38" class="cg"><span class="w">YANG</span></div>
+    <div id="cw39" class="cg"><span class="w">PENYAPU</span></div>
+    <div id="cw40" class="cg"><span class="w">SUSAH</span></div>
+    <div id="cw41" class="cg"><span class="w">NAK</span></div>
+    <div id="cw42" class="cg"><span class="w">SAMPAI</span></div>
+    <div id="cw43" class="cg"><span class="w">BEKAS</span></div>
+    <div id="cw44" class="cg"><span class="w hl">HABUK</span></div>
+    <div id="cw45" class="cg"><span class="w">DIA</span></div>
+    <div id="cw46" class="cg"><span class="w">SENANG</span></div>
+    <div id="cw47" class="cg"><span class="w">JE</span></div>
+    <div id="cw48" class="cg"><span class="w">TANGGAL</span></div>
+    <div id="cw49" class="cg"><span class="w">TENGOK</span></div>
+    <div id="cw50" class="cg"><span class="w hl">HABUK</span></div>
+    <div id="cw51" class="cg"><span class="w">YANG</span></div>
+    <div id="cw52" class="cg"><span class="w">DIA</span></div>
+    <div id="cw53" class="cg"><span class="w">KUMPUL</span></div>
+    <div id="cw54" class="cg"><span class="w">NI</span></div>
+    <div id="cw55" class="cg"><span class="w">BUKA</span></div>
+    <div id="cw56" class="cg"><span class="w">BUANG</span></div>
+    <div id="cw57" class="cg"><span class="w hl">SIAP</span></div>
+    <div id="cw58" class="cg"><span class="w hl">BERUS</span></div>
+    <div id="cw59" class="cg"><span class="w">BAWAH</span></div>
+    <div id="cw60" class="cg"><span class="w">PUN</span></div>
+    <div id="cw61" class="cg"><span class="w">BOLEH</span></div>
+    <div id="cw62" class="cg"><span class="w">CABUT</span></div>
+    <div id="cw63" class="cg"><span class="w hl">RAMBUT</span></div>
+    <div id="cw64" class="cg"><span class="w">TERSANGKUT</span></div>
+    <div id="cw65" class="cg"><span class="w">SENANG</span></div>
+    <div id="cw66" class="cg"><span class="w">NAK</span></div>
+    <div id="cw67" class="cg"><span class="w">CUCI</span></div>
+    <div id="cw68" class="cg"><span class="w">BUTANG</span></div>
+    <div id="cw69" class="cg"><span class="w">DIA</span></div>
+    <div id="cw70" class="cg"><span class="w">SIMPLE</span></div>
+    <div id="cw71" class="cg"><span class="w">TEKAN</span></div>
+    <div id="cw72" class="cg"><span class="w">JE</span></div>
+    <div id="cw73" class="cg"><span class="w">DAH</span></div>
+    <div id="cw74" class="cg"><span class="w">HABIS</span></div>
+    <div id="cw75" class="cg"><span class="w">DIA</span></div>
+    <div id="cw76" class="cg"><span class="w">BALIK</span></div>
+    <div id="cw77" class="cg"><span class="w hl">SENDIRI</span></div>
+    <div id="cw78" class="cg"><span class="w">KE</span></div>
+    <div id="cw79" class="cg"><span class="w hl">DOCK</span></div>
+    <div id="cw80" class="cg"><span class="w">UNTUK</span></div>
+    <div id="cw81" class="cg"><span class="w">CAS</span></div>
+    <div id="cw82" class="cg"><span class="w">NAK</span></div>
+    <div id="cw83" class="cg"><span class="w">RUMAH</span></div>
+    <div id="cw84" class="cg"><span class="w">BERSIH</span></div>
+    <div id="cw85" class="cg"><span class="w">TANPA</span></div>
+    <div id="cw86" class="cg"><span class="w hl">PENAT</span></div>
+    <div id="cw87" class="cg"><span class="w">TEKAN</span></div>
+    <div id="cw88" class="cg"><span class="w">BEG</span></div>
+    <div id="cw89" class="cg"><span class="w hl">KUNING</span></div>
+    <div id="cw90" class="cg"><span class="w">SEKARANG</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#cw0", { opacity: 1, visibility: "visible" }, 0.1);
+    tl.fromTo("#cw0 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 0.1);
+    tl.set("#cw0", { opacity: 0, visibility: "hidden" }, 0.58);
+    tl.set("#cw1", { opacity: 1, visibility: "visible" }, 0.58);
+    tl.fromTo("#cw1 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 0.58);
+    tl.set("#cw1", { opacity: 0, visibility: "hidden" }, 0.72);
+    tl.set("#cw2", { opacity: 1, visibility: "visible" }, 0.72);
+    tl.fromTo("#cw2 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 0.72);
+    tl.set("#cw2", { opacity: 0, visibility: "hidden" }, 1);
+    tl.set("#cw3", { opacity: 1, visibility: "visible" }, 1);
+    tl.fromTo("#cw3 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 1);
+    tl.set("#cw3", { opacity: 0, visibility: "hidden" }, 1.3);
+    tl.set("#cw4", { opacity: 1, visibility: "visible" }, 1.3);
+    tl.fromTo("#cw4 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 1.3);
+    tl.set("#cw4", { opacity: 0, visibility: "hidden" }, 2.36);
+    tl.set("#cw5", { opacity: 1, visibility: "visible" }, 2.36);
+    tl.fromTo("#cw5 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 2.36);
+    tl.set("#cw5", { opacity: 0, visibility: "hidden" }, 2.62);
+    tl.set("#cw6", { opacity: 1, visibility: "visible" }, 2.62);
+    tl.fromTo("#cw6 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 2.62);
+    tl.set("#cw6", { opacity: 0, visibility: "hidden" }, 2.88);
+    tl.set("#cw7", { opacity: 1, visibility: "visible" }, 2.88);
+    tl.fromTo("#cw7 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 2.88);
+    tl.set("#cw7", { opacity: 0, visibility: "hidden" }, 3.06);
+    tl.set("#cw8", { opacity: 1, visibility: "visible" }, 3.06);
+    tl.fromTo("#cw8 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 3.06);
+    tl.set("#cw8", { opacity: 0, visibility: "hidden" }, 3.76);
+    tl.set("#cw9", { opacity: 1, visibility: "visible" }, 3.76);
+    tl.fromTo("#cw9 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 3.76);
+    tl.set("#cw9", { opacity: 0, visibility: "hidden" }, 4.1);
+    tl.set("#cw10", { opacity: 1, visibility: "visible" }, 4.1);
+    tl.fromTo("#cw10 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 4.1);
+    tl.set("#cw10", { opacity: 0, visibility: "hidden" }, 4.54);
+    tl.set("#cw11", { opacity: 1, visibility: "visible" }, 4.54);
+    tl.fromTo("#cw11 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 4.54);
+    tl.set("#cw11", { opacity: 0, visibility: "hidden" }, 4.98);
+    tl.set("#cw12", { opacity: 1, visibility: "visible" }, 4.98);
+    tl.fromTo("#cw12 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 4.98);
+    tl.set("#cw12", { opacity: 0, visibility: "hidden" }, 5.2);
+    tl.set("#cw13", { opacity: 1, visibility: "visible" }, 5.2);
+    tl.fromTo("#cw13 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 5.2);
+    tl.set("#cw13", { opacity: 0, visibility: "hidden" }, 5.46);
+    tl.set("#cw14", { opacity: 1, visibility: "visible" }, 5.46);
+    tl.fromTo("#cw14 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 5.46);
+    tl.set("#cw14", { opacity: 0, visibility: "hidden" }, 5.88);
+    tl.set("#cw15", { opacity: 1, visibility: "visible" }, 5.88);
+    tl.fromTo("#cw15 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 5.88);
+    tl.set("#cw15", { opacity: 0, visibility: "hidden" }, 6.16);
+    tl.set("#cw16", { opacity: 1, visibility: "visible" }, 6.16);
+    tl.fromTo("#cw16 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 6.16);
+    tl.set("#cw16", { opacity: 0, visibility: "hidden" }, 6.5);
+    tl.set("#cw17", { opacity: 1, visibility: "visible" }, 6.5);
+    tl.fromTo("#cw17 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 6.5);
+    tl.set("#cw17", { opacity: 0, visibility: "hidden" }, 6.84);
+    tl.set("#cw18", { opacity: 1, visibility: "visible" }, 6.84);
+    tl.fromTo("#cw18 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 6.84);
+    tl.set("#cw18", { opacity: 0, visibility: "hidden" }, 7.46);
+    tl.set("#cw19", { opacity: 1, visibility: "visible" }, 7.74);
+    tl.fromTo("#cw19 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 7.74);
+    tl.set("#cw19", { opacity: 0, visibility: "hidden" }, 7.86);
+    tl.set("#cw20", { opacity: 1, visibility: "visible" }, 7.86);
+    tl.fromTo("#cw20 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 7.86);
+    tl.set("#cw20", { opacity: 0, visibility: "hidden" }, 8.08);
+    tl.set("#cw21", { opacity: 1, visibility: "visible" }, 8.08);
+    tl.fromTo("#cw21 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 8.08);
+    tl.set("#cw21", { opacity: 0, visibility: "hidden" }, 8.78);
+    tl.set("#cw22", { opacity: 1, visibility: "visible" }, 8.78);
+    tl.fromTo("#cw22 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 8.78);
+    tl.set("#cw22", { opacity: 0, visibility: "hidden" }, 8.9);
+    tl.set("#cw23", { opacity: 1, visibility: "visible" }, 8.9);
+    tl.fromTo("#cw23 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 8.9);
+    tl.set("#cw23", { opacity: 0, visibility: "hidden" }, 9.14);
+    tl.set("#cw24", { opacity: 1, visibility: "visible" }, 9.14);
+    tl.fromTo("#cw24 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 9.14);
+    tl.set("#cw24", { opacity: 0, visibility: "hidden" }, 9.68);
+    tl.set("#cw25", { opacity: 1, visibility: "visible" }, 9.68);
+    tl.fromTo("#cw25 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 9.68);
+    tl.set("#cw25", { opacity: 0, visibility: "hidden" }, 9.96);
+    tl.set("#cw26", { opacity: 1, visibility: "visible" }, 9.96);
+    tl.fromTo("#cw26 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 9.96);
+    tl.set("#cw26", { opacity: 0, visibility: "hidden" }, 10.1);
+    tl.set("#cw27", { opacity: 1, visibility: "visible" }, 10.1);
+    tl.fromTo("#cw27 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 10.1);
+    tl.set("#cw27", { opacity: 0, visibility: "hidden" }, 10.44);
+    tl.set("#cw28", { opacity: 1, visibility: "visible" }, 10.44);
+    tl.fromTo("#cw28 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 10.44);
+    tl.set("#cw28", { opacity: 0, visibility: "hidden" }, 11.42);
+    tl.set("#cw29", { opacity: 1, visibility: "visible" }, 11.42);
+    tl.fromTo("#cw29 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 11.42);
+    tl.set("#cw29", { opacity: 0, visibility: "hidden" }, 11.64);
+    tl.set("#cw30", { opacity: 1, visibility: "visible" }, 11.64);
+    tl.fromTo("#cw30 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 11.64);
+    tl.set("#cw30", { opacity: 0, visibility: "hidden" }, 12.02);
+    tl.set("#cw31", { opacity: 1, visibility: "visible" }, 12.02);
+    tl.fromTo("#cw31 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 12.02);
+    tl.set("#cw31", { opacity: 0, visibility: "hidden" }, 12.18);
+    tl.set("#cw32", { opacity: 1, visibility: "visible" }, 12.18);
+    tl.fromTo("#cw32 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 12.18);
+    tl.set("#cw32", { opacity: 0, visibility: "hidden" }, 12.56);
+    tl.set("#cw33", { opacity: 1, visibility: "visible" }, 12.56);
+    tl.fromTo("#cw33 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 12.56);
+    tl.set("#cw33", { opacity: 0, visibility: "hidden" }, 12.78);
+    tl.set("#cw34", { opacity: 1, visibility: "visible" }, 12.78);
+    tl.fromTo("#cw34 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 12.78);
+    tl.set("#cw34", { opacity: 0, visibility: "hidden" }, 12.96);
+    tl.set("#cw35", { opacity: 1, visibility: "visible" }, 12.96);
+    tl.fromTo("#cw35 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 12.96);
+    tl.set("#cw35", { opacity: 0, visibility: "hidden" }, 13.08);
+    tl.set("#cw36", { opacity: 1, visibility: "visible" }, 13.08);
+    tl.fromTo("#cw36 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 13.08);
+    tl.set("#cw36", { opacity: 0, visibility: "hidden" }, 13.78);
+    tl.set("#cw37", { opacity: 1, visibility: "visible" }, 13.78);
+    tl.fromTo("#cw37 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 13.78);
+    tl.set("#cw37", { opacity: 0, visibility: "hidden" }, 14.12);
+    tl.set("#cw38", { opacity: 1, visibility: "visible" }, 14.12);
+    tl.fromTo("#cw38 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 14.12);
+    tl.set("#cw38", { opacity: 0, visibility: "hidden" }, 14.28);
+    tl.set("#cw39", { opacity: 1, visibility: "visible" }, 14.28);
+    tl.fromTo("#cw39 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 14.28);
+    tl.set("#cw39", { opacity: 0, visibility: "hidden" }, 14.68);
+    tl.set("#cw40", { opacity: 1, visibility: "visible" }, 14.68);
+    tl.fromTo("#cw40 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 14.68);
+    tl.set("#cw40", { opacity: 0, visibility: "hidden" }, 15.16);
+    tl.set("#cw41", { opacity: 1, visibility: "visible" }, 15.16);
+    tl.fromTo("#cw41 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 15.16);
+    tl.set("#cw41", { opacity: 0, visibility: "hidden" }, 15.28);
+    tl.set("#cw42", { opacity: 1, visibility: "visible" }, 15.28);
+    tl.fromTo("#cw42 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 15.28);
+    tl.set("#cw42", { opacity: 0, visibility: "hidden" }, 15.88);
+    tl.set("#cw43", { opacity: 1, visibility: "visible" }, 16.16);
+    tl.fromTo("#cw43 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 16.16);
+    tl.set("#cw43", { opacity: 0, visibility: "hidden" }, 16.4);
+    tl.set("#cw44", { opacity: 1, visibility: "visible" }, 16.4);
+    tl.fromTo("#cw44 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 16.4);
+    tl.set("#cw44", { opacity: 0, visibility: "hidden" }, 16.7);
+    tl.set("#cw45", { opacity: 1, visibility: "visible" }, 16.7);
+    tl.fromTo("#cw45 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 16.7);
+    tl.set("#cw45", { opacity: 0, visibility: "hidden" }, 16.9);
+    tl.set("#cw46", { opacity: 1, visibility: "visible" }, 16.9);
+    tl.fromTo("#cw46 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 16.9);
+    tl.set("#cw46", { opacity: 0, visibility: "hidden" }, 17.36);
+    tl.set("#cw47", { opacity: 1, visibility: "visible" }, 17.36);
+    tl.fromTo("#cw47 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 17.36);
+    tl.set("#cw47", { opacity: 0, visibility: "hidden" }, 17.48);
+    tl.set("#cw48", { opacity: 1, visibility: "visible" }, 17.48);
+    tl.fromTo("#cw48 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 17.48);
+    tl.set("#cw48", { opacity: 0, visibility: "hidden" }, 18.28);
+    tl.set("#cw49", { opacity: 1, visibility: "visible" }, 18.28);
+    tl.fromTo("#cw49 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 18.28);
+    tl.set("#cw49", { opacity: 0, visibility: "hidden" }, 18.46);
+    tl.set("#cw50", { opacity: 1, visibility: "visible" }, 18.46);
+    tl.fromTo("#cw50 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 18.46);
+    tl.set("#cw50", { opacity: 0, visibility: "hidden" }, 18.74);
+    tl.set("#cw51", { opacity: 1, visibility: "visible" }, 18.74);
+    tl.fromTo("#cw51 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 18.74);
+    tl.set("#cw51", { opacity: 0, visibility: "hidden" }, 18.84);
+    tl.set("#cw52", { opacity: 1, visibility: "visible" }, 18.84);
+    tl.fromTo("#cw52 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 18.84);
+    tl.set("#cw52", { opacity: 0, visibility: "hidden" }, 18.98);
+    tl.set("#cw53", { opacity: 1, visibility: "visible" }, 18.98);
+    tl.fromTo("#cw53 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 18.98);
+    tl.set("#cw53", { opacity: 0, visibility: "hidden" }, 19.28);
+    tl.set("#cw54", { opacity: 1, visibility: "visible" }, 19.28);
+    tl.fromTo("#cw54 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 19.28);
+    tl.set("#cw54", { opacity: 0, visibility: "hidden" }, 19.78);
+    tl.set("#cw55", { opacity: 1, visibility: "visible" }, 19.78);
+    tl.fromTo("#cw55 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 19.78);
+    tl.set("#cw55", { opacity: 0, visibility: "hidden" }, 20.44);
+    tl.set("#cw56", { opacity: 1, visibility: "visible" }, 20.44);
+    tl.fromTo("#cw56 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 20.44);
+    tl.set("#cw56", { opacity: 0, visibility: "hidden" }, 21.1);
+    tl.set("#cw57", { opacity: 1, visibility: "visible" }, 21.1);
+    tl.fromTo("#cw57 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 21.1);
+    tl.set("#cw57", { opacity: 0, visibility: "hidden" }, 21.74);
+    tl.set("#cw58", { opacity: 1, visibility: "visible" }, 21.74);
+    tl.fromTo("#cw58 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 21.74);
+    tl.set("#cw58", { opacity: 0, visibility: "hidden" }, 21.94);
+    tl.set("#cw59", { opacity: 1, visibility: "visible" }, 21.94);
+    tl.fromTo("#cw59 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 21.94);
+    tl.set("#cw59", { opacity: 0, visibility: "hidden" }, 22.44);
+    tl.set("#cw60", { opacity: 1, visibility: "visible" }, 22.44);
+    tl.fromTo("#cw60 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 22.44);
+    tl.set("#cw60", { opacity: 0, visibility: "hidden" }, 22.6);
+    tl.set("#cw61", { opacity: 1, visibility: "visible" }, 22.6);
+    tl.fromTo("#cw61 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 22.6);
+    tl.set("#cw61", { opacity: 0, visibility: "hidden" }, 22.8);
+    tl.set("#cw62", { opacity: 1, visibility: "visible" }, 22.8);
+    tl.fromTo("#cw62 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 22.8);
+    tl.set("#cw62", { opacity: 0, visibility: "hidden" }, 23.46);
+    tl.set("#cw63", { opacity: 1, visibility: "visible" }, 23.46);
+    tl.fromTo("#cw63 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 23.46);
+    tl.set("#cw63", { opacity: 0, visibility: "hidden" }, 23.72);
+    tl.set("#cw64", { opacity: 1, visibility: "visible" }, 23.72);
+    tl.fromTo("#cw64 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 23.72);
+    tl.set("#cw64", { opacity: 0, visibility: "hidden" }, 24.28);
+    tl.set("#cw65", { opacity: 1, visibility: "visible" }, 24.28);
+    tl.fromTo("#cw65 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 24.28);
+    tl.set("#cw65", { opacity: 0, visibility: "hidden" }, 24.8);
+    tl.set("#cw66", { opacity: 1, visibility: "visible" }, 24.8);
+    tl.fromTo("#cw66 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 24.8);
+    tl.set("#cw66", { opacity: 0, visibility: "hidden" }, 24.96);
+    tl.set("#cw67", { opacity: 1, visibility: "visible" }, 24.96);
+    tl.fromTo("#cw67 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 24.96);
+    tl.set("#cw67", { opacity: 0, visibility: "hidden" }, 25.6);
+    tl.set("#cw68", { opacity: 1, visibility: "visible" }, 25.6);
+    tl.fromTo("#cw68 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 25.6);
+    tl.set("#cw68", { opacity: 0, visibility: "hidden" }, 26.02);
+    tl.set("#cw69", { opacity: 1, visibility: "visible" }, 26.02);
+    tl.fromTo("#cw69 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 26.02);
+    tl.set("#cw69", { opacity: 0, visibility: "hidden" }, 26.18);
+    tl.set("#cw70", { opacity: 1, visibility: "visible" }, 26.18);
+    tl.fromTo("#cw70 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 26.18);
+    tl.set("#cw70", { opacity: 0, visibility: "hidden" }, 26.94);
+    tl.set("#cw71", { opacity: 1, visibility: "visible" }, 26.94);
+    tl.fromTo("#cw71 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 26.94);
+    tl.set("#cw71", { opacity: 0, visibility: "hidden" }, 27.32);
+    tl.set("#cw72", { opacity: 1, visibility: "visible" }, 27.32);
+    tl.fromTo("#cw72 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 27.32);
+    tl.set("#cw72", { opacity: 0, visibility: "hidden" }, 27.86);
+    tl.set("#cw73", { opacity: 1, visibility: "visible" }, 27.86);
+    tl.fromTo("#cw73 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 27.86);
+    tl.set("#cw73", { opacity: 0, visibility: "hidden" }, 27.98);
+    tl.set("#cw74", { opacity: 1, visibility: "visible" }, 27.98);
+    tl.fromTo("#cw74 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 27.98);
+    tl.set("#cw74", { opacity: 0, visibility: "hidden" }, 28.58);
+    tl.set("#cw75", { opacity: 1, visibility: "visible" }, 28.58);
+    tl.fromTo("#cw75 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 28.58);
+    tl.set("#cw75", { opacity: 0, visibility: "hidden" }, 28.68);
+    tl.set("#cw76", { opacity: 1, visibility: "visible" }, 28.68);
+    tl.fromTo("#cw76 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 28.68);
+    tl.set("#cw76", { opacity: 0, visibility: "hidden" }, 29);
+    tl.set("#cw77", { opacity: 1, visibility: "visible" }, 29);
+    tl.fromTo("#cw77 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 29);
+    tl.set("#cw77", { opacity: 0, visibility: "hidden" }, 29.3);
+    tl.set("#cw78", { opacity: 1, visibility: "visible" }, 29.3);
+    tl.fromTo("#cw78 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 29.3);
+    tl.set("#cw78", { opacity: 0, visibility: "hidden" }, 29.48);
+    tl.set("#cw79", { opacity: 1, visibility: "visible" }, 29.48);
+    tl.fromTo("#cw79 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 29.48);
+    tl.set("#cw79", { opacity: 0, visibility: "hidden" }, 29.64);
+    tl.set("#cw80", { opacity: 1, visibility: "visible" }, 29.64);
+    tl.fromTo("#cw80 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 29.64);
+    tl.set("#cw80", { opacity: 0, visibility: "hidden" }, 29.94);
+    tl.set("#cw81", { opacity: 1, visibility: "visible" }, 29.94);
+    tl.fromTo("#cw81 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 29.94);
+    tl.set("#cw81", { opacity: 0, visibility: "hidden" }, 30.46);
+    tl.set("#cw82", { opacity: 1, visibility: "visible" }, 30.76);
+    tl.fromTo("#cw82 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 30.76);
+    tl.set("#cw82", { opacity: 0, visibility: "hidden" }, 30.88);
+    tl.set("#cw83", { opacity: 1, visibility: "visible" }, 30.88);
+    tl.fromTo("#cw83 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 30.88);
+    tl.set("#cw83", { opacity: 0, visibility: "hidden" }, 31.14);
+    tl.set("#cw84", { opacity: 1, visibility: "visible" }, 31.14);
+    tl.fromTo("#cw84 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 31.14);
+    tl.set("#cw84", { opacity: 0, visibility: "hidden" }, 31.56);
+    tl.set("#cw85", { opacity: 1, visibility: "visible" }, 31.56);
+    tl.fromTo("#cw85 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 31.56);
+    tl.set("#cw85", { opacity: 0, visibility: "hidden" }, 31.88);
+    tl.set("#cw86", { opacity: 1, visibility: "visible" }, 31.88);
+    tl.fromTo("#cw86 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 31.88);
+    tl.set("#cw86", { opacity: 0, visibility: "hidden" }, 32.6);
+    tl.set("#cw87", { opacity: 1, visibility: "visible" }, 32.6);
+    tl.fromTo("#cw87 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 32.6);
+    tl.set("#cw87", { opacity: 0, visibility: "hidden" }, 32.86);
+    tl.set("#cw88", { opacity: 1, visibility: "visible" }, 32.86);
+    tl.fromTo("#cw88 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 32.86);
+    tl.set("#cw88", { opacity: 0, visibility: "hidden" }, 33.02);
+    tl.set("#cw89", { opacity: 1, visibility: "visible" }, 33.02);
+    tl.fromTo("#cw89 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 33.02);
+    tl.set("#cw89", { opacity: 0, visibility: "hidden" }, 33.28);
+    tl.set("#cw90", { opacity: 1, visibility: "visible" }, 33.28);
+    tl.fromTo("#cw90 .w", { scale: 0.82 }, { scale: 1, duration: 0.09, ease: "back.out(2)" }, 33.28);
+    tl.set("#cw90", { opacity: 0, visibility: "hidden" }, 33.84);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>
