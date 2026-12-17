@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        background: linear-gradient(180deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.72) 78%, rgba(0,0,0,0.85) 100%); }
+      #ring { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #ring circle { fill: none; stroke: #3fd0ff; stroke-width: 10; filter: drop-shadow(0 0 12px #3fd0ff) drop-shadow(0 0 30px rgba(63,208,255,0.7)); }
+      #pill { position: absolute; left: 120px; top: 300px; transform: rotate(-4deg); transform-origin: 0 50%; }
+      #pill b { display: inline-block; font-weight: 900; font-size: 50px; color: #111; background: #ffd400; padding: 14px 28px; border-radius: 14px;
+        box-shadow: 0 0 34px rgba(255,212,0,0.6), 0 10px 24px rgba(0,0,0,0.35); }
+      #title { position: absolute; left: 130px; top: 1110px; width: 880px; transform: rotate(-6deg); transform-origin: 0 50%; }
+      .t { display: block; white-space: nowrap; font-weight: 900; line-height: 0.92; letter-spacing: 0.005em; }
+      #t1 { font-size: 150px; color: #fff; -webkit-text-stroke: 4px #0b0b0d; paint-order: stroke fill; text-shadow: 0 8px 30px rgba(0,0,0,0.7); }
+      #t2 { font-size: 104px; color: #3fd0ff; -webkit-text-stroke: 4px #062a3a; paint-order: stroke fill;
+        text-shadow: 0 0 22px rgba(63,208,255,0.9), 0 0 50px rgba(63,208,255,0.55), 0 8px 24px rgba(0,0,0,0.6); }
+      #chips { position: absolute; left: 0; top: 1450px; width: 1080px; text-align: center; }
+      #chips b { display: inline-block; font-weight: 800; font-size: 32px; color: #fff; background: rgba(12,12,14,0.82); border: 2px solid rgba(63,208,255,0.8);
+        padding: 12px 26px; border-radius: 40px; box-shadow: 0 0 24px rgba(63,208,255,0.4); }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-o3ox" id="root" data-composition-id="thumb" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline="" data-layout-allow-overlap="">
+      <img data-color-grading="{&quot;preset&quot;:null,&quot;intensity&quot;:1,&quot;adjust&quot;:{&quot;exposure&quot;:-0.04,&quot;contrast&quot;:0.16,&quot;highlights&quot;:-0.35,&quot;shadows&quot;:0.04,&quot;whites&quot;:0,&quot;blacks&quot;:-0.1,&quot;temperature&quot;:0.05,&quot;tint&quot;:0,&quot;vibrance&quot;:0.14,&quot;saturation&quot;:-0.04},&quot;details&quot;:{&quot;vignette&quot;:0.28,&quot;vignetteMidpoint&quot;:0.5,&quot;vignetteRoundness&quot;:0,&quot;vignetteFeather&quot;:0.65,&quot;grain&quot;:0,&quot;grainSize&quot;:0.25,&quot;grainRoughness&quot;:0.5},&quot;effects&quot;:{&quot;blur&quot;:0,&quot;pixelate&quot;:0,&quot;chromaBleed&quot;:0,&quot;tapeDamage&quot;:0,&quot;tapeTracking&quot;:0,&quot;tapeNoise&quot;:1,&quot;tapeSpeed&quot;:0.5,&quot;filmArtifacts&quot;:0,&quot;halftone&quot;:0,&quot;halftoneSize&quot;:0,&quot;twoInkPrint&quot;:0,&quot;twoInkPrintSize&quot;:0,&quot;ascii&quot;:0,&quot;asciiSize&quot;:0.06578947368421052,&quot;asciiInvert&quot;:0,&quot;asciiStyle&quot;:0,&quot;asciiColor&quot;:1,&quot;asciiRotation&quot;:0,&quot;dither&quot;:0,&quot;ditherSize&quot;:0,&quot;bloom&quot;:0,&quot;bloomRadius&quot;:8,&quot;monoScreen&quot;:0,&quot;monoScreenSize&quot;:0,&quot;monoScreenAngle&quot;:0,&quot;monoScreenSpread&quot;:0,&quot;monoScreenShape&quot;:0,&quot;monoScreenInvert&quot;:0,&quot;scanlines&quot;:0,&quot;scanlineCount&quot;:0,&quot;scanlineSoftness&quot;:0,&quot;chromaticAberration&quot;:0,&quot;chromaticAngle&quot;:0,&quot;crtCurvature&quot;:0,&quot;digitalGlitch&quot;:0,&quot;digitalGlitchColorSplit&quot;:0,&quot;digitalGlitchLineTear&quot;:0,&quot;digitalGlitchPixelate&quot;:0,&quot;digitalGlitchBlockAmount&quot;:0,&quot;digitalGlitchBlockDisplacement&quot;:0,&quot;digitalGlitchBlockOpacity&quot;:0,&quot;digitalGlitchSpeed&quot;:0,&quot;engraving&quot;:0,&quot;engravingSpacing&quot;:0.4117647058823529,&quot;engravingMinThickness&quot;:0.2,&quot;engravingMaxThickness&quot;:0.4571428571428572,&quot;engravingAngle&quot;:0.25,&quot;engravingContrast&quot;:0.4666666666666667,&quot;engravingSharpness&quot;:0.59,&quot;engravingWave&quot;:0.2,&quot;engravingWaveFrequency&quot;:0.2222222222222222,&quot;crosshatch&quot;:0,&quot;crosshatchSpacing&quot;:0.28,&quot;crosshatchThickness&quot;:0.25,&quot;crosshatchAngle&quot;:0.25,&quot;crosshatchContrast&quot;:0.3333333333333333,&quot;crosshatchEdges&quot;:0.5,&quot;crosshatchLineWeight&quot;:0,&quot;crosshatchWave&quot;:0.33,&quot;crosshatchWaveFrequency&quot;:0.2222222222222222,&quot;kuwahara&quot;:0,&quot;kuwaharaRadius&quot;:0.14285714285714285,&quot;kuwaharaSharpness&quot;:0.3125,&quot;kuwaharaSaturation&quot;:0.5},&quot;lut&quot;:null,&quot;colorSpace&quot;:&quot;rec709&quot;,&quot;wheels&quot;:{&quot;shadows&quot;:{&quot;hue&quot;:195,&quot;amount&quot;:0.07,&quot;level&quot;:0},&quot;midtones&quot;:{&quot;hue&quot;:0,&quot;amount&quot;:0,&quot;level&quot;:0},&quot;highlights&quot;:{&quot;hue&quot;:35,&quot;amount&quot;:0.06,&quot;level&quot;:0}}}" data-hf-id="hf-msqc" id="photo" src="assets/frame.png" alt="">
+      <div data-hf-id="hf-pwjg" id="shade"></div>
+      <svg data-hf-id="hf-jskk" id="ring" viewBox="0 0 1080 1920"><circle data-hf-id="hf-xdax" cx="700" cy="700" r="330" /></svg>
+      <div data-hf-id="hf-6cks" id="pill"><b data-hf-id="hf-ky9i">MALAS SAPU LANTAI?</b></div>
+      <div data-hf-id="hf-7ba5" id="title"><span data-hf-id="hf-6ixc" id="t1" class="t">ROBOT</span><span data-hf-id="hf-s08q" id="t2" class="t">SAPU SENDIRI!</span></div>
+      <div data-hf-id="hf-f8d2" id="chips"><b data-hf-id="hf-l4rt">MASUK BAWAH KABINET · BALIK DOCK SENDIRI</b></div>
+    </div>
+  </body>
+</html>

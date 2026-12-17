@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "historyId": "f405eec2-b17f-44fe-b25d-ea575cf349f7",
+  "currentRevision": "530dbf02-ba10-47f3-b37d-5e85334058ff",
+  "pendingChanges": false,
+  "files": {
+    "assets/frame.png": {
+      "hash": "ef49db03bea877f260af794bbdf0e884896512724a43d8e915b6d4160ef1d9f2",
+      "content": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/ef/ef49db03bea877f260af794bbdf0e884896512724a43d8e915b6d4160ef1d9f2"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "364f08f2bab9a7285593bc5d44f3a6f206c0b7988f643a6d1dc6db34f2b3218e",
+      "content": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/36/364f08f2bab9a7285593bc5d44f3a6f206c0b7988f643a6d1dc6db34f2b3218e"
+    },
+    "package.json": {
+      "hash": "2b8176fbe6b5118333bf651cf07144ad0f72498169e3b730c02b931de94fed12",
+      "content": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/2b/2b8176fbe6b5118333bf651cf07144ad0f72498169e3b730c02b931de94fed12"
+    }
+  },
+  "revisions": {
+    "4c5a804d-890d-4aa2-a3af-43d279e609ca": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "hyperframes media-treatment",
+      "startedAt": 1797494409956,
+      "endedAt": 1797494409957,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/a4/a4b13e4368fc55334d7bfa3954f73fb846b719478260e1ec7a0068818e377128",
+          "after": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/96/964f3b207bd8019f64d1a00f3ad0e141cf28515591fbae66927afe2007e53212"
+        }
+      }
+    },
+    "3c4c4c5e-3ed3-418b-a4f5-998d93c11ca0": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797494433938,
+      "endedAt": 1797494433949,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/96/964f3b207bd8019f64d1a00f3ad0e141cf28515591fbae66927afe2007e53212",
+          "after": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/36/364f08f2bab9a7285593bc5d44f3a6f206c0b7988f643a6d1dc6db34f2b3218e"
+        },
+        "snap/contact-sheet.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/4f/4f6e5aaeae115411c01855cfccfbf7968e46f24c0972fa4c830d6140a856034c"
+        },
+        "snap/frame-00-at-0.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/a1/a15bc5ebb26ab38c74271a48968381b3a9ee3725970b70a6c4bfa5d7a56c2548"
+        }
+      }
+    },
+    "530dbf02-ba10-47f3-b37d-5e85334058ff": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797494441850,
+      "endedAt": 1797494441861,
+      "files": {
+        "snap/contact-sheet.jpg": {
+          "before": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/4f/4f6e5aaeae115411c01855cfccfbf7968e46f24c0972fa4c830d6140a856034c",
+          "after": null
+        },
+        "snap/frame-00-at-0.5s.png": {
+          "before": "/root/.cache/hyperframes/history/f405eec2-b17f-44fe-b25d-ea575cf349f7/blobs/a1/a15bc5ebb26ab38c74271a48968381b3a9ee3725970b70a6c4bfa5d7a56c2548",
+          "after": null
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "3c4c4c5e-3ed3-418b-a4f5-998d93c11ca0",
+      "id": "094d3a10-cded-4805-a632-e6cd74c34ba9"
+    },
+    "revisions": {
+      "4c5a804d-890d-4aa2-a3af-43d279e609ca": [
+        {
+          "id": "0c744e62-adf2-4730-abe1-4852ce86f256",
+          "scope": "project",
+          "report": "/home/user/Tonqie-Claude/robot-vakum/thumbnail/.hyperframes/artifacts/checks/0c744e62-adf2-4730-abe1-4852ce86f256.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797494418713,
+          "contentHash": "6bd30108d383ed4351ff48f63a5d3078174eb04d59b79dcd3d380b78572ce085",
+          "revision": "4c5a804d-890d-4aa2-a3af-43d279e609ca",
+          "inputFingerprint": "7a40ee268bbf7018d23aee1f76c55aa5bfc0fa91ff2c740a86c6444efb2c0fef",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "3c4c4c5e-3ed3-418b-a4f5-998d93c11ca0": [
+        {
+          "id": "094d3a10-cded-4805-a632-e6cd74c34ba9",
+          "scope": "project",
+          "report": "/home/user/Tonqie-Claude/robot-vakum/thumbnail/.hyperframes/artifacts/checks/094d3a10-cded-4805-a632-e6cd74c34ba9.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1797494439848,
+          "contentHash": "c8d435a9eefeb12fdc8defbbfd78f25723f6876f71ce6267c77d38e952131e8c",
+          "revision": "3c4c4c5e-3ed3-418b-a4f5-998d93c11ca0",
+          "inputFingerprint": "c5f7007f0cfab584cbe724d4974589f4be104ed27226f2593972dc374395510b",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "5ed5d387-a926-42cb-aef3-5ccbfaa29be8-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "5ed5d387-a926-42cb-aef3-5ccbfaa29be8-0",
+        "image": "/home/user/Tonqie-Claude/robot-vakum/thumbnail/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797494446396,
+        "contentHash": "298617dbe041212109adcbde4f798c0bde7a5ccb69f8f1906ff845c9baf2e500",
+        "revision": null,
+        "inputFingerprint": "1651ba52f61269b37d702f0cf4d3a655fa6d1fd7eb95a1145774f90d2114a555",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
