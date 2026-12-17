@@ -1,0 +1,83 @@
+<template>
+  <style>
+    @font-face { font-family: "Great Vibes"; src: url("assets/fonts/GreatVibes.woff2") format("woff2"); font-weight: 400; }
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    #root .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+
+    /* hook */
+    #root .hk { position: absolute; left: 0; top: 290px; width: 1080px; text-align: center; }
+    #root .hk-s { display: block; font-weight: 800; font-size: 44px; letter-spacing: 0.32em; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.45); }
+    #root .hk-b { display: block; font-family: "Great Vibes", cursive; font-size: 128px; line-height: 1.1; color: #fff;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.45), 0 0 30px rgba(255,236,214,0.55); }
+
+    /* persistent title, like the reference's "Ceramic / mug warmer" */
+    #root .ttl { position: absolute; left: 0; top: 270px; width: 1080px; text-align: center; }
+    #root .ttl-b { display: block; font-family: "Great Vibes", cursive; font-size: 104px; line-height: 1; color: #fff;
+      text-shadow: 0 3px 16px rgba(0,0,0,0.4), 0 0 24px rgba(255,236,214,0.5); }
+    #root .ttl-s { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 34px; color: #fff; letter-spacing: 0.04em;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5); margin-top: 2px; }
+    #root .ttl-s svg { width: 30px; height: 30px; }
+
+    /* spec line under the title, top of frame (kept out of the middle) */
+    #root .sp { position: absolute; left: 120px; top: 440px; width: 840px; text-align: center; }
+    #root .sp span { display: inline-block; font-weight: 700; font-size: 34px; color: #fff; padding: 10px 26px; border-radius: 40px;
+      background: rgba(20,16,14,0.42); border: 1.5px solid rgba(255,236,214,0.55); text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+    #root .sp b { font-weight: 900; color: #ffe7a8; }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <!-- HOOK -->
+    <div id="o-hook" class="ov clip" data-start="0.05" data-duration="3.4" data-track-index="0">
+      <div class="hk"><span id="hk-s" class="hk-s">LAMPU MEJA LED</span><span id="hk-b" class="hk-b">ada jam sekali?</span></div>
+    </div>
+
+    <!-- TITLE (stays on) -->
+    <div id="o-title" class="ov clip" data-start="3.5" data-duration="27.3" data-track-index="1">
+      <div class="ttl">
+        <span id="tt-b" class="ttl-b">Lampu LED</span>
+        <span id="tt-s" class="ttl-s">2 in 1 &#183; jam digital <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span>
+      </div>
+    </div>
+
+
+    <!-- SPEC LINES -->
+    <div id="o-s1" class="ov clip" data-start="3.85" data-duration="2.15" data-track-index="2"><div class="sp"><span id="s1">jam digital terbina dalam</span></div></div>
+    <div id="o-s2" class="ov clip" data-start="6.15" data-duration="5.35" data-track-index="2"><div class="sp"><span id="s2"><b>magnetik</b> · senang lekat &amp; tanggal</span></div></div>
+    <div id="o-s3" class="ov clip" data-start="11.65" data-duration="4.05" data-track-index="2"><div class="sp"><span id="s3">skrin sentuh <b>LED</b></span></div></div>
+    <div id="o-s4" class="ov clip" data-start="15.75" data-duration="2.95" data-track-index="2"><div class="sp"><span id="s4"><b>3 tona</b>: putih · warm · warm white</span></div></div>
+    <div id="o-s5" class="ov clip" data-start="18.85" data-duration="4.85" data-track-index="2"><div class="sp"><span id="s5">boleh guna <b>remote control</b></span></div></div>
+    <div id="o-s6" class="ov clip" data-start="23.85" data-duration="4.35" data-track-index="2"><div class="sp"><span id="s6">tukar tona dari jauh</span></div></div>
+    <div id="o-s7" class="ov clip" data-start="28.25" data-duration="2.55" data-track-index="2"><div class="sp"><span id="s7"><b>2 in 1</b> · lampu + jam digital</span></div></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // hook: small caps line, then script line blurs in; pulse on the snap and the cut
+    tl.fromTo("#hk-s", { opacity: 0, scale: 1.25, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.08);
+    tl.fromTo("#hk-b", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.3);
+    tl.to("#hk-b", { scale: 1.08, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1 }, 0.4);
+    tl.to("#hk-b", { scale: 1.08, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1 }, 1.5);
+    tl.to(["#hk-s", "#hk-b"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 3.3);
+
+    // title
+    tl.fromTo("#tt-b", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.52);
+    tl.fromTo("#tt-s", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, 3.8);
+
+    // spec lines
+    tl.fromTo("#s1", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 3.9);
+    tl.to("#s1", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 5.8);
+    tl.fromTo("#s2", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 6.2);
+    tl.to("#s2", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 11.3);
+    tl.fromTo("#s3", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 11.7);
+    tl.to("#s3", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 15.5);
+    tl.fromTo("#s4", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 15.8);
+    tl.to("#s4", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 18.5);
+    tl.fromTo("#s5", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 18.9);
+    tl.to("#s5", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 23.5);
+    tl.fromTo("#s6", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 23.9);
+    tl.to("#s6", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 28.0);
+    tl.fromTo("#s7", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 28.3);
+
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
