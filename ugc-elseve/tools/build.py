@@ -13,6 +13,7 @@ RATE = S.get("rate", 1.0)
 for b in beats.values():  # speech sped up slightly (pitch kept): every beat-local time scales by 1/RATE
     b["duration"] = round(b["duration"] / RATE, 3); b["cuts"] = [round(c / RATE, 3) for c in b["cuts"]]
     b["words"] = [dict(w, start=round(w["start"] / RATE, 3), end=round(w["end"] / RATE, 3)) for w in b["words"]]
+CAP_OFF = S.get("caption_offset", 0.0)
 broll = {r["id"]: r for r in E["broll"]}
 W, H = 1080, 1920
 
@@ -44,7 +45,7 @@ groups = []
 for bid in S["order"]:
     cur = []
     for i, w in enumerate(beats[bid]["words"]):
-        g = dict(w, start=starts[bid] + w["start"], end=starts[bid] + w["end"])
+        g = dict(w, start=min(starts[bid] + w["start"] + CAP_OFF, starts[bid] + beats[bid]["duration"] - 0.1), end=starts[bid] + w["end"] + CAP_OFF)
         if cur and (len(cur) >= S["group_max"] or g["start"] - cur[-1]["end"] >= 0.15 or cur[-1]["text"][-1] in ",.?!"):
             groups.append(cur); cur = []
         cur.append(g)

@@ -10,6 +10,7 @@ GLOW = "0 0 6px rgba(255,255,255,.55), 0 0 18px rgba(47,123,255,.95), 0 0 42px r
 BASE_CSS = f"""
     .gt {{ position: absolute; left: 0; right: 0; display: flex; justify-content: center; }}
     .gt-in {{ position: relative; text-align: center; }}
+    .gt-in.scrim {{ padding: 70px 90px; margin: -70px -90px; background: radial-gradient(ellipse at center, rgba(0,0,0,.62) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,0) 72%); }}
     .gt-t {{ display: inline-block; font-family: "Montserrat", sans-serif; font-weight: 900; font-style: italic; color: #fff;
              text-transform: uppercase; letter-spacing: -0.01em; line-height: 1; text-shadow: {GLOW}; white-space: nowrap; padding: 0 20px; }}
     .gt-t b {{ color: {ACC}; font-weight: 900; text-shadow: 0 0 10px rgba(47,123,255,.9), 0 0 30px rgba(47,123,255,.7); }}
@@ -48,7 +49,7 @@ SPARK = '<svg viewBox="0 0 40 40" class="ic"><path d="M20 2 L24 16 L38 20 L24 24
 CHECK = '<svg viewBox="0 0 40 40" width="46" height="46"><path class="tk" d="M9 21 L17 29 L32 12" fill="none" stroke="#3BE07A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
-def glow_title(id, start, end, html, top, size=110, rot=-5, ry=-14, swoosh=True):
+def glow_title(id, start, end, html, top, size=110, rot=-5, ry=-14, swoosh=True, scrim=False):
     sw = ('<svg class="sw" viewBox="0 0 1000 90" preserveAspectRatio="none"><path class="swp" d="M10 70 C 260 20, 620 95, 990 18" fill="none" '
           f'stroke="{ACC}" stroke-width="10" stroke-linecap="round"/></svg>') if swoosh else ""
     js = f"""
@@ -60,7 +61,7 @@ def glow_title(id, start, end, html, top, size=110, rot=-5, ry=-14, swoosh=True)
     js += f"""
     tl.to("#{id}", {{ opacity: 0, scale: 1.1, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }}, {{DUR}} - 0.15);"""
     return {"id": id, "start": start, "end": end,
-            "html": f'<div class="gt" id="{id}" style="top:{top}px"><div class="gt-in" style="transform: perspective(800px) rotateY({ry}deg) rotate({rot}deg)"><span class="gt-t" style="font-size:{size}px">{html}</span>{sw}</div></div>',
+            "html": f'<div class="gt" id="{id}" style="top:{top}px"><div class="gt-in{' scrim' if scrim else ''}" style="transform: perspective(800px) rotateY({ry}deg) rotate({rot}deg)"><span class="gt-t" style="font-size:{size}px">{html}</span>{sw}</div></div>',
             "js": js}
 
 
@@ -86,7 +87,7 @@ def arc_label(id, start, end, text, top, icon=BOLT, curve=-120):
             "js": js}
 
 
-def glow_ring(id, start, end, text, cx=540, cy=880, r=300, icon=BOLT, size=96):
+def glow_ring(id, start, end, text, cx=540, cy=880, r=300, icon=BOLT, size=96, scrim=False):
     d = 2 * r
     js = f"""
     tl.fromTo("#{id} .ring", {{ scale: 0.4, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.4, ease: "expo.out" }}, 0);
@@ -96,7 +97,7 @@ def glow_ring(id, start, end, text, cx=540, cy=880, r=300, icon=BOLT, size=96):
     icon_svg = icon.replace('class="ic"', 'class="ring-ic" style="left:%dpx; top:%dpx"' % (cx - 40, cy - r - 120))
     return {"id": id, "start": start, "end": end,
             "html": f'<div id="{id}" style="position:absolute; inset:0"><div class="ring" style="left:{cx - r}px; top:{cy - r}px; width:{d}px; height:{d}px"></div>{icon_svg}'
-                    f'<div class="gt" style="top:{cy + int(r * 0.25)}px"><div class="gt-in" style="transform: perspective(800px) rotateY(-12deg) rotate(-4deg)"><span class="gt-t" style="font-size:{size}px">{text}</span></div></div></div>',
+                    f'<div class="gt" style="top:{cy + int(r * 0.25)}px"><div class="gt-in{' scrim' if scrim else ''}" style="transform: perspective(800px) rotateY(-12deg) rotate(-4deg)"><span class="gt-t" style="font-size:{size}px">{text}</span></div></div></div>',
             "js": js}
 
 
@@ -124,14 +125,14 @@ def check_label(id, start, end, text, x, y, cx, cy, rx, ry):
     tl.fromTo("#{id}-c .bx", {{ clipPath: "inset(0 100% 0 0)" }}, {{ clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "power3.out" }}, 0.3);""")
 
 
-def promo(id, start, end, left, top, badge, t1, t2, t3, t4, rot=-4):
+def promo(id, start, end, left, top, badge, t1, t2, t3, t4, rot=-4, thumb="assets/thumb.jpg"):
     js = f"""
     tl.fromTo("#{id}", {{ scale: 0.2, opacity: 0, rotation: -20 }}, {{ scale: 1, opacity: 1, rotation: {rot}, duration: 0.42, ease: "back.out(1.8)" }}, 0);
     tl.fromTo("#{id} .bd", {{ scale: 0 }}, {{ scale: 1, duration: 0.25, ease: "back.out(3)" }}, 0.3);
     tl.fromTo("#{id} .t3", {{ opacity: 0, x: -20 }}, {{ opacity: 1, x: 0, duration: 0.2, ease: "power3.out" }}, 0.4);
     tl.to("#{id}", {{ scale: 0.6, opacity: 0, duration: 0.15, ease: "power3.in" }}, {{DUR}} - 0.16);"""
     return {"id": id, "start": start, "end": end,
-            "html": f'<div class="promo" id="{id}" style="left:{left}px; top:{top}px"><div class="bd">{badge}</div><img src="assets/thumb.jpg" alt=""><div><div class="t1">{t1}</div><div class="t2">{t2}</div><div class="t3">{t3}</div><div class="t4">{t4}</div></div></div>',
+            "html": f'<div class="promo" id="{id}" style="left:{left}px; top:{top}px"><div class="bd">{badge}</div><img src="{thumb}" alt=""><div><div class="t1">{t1}</div><div class="t2">{t2}</div><div class="t3">{t3}</div><div class="t4">{t4}</div></div></div>',
             "js": js}
 
 
@@ -276,4 +277,74 @@ PAIN["sfx"] = [
     {"file": "pop-b", "at": ("a7-cta", "pergi", 1, 0.2), "dur": 0.1, "vol": 0.4},
 ]
 
-SPECS = {"deal": DEAL, "pain": PAIN}
+
+
+SUN = '<svg viewBox="0 0 40 40" class="ic"><circle cx="20" cy="20" r="8" fill="#fff"/><g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M20 2v6M20 32v6M2 20h6M32 20h6M7 7l4 4M29 29l4 4M7 33l4-4M29 11l4-4"/></g></svg>'
+RULER = '<svg viewBox="0 0 40 40" class="ic"><rect x="3" y="13" width="34" height="14" rx="2" fill="none" stroke="#fff" stroke-width="3"/><path d="M10 13v6M17 13v8M24 13v6M31 13v8" stroke="#fff" stroke-width="3"/></svg>'
+
+# ======================================================================= TUALA (kids' microfiber towel, single take)
+B = lambda n: "b%02d" % n
+TUALA = dict(COMMON)
+TUALA.update({
+    "caption_css": CAPTION_CSS.replace("letter-spacing: .03em;", "letter-spacing: .03em; -webkit-text-stroke: 2px #000; paint-order: stroke fill;"),
+    "tail": 1.4,
+    "caption_offset": 0.1, "frames": [1.0, 1.2],
+    "order": ["b01-hook", "b02-price", "b03-size", "b04-material", "b05-trip", "b06-kids", "b07-design", "b08-color", "b09-dry", "b10-cta", "b11-end"],
+    "punch": [("b02-price", "rm15", 1, 1.1), ("b03-size", "70", 1, 1.08), ("b06-kids", "suka", 1, 1.08), ("b08-color", "tak", 1, 1.08),
+              ("b10-cta", "rm15", 1, 1.08), ("b11-end", "banyak", 1, 1.08)],
+    "broll": [
+        {"clip": "r-full", "start": ("b07-design", "karakter", 1, -0.05), "end": ("end", "b07-design"), "enter": "punch", "push": 1.06},
+        {"clip": "r-texture", "start": ("beat", "b09-dry", 0), "end": ("end", "b09-dry"), "enter": "punch", "push": 1.12},
+    ],
+    "gfx": [
+        glow_title("t-tuala", 0, ("b01-hook", "tak", 1, 0.0), "TUALA <b>ANAK</b>", top=800, size=112, swoosh=False, scrim=True),
+        box_label("b-bajet", ("b01-hook", "tak", 1, 0.0), ("end", "b01-hook"), "TAK PERLU BAJET MAHAL", top=820, size=40),
+        flash("f1", ("b02-price", "harga", 1, -0.03)),
+        glow_title("t-rm15", ("b02-price", "harga", 1, -0.03), ("end", "b02-price"), "BAWAH <b>RM15</b>", top=780, size=88, scrim=True),
+        glow_title("t-saiz", ("beat", "b03-size", 0.0), ("b03-size", "70", 1, -0.05), "SAIZ <b>BESAR</b>", top=800, size=110, scrim=True),
+        arc_label("a-saiz", ("b03-size", "70", 1, -0.05), ("_shift", ("end", "b03-size"), 0.3), "Muat satu badan", top=640, icon=RULER),
+        box_label("b-saiz", ("b03-size", "70", 1, 0.1), ("_shift", ("end", "b03-size"), 0.3), "70 × 140 CM", top=980, size=60),
+        dashed("d-fiber", ("b04-material", "material", 1, -0.05), ("b04-material", "serap", 1, -0.05), 540, 980, 360, 360,
+               extra_html='<div class="gt" id="d-fiber-t" style="top:900px"><div class="gt-in scrim" style="transform: perspective(800px) rotateY(-12deg) rotate(-4deg)"><span class="gt-t" style="font-size:74px">MICRO<b>FIBER</b></span></div></div>',
+               extra_js="""
+    tl.fromTo("#d-fiber-t .gt-t", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power3.out" }, 0.15);"""),
+        glow_ring("r-serap", ("b04-material", "serap", 1, -0.05), ("_shift", ("end", "b04-material"), 0.25), "SERAP AIR", cy=880, r=280, icon=DROP, size=92),
+        box_label("b-cuti", ("b05-trip", "bercuti", 1, -0.03), ("end", "b05-trip"), "BERCUTI", top=880, left=140, size=52),
+        box_label("b-pool", ("b05-trip", "swimming", 1, -0.03), ("end", "b05-trip"), "SWIMMING POOL", top=980, left=140, size=52),
+        glow_title("t-cantik", ("b06-kids", "tuala", 1, -0.03), ("b06-kids", "serius", 1, -0.03), "CANTIK <b>GILA</b>", top=820, size=108, scrim=True),
+        check_label("c-suka", ("b06-kids", "serius", 1, -0.03), ("end", "b06-kids"), "ANAK SUKA!", 150, 700, 540, 1120, 330, 280),
+        arc_label("a-karakter", ("b07-design", "karakter", 1, 0.05), ("end", "b07-design"), "Banyak lagi karakter comel", top=330, icon=SPARK),
+        box_label("b-beg", ("b07-design", "comel-comel", 1, 0.2), ("_shift", ("end", "b07-design"), 0.6), "DALAM BEG KUNING", top=1000, size=52),
+        box_label("b-warna", ("b08-color", "cantik", 1, -0.05), ("b08-color", "basuh", 1, -0.05), "WARNA STRIKING", top=880, size=54),
+        glow_title("t-luntur", ("b08-color", "basuh", 1, -0.05), ("_shift", ("end", "b08-color"), 0.0), "TAK TURUN <b>WARNA</b>", top=800, size=72, scrim=True),
+        glow_ring("r-kering", ("beat", "b09-dry", 0.05), ("end", "b09-dry"), "CEPAT KERING", cy=880, r=280, icon=SUN, size=74, scrim=True),
+        flash("f2", ("beat", "b10-cta", 0.0), dur=0.35),
+        promo("p-card", ("b10-cta", "grab", 1, -0.05), ("end", "b10-cta"), 150, 760, "BEG KUNING", "TUALA ANAK", "MICROFIBER 70×140", "BAWAH RM15", "CEPAT CHECK OUT", thumb="assets/thumb.jpg"),
+        box_label("b-jangan", ("beat", "b11-end", 0.0), ("b11-end", "sebab", 1, -0.05), "JANGAN BELI SATU", top=1060, size=54),
+        glow_title("t-banyak", ("b11-end", "banyak", 1, -0.03), ("b11-end", "jimat", 1, -0.05), "BELI <b>BANYAK</b>", top=760, size=94, scrim=True),
+        flash("f3", ("b11-end", "jimat", 1, -0.05), dur=0.35),
+        check_label("c-jimat", ("b11-end", "jimat", 1, -0.05), ("_shift", ("end", "b11-end"), 1.4), "LAGI JIMAT", 150, 700, 540, 1120, 330, 280),
+    ],
+})
+TUALA["sfx"] = [
+    {"file": "impact", "at": 0.0, "dur": 0.9, "vol": 0.3},
+    *ticks(("b01-hook", "tak", 1, 0.0), 5),
+    {"file": "impact", "at": ("b02-price", "harga", 1, -0.03), "dur": 0.9, "vol": 0.45, "track": 6},
+    whoosh(("beat", "b03-size", 0.0), 0), *ticks(("b03-size", "70", 1, 0.1), 4),
+    whoosh(("b04-material", "material", 1, -0.05), 1), {"file": "pop-a", "at": ("b04-material", "serap", 1, -0.05), "dur": 0.12, "vol": 0.4},
+    *ticks(("b05-trip", "bercuti", 1, -0.03), 3), *ticks(("b05-trip", "swimming", 1, -0.03), 4),
+    whoosh(("b06-kids", "tuala", 1, -0.03), 2), {"file": "pop-b", "at": ("b06-kids", "serius", 1, 0.12), "dur": 0.1, "vol": 0.4},
+    whoosh(("b07-design", "karakter", 1, -0.05), 0), *ticks(("b07-design", "comel-comel", 1, 0.2), 4),
+    *ticks(("b08-color", "cantik", 1, -0.05), 4), whoosh(("b08-color", "basuh", 1, -0.05), 1),
+    whoosh(("beat", "b09-dry", 0.0), 2),
+    {"file": "impact", "at": ("beat", "b10-cta", 0.0), "dur": 0.9, "vol": 0.38, "track": 6}, {"file": "pop-a", "at": ("b10-cta", "grab", 1, -0.05), "dur": 0.12, "vol": 0.45},
+    *ticks(("beat", "b11-end", 0.0), 4), whoosh(("b11-end", "banyak", 1, -0.03), 0),
+    {"file": "impact", "at": ("b11-end", "jimat", 1, -0.05), "dur": 0.9, "vol": 0.35, "track": 7},
+]
+
+# yellow accent: the blue glow vanishes against the blue towel print
+for g in TUALA["gfx"]:
+    if "html" in g:
+        g["html"] = g["html"].replace("<b>", '<b style="color:#FFD43B; text-shadow: 0 0 10px rgba(0,0,0,.6), 0 0 26px rgba(255,190,0,.55)">')
+
+SPECS = {"deal": DEAL, "pain": PAIN, "tuala": TUALA}

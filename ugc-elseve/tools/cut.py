@@ -29,7 +29,7 @@ def pieces(clip, t0, t1):
         keep = nk
     return [p for p in keep if p[1] - p[0] > 0.12]
 
-VF = "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p"
+VF = "scale=" + os.environ.get("CONFORM", "1080:1920") + ":flags=lanczos,fps=30,format=yuv420p"
 ENC = ["-c:v","libx264","-preset","medium","-crf","18","-g","30","-keyint_min","30","-sc_threshold","0","-movflags","+faststart"]
 AF = "highpass=f=85,lowpass=f=14000,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,loudnorm=I=-15:TP=-1.5:LRA=7"
 edl = {"beats": [], "broll": []}

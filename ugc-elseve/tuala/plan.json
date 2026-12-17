@@ -1,0 +1,18 @@
+{"beats":[
+ {"id":"b01-hook","clip":"src","t0":0.0,"t1":3.56},
+ {"id":"b02-price","clip":"src","t0":4.2,"t1":7.8},
+ {"id":"b03-size","clip":"src","t0":13.12,"t1":15.55},
+ {"id":"b04-material","clip":"src","t0":20.85,"t1":25.0},
+ {"id":"b05-trip","clip":"src","t0":25.7,"t1":29.36},
+ {"id":"b06-kids","clip":"src","t0":29.56,"t1":34.33},
+ {"id":"b07-design","clip":"src","t0":34.38,"t1":38.22},
+ {"id":"b08-color","clip":"src","t0":38.3,"t1":43.55},
+ {"id":"b09-dry","clip":"src","t0":43.66,"t1":45.38},
+ {"id":"b10-cta","clip":"src","t0":45.5,"t1":51.3},
+ {"id":"b11-end","clip":"src","t0":51.4,"t1":55.55}
+],"broll":[
+ {"id":"r-texture","clip":"src","t0":21.0,"t1":23.6},
+ {"id":"r-full","clip":"src","t0":46.0,"t1":47.8},
+ {"id":"r-open","clip":"src","t0":0.0,"t1":1.6},
+ {"id":"r-hold","clip":"src","t0":30.0,"t1":32.0}
+]}
