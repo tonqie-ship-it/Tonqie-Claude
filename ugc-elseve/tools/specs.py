@@ -395,6 +395,15 @@ for g in RAK["gfx"]:
     if "html" in g:
         g["html"] = g["html"].replace('class="gt-t" style="', 'class="gt-t" style="text-shadow: 0 0 10px rgba(255,255,255,.45), 0 4px 16px rgba(0,0,0,.8), 0 0 34px rgba(47,123,255,.7); ')
         g["html"] = g["html"].replace("<b>", '<b style="color:#1F6FFF; -webkit-text-stroke: 5px #fff; paint-order: stroke fill; text-shadow: 0 4px 16px rgba(0,0,0,.6), 0 0 24px rgba(47,123,255,.8)">')
+# warm accent for the cream room: orange that matches the cabinet handles instead of the reference blue
+def _warm(x):
+    for o, n in (("#2F7BFF", "#FF8A1F"), ("#1F6FFF", "#FF7A00"), ("rgba(47,123,255", "rgba(255,138,31")):
+        x = x.replace(o, n)
+    return x
+for g in RAK["gfx"]:
+    for k in ("html", "js"):
+        if k in g: g[k] = _warm(g[k])
+RAK["gfx_css"] = _warm(BASE_CSS)
 RAK["caption_css"] = CAPTION_CSS.replace("letter-spacing: .03em;", "letter-spacing: .03em; -webkit-text-stroke: 2px #000; paint-order: stroke fill;")
 RAK["sfx"] = [
     {"file": "impact", "at": 0.0, "dur": 0.9, "vol": 0.3}, *ticks(0.05, 5),
