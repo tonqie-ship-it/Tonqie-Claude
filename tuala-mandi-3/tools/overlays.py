@@ -29,6 +29,22 @@ for i, (pid, st, en, html, pulse) in enumerate(PILLS):
 STAR = '<svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg>'
 tpl = open(sys.argv[2]).read()
 head = tpl.split('<div id="root"')[0]
+# smaller text, lower band, so the towel stays visible (user: "kecilkan sikit, turun bawah sedikit").
+# Stack bottom sits just above y 1248, the lowest line TikTok/Reels/Shorts leave clear.
+for a, b in [
+    ("top: 990px; width: 800px", "top: 1104px; width: 800px"),            # hook
+    ("font-size: 44px; letter-spacing: 0.32em", "font-size: 34px; letter-spacing: 0.3em"),
+    ("font-size: 116px; line-height: 1.1", "font-size: 86px; line-height: 1.1"),
+    ("top: 1010px; width: 800px", "top: 1086px; width: 800px"),           # title
+    ("font-size: 92px; line-height: 1", "font-size: 70px; line-height: 1"),
+    ("font-weight: 600; font-size: 34px", "font-weight: 600; font-size: 28px"),
+    ("#root .ttl-s svg { width: 30px; height: 30px; }", "#root .ttl-s svg { width: 24px; height: 24px; }"),
+    ("top: 1168px; width: 800px", "top: 1194px; width: 800px"),           # pills
+    ("font-size: 32px; color: #fff; padding: 10px 24px", "font-size: 28px; color: #fff; padding: 7px 20px"),
+    ("top: 900px; width: 1080px; height: 420px", "top: 1030px; width: 1080px; height: 260px"),  # scrim
+]:
+    assert a in head, a
+    head = head.replace(a, b)
 html = head + f'''<div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
     <div id="o-scrim" class="ov clip" data-start="0" data-duration="{r(TOTAL)}" data-track-index="3"><div id="scrim" class="scrim"></div></div>
     <!-- HOOK: "korang yang tengah cari tuala baru... dah lusuh" -->
