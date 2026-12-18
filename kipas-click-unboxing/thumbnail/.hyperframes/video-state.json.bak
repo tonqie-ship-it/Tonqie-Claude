@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "historyId": "fdcfdfb8-b320-45ff-80bf-3b6f46a954b9",
+  "currentRevision": "1b011cde-f491-4ec4-91a4-6642a979d1d5",
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/GreatVibes.woff2": {
+      "hash": "c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856",
+      "content": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/c5/c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "4cc29d645618ca47be002f960c94e5dfdf279ea2bb7e2dfa85d7eca5dd8ccd40",
+      "content": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/4c/4cc29d645618ca47be002f960c94e5dfdf279ea2bb7e2dfa85d7eca5dd8ccd40"
+    },
+    "package.json": {
+      "hash": "f1d733ff52c7e260e7e4f25144a1148bd6ec7a946df3bd180605f4d464913824",
+      "content": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/f1/f1d733ff52c7e260e7e4f25144a1148bd6ec7a946df3bd180605f4d464913824"
+    },
+    "assets/frame.png": {
+      "hash": "234e636219eaf46d327a44d3733953722fc5886763969ff003512116e6b100aa",
+      "content": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/23/234e636219eaf46d327a44d3733953722fc5886763969ff003512116e6b100aa"
+    },
+    "snap/frame-00-at-0.5s.png": {
+      "hash": "6e417b7c7ca26a754bd7c7b1611fc643a90942a84fb1ff42f8fc8f2c751c7c5a",
+      "content": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/6e/6e417b7c7ca26a754bd7c7b1611fc643a90942a84fb1ff42f8fc8f2c751c7c5a"
+    },
+    "snap/contact-sheet.jpg": {
+      "hash": "f4ad7960cac6e61e6493bfc39b3af60c47111d507fb9a639e8b97ef4b818b66b",
+      "content": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/f4/f4ad7960cac6e61e6493bfc39b3af60c47111d507fb9a639e8b97ef4b818b66b"
+    }
+  },
+  "revisions": {
+    "c905cf4f-0403-4680-b00c-09bdac8fba4d": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "hyperframes media-treatment",
+      "startedAt": 1797583490130,
+      "endedAt": 1797583490132,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/ea/ea9585ccd82f15f4121ad3d801b8bd129eb0c51889490f5c9a43fd32d0ec4a01",
+          "after": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/5f/5f051f23d9d957e9a0ecc555a92389ca85e75e2ef35a680993bef67445c28db9"
+        }
+      }
+    },
+    "1b011cde-f491-4ec4-91a4-6642a979d1d5": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797583508646,
+      "endedAt": 1797583508658,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/5f/5f051f23d9d957e9a0ecc555a92389ca85e75e2ef35a680993bef67445c28db9",
+          "after": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/4c/4cc29d645618ca47be002f960c94e5dfdf279ea2bb7e2dfa85d7eca5dd8ccd40"
+        },
+        "snap/contact-sheet.jpg": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/f4/f4ad7960cac6e61e6493bfc39b3af60c47111d507fb9a639e8b97ef4b818b66b"
+        },
+        "snap/frame-00-at-0.5s.png": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/fdcfdfb8-b320-45ff-80bf-3b6f46a954b9/blobs/6e/6e417b7c7ca26a754bd7c7b1611fc643a90942a84fb1ff42f8fc8f2c751c7c5a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "f2692d98-af29-42ec-a0ef-7d4f30029eef-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "f2692d98-af29-42ec-a0ef-7d4f30029eef-0",
+        "image": "/home/user/Tonqie-Claude/kipas-click-unboxing/thumbnail/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797583494451,
+        "contentHash": "6e417b7c7ca26a754bd7c7b1611fc643a90942a84fb1ff42f8fc8f2c751c7c5a",
+        "revision": null,
+        "inputFingerprint": "85389edc7897acfc121ff98fae63857c2bda7051b5663645f157a66a9340a311",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
