@@ -1,0 +1,16 @@
+{"beats":[
+ {"id":"b01-hook","clip":"src","t0":40.15,"t1":42.8},
+ {"id":"b02-repeat","clip":"src","t0":0.0,"t1":4.66},
+ {"id":"b03-before","clip":"src","t0":4.68,"t1":9.6},
+ {"id":"b04-space","clip":"src","t0":9.62,"t1":13.2},
+ {"id":"b05-sizes","clip":"src","t0":13.3,"t1":19.55},
+ {"id":"b06-small","clip":"src","t0":19.57,"t1":25.75},
+ {"id":"b07-uses","clip":"src","t0":29.6,"t1":36.55},
+ {"id":"b08-tidy","clip":"src","t0":37.15,"t1":40.1},
+ {"id":"b09-promo","clip":"src","t0":42.82,"t1":49.85},
+ {"id":"b10-cta","clip":"src","t0":49.9,"t1":54.05}
+],"broll":[
+ {"id":"r-yopen","clip":"src","t0":9.3,"t1":11.9},
+ {"id":"r-white","clip":"src","t0":24.1,"t1":26.7},
+ {"id":"r-tall","clip":"src","t0":14.3,"t1":16.3}
+]}

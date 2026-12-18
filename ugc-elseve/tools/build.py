@@ -123,7 +123,17 @@ for g in S["gfx"]:
 vids, cams_js, sched = [], [], {}
 for i, bid in enumerate(S["order"]):
     b = beats[bid]
-    vids.append(f'      <div class="cam" id="cam-{bid}"><video id="v-{bid}" class="clip aroll" src="{b["src"]}" data-start="{starts[bid]}" data-duration="{b["duration"]}" data-media-start="0" data-playback-rate="{RATE}" data-has-audio="true" data-track-index="0"></video></div>')
+    src_, dur_ = b["src"], b["duration"]
+    if bid == S["order"][-1] and S.get("tail", 0) > 0:
+        # hold the last frame (and silence) under the closing graphic so the tail never goes black
+        src_ = b["src"].replace(".mp4", "-hold.mp4"); dur_ = round(b["duration"] + S["tail"], 3)
+        extra = round(S["tail"] * RATE + 0.2, 3)
+        if not os.path.exists(f"{proj}/{src_}") or os.path.getmtime(f"{proj}/{src_}") < os.path.getmtime(f"{proj}/{b['src']}"):
+            import subprocess
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{proj}/{b['src']}", "-vf", f"tpad=stop_mode=clone:stop_duration={extra}",
+                            "-af", f"apad=pad_dur={extra}", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-g", "30", "-pix_fmt", "yuv420p",
+                            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", f"{proj}/{src_}"], check=True)
+    vids.append(f'      <div class="cam" id="cam-{bid}"><video id="v-{bid}" class="clip aroll" src="{src_}" data-start="{starts[bid]}" data-duration="{dur_}" data-media-start="0" data-playback-rate="{RATE}" data-has-audio="true" data-track-index="0"></video></div>')
     # jump-cut punch-ins: alternate framing on every cut inside the beat and on every new beat
     seq = [0.0] + b["cuts"]
     for j, c in enumerate(seq):
@@ -169,7 +179,7 @@ index = f"""<!doctype html>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ margin: 0; width: {W}px; height: {H}px; overflow: hidden; background: #000; }}
       #root {{ position: relative; width: 100%; height: 100%; overflow: hidden; }}
-      .cam {{ position: absolute; inset: 0; transform-origin: 50% 34%; z-index: 1; }}
+      .cam {{ position: absolute; inset: 0; transform-origin: {S.get("cam_origin", "50% 34%")}; z-index: 1; }}
       .cam.broll {{ z-index: 2; transform-origin: 50% 50%; }}
       .cam video {{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }}
       #captions {{ z-index: 30; }}

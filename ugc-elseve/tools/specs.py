@@ -347,4 +347,69 @@ for g in TUALA["gfx"]:
     if "html" in g:
         g["html"] = g["html"].replace("<b>", '<b style="color:#FFD43B; text-shadow: 0 0 10px rgba(0,0,0,.6), 0 0 26px rgba(255,190,0,.55)">')
 
-SPECS = {"deal": DEAL, "pain": PAIN, "tuala": TUALA}
+# ======================================================================= RAK (stackable cabinet, single take)
+RAK = dict(COMMON)
+RAK.update({
+    "rate": 1.12, "tail": 1.4, "caption_offset": 0.05, "frames": [1.0, 1.15], "cam_origin": "62% 28%",
+    "order": ["b01-hook", "b02-repeat", "b03-before", "b04-space", "b05-sizes", "b06-small", "b07-uses", "b08-tidy", "b09-promo", "b10-cta"],
+    "punch": [("b01-hook", "berselerak", 1, 1.1), ("b03-before", "6", 1, 1.08), ("b05-sizes", "80cm", 1, 1.08), ("b06-small", "70cm", 1, 1.08),
+              ("b08-tidy", "senang", 1, 1.1), ("b09-promo", "promo", 1, 1.08), ("b10-cta", "grab", 2, 1.08)],
+    "broll": [
+        {"clip": "r-yopen", "start": ("b04-space", "ruang", 1, -0.05), "end": ("b04-space", "dia", 2, -0.03), "enter": "whip", "push": 1.08},
+        {"clip": "r-tall", "start": ("b05-sizes", "jenis", 1, -0.05), "end": ("b05-sizes", "yang", 3, -0.03), "enter": "punch", "push": 1.06},
+        {"clip": "r-white", "start": ("b07-uses", "keperluan", 1, -0.05), "end": ("b07-uses", "nak", 3, -0.03), "enter": "whip", "push": 1.1},
+    ],
+    "gfx": [
+        flash("f0", 0, color="#fff", peak=0.7, dur=0.3),
+        box_label("b-barang", 0, ("b01-hook", "berselerak", 1, -0.05), "RUMAH BANYAK BARANG?", top=820, size=48),
+        glow_title("t-selerak", ("b01-hook", "berselerak", 1, -0.05), ("end", "b01-hook"), "TAK <b>BERSELERAK</b>", top=800, size=80, scrim=True),
+        check_label("c-repeat", ("beat", "b02-repeat", 0.0), ("b02-repeat", "jenis", 1, -0.05), "REPEAT ORDER!", 140, 760, 360, 1100, 300, 260),
+        glow_title("t-rak", ("b02-repeat", "jenis", 1, -0.05), ("end", "b02-repeat"), "RAK <b>BERTINGKAT</b>", top=800, size=82, scrim=True),
+        arc_label("a-before", ("b03-before", "saya", 1, -0.05), ("b03-before", "6", 1, -0.05), "Sebelum ni beli yang besar", top=330, icon=SPARK),
+        glow_ring("r-6", ("b03-before", "6", 1, -0.05), ("_shift", ("end", "b03-before"), 0.15), "6 LAYER", cy=900, r=270, icon=BOLT, size=92, scrim=True),
+        dashed("d-ruang", ("b04-space", "ruang", 1, -0.05), ("b04-space", "dia", 2, -0.03), 540, 960, 360, 360,
+               extra_html='<div class="gt" id="d-ruang-t" style="top:900px"><div class="gt-in scrim" style="transform: perspective(800px) rotateY(-12deg) rotate(-4deg)"><span class="gt-t" style="font-size:74px">RUANG <b>BESAR</b></span></div></div>',
+               extra_js="""
+    tl.fromTo("#d-ruang-t .gt-t", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power3.out" }, 0.15);"""),
+        box_label("b-pintu", ("b04-space", "2", 1, -0.05), ("_shift", ("end", "b04-space"), 0.2), "2 PINTU", top=880, size=60),
+        glow_title("t-saiz", ("beat", "b05-sizes", 0.0), ("b05-sizes", "jenis", 1, -0.05), "BANYAK <b>PILIHAN SAIZ</b>", top=800, size=66, scrim=True),
+        arc_label("a-besar", ("b05-sizes", "jenis", 1, -0.05), ("b05-sizes", "yang", 3, -0.03), "Saiz besar", top=330, icon=RULER),
+        box_label("b-80", ("b05-sizes", "80cm", 1, -0.05), ("end", "b05-sizes"), "80 CM · 6 LAYER", top=880, size=58),
+        arc_label("a-kecil", ("b06-small", "kecil", 1, -0.1), ("b06-small", "70cm", 1, -0.05), "Saiz kecil", top=330, icon=RULER),
+        box_label("b-70", ("b06-small", "70cm", 1, -0.05), ("end", "b06-small"), "70 CM · 5 LAYER", top=880, size=58),
+        box_label("l-anak", ("b07-uses", "barang", 1, -0.05), ("end", "b07-uses"), "✓ BARANG ANAK", top=760, left=130, size=50),
+        box_label("l-rumah", ("b07-uses", "keperluan", 1, -0.05), ("end", "b07-uses"), "✓ KEPERLUAN RUMAH", top=850, left=130, size=50),
+        box_label("l-dapur", ("b07-uses", "dapur", 1, -0.05), ("end", "b07-uses"), "✓ DAPUR", top=940, left=130, size=50),
+        box_label("l-masak", ("b07-uses", "bahan-bahan", 1, -0.05), ("end", "b07-uses"), "✓ BAHAN MASAKAN", top=1030, left=130, size=50),
+        glow_title("t-senang", ("b08-tidy", "senang", 1, -0.05), ("end", "b08-tidy"), "SENANG <b>SANGAT</b>", top=800, size=86, scrim=True),
+        flash("f1", ("b09-promo", "promo", 1, -0.03)),
+        glow_title("t-promo", ("b09-promo", "promo", 1, -0.03), ("b09-promo", "seller", 1, -0.05), "PROMO <b>HARI GAJI</b>", top=800, size=78, scrim=True),
+        box_label("b-turun", ("b09-promo", "turunkan", 1, -0.05), ("end", "b09-promo"), "HARGA TURUN!", top=880, size=60),
+        flash("f2", ("beat", "b10-cta", 0.0), dur=0.35),
+        promo("p-card", ("b10-cta", "grab", 1, -0.05), ("b10-cta", "sementara", 1, -0.05), 150, 760, "PROMO GAJI", "RAK BERTINGKAT", "2 PINTU", "HARGA TURUN", "GRAB SEKARANG"),
+        check_label("c-stok", ("b10-cta", "sementara", 1, -0.05), ("_shift", ("end", "b10-cta"), 1.4), "STOK TERHAD", 140, 760, 540, 1120, 330, 280),
+    ],
+})
+# bright cream room: give titles a dark lift and a sticker-style accent so they hold on light walls
+for g in RAK["gfx"]:
+    if "html" in g:
+        g["html"] = g["html"].replace('class="gt-t" style="', 'class="gt-t" style="text-shadow: 0 0 10px rgba(255,255,255,.45), 0 4px 16px rgba(0,0,0,.8), 0 0 34px rgba(47,123,255,.7); ')
+        g["html"] = g["html"].replace("<b>", '<b style="color:#1F6FFF; -webkit-text-stroke: 5px #fff; paint-order: stroke fill; text-shadow: 0 4px 16px rgba(0,0,0,.6), 0 0 24px rgba(47,123,255,.8)">')
+RAK["caption_css"] = CAPTION_CSS.replace("letter-spacing: .03em;", "letter-spacing: .03em; -webkit-text-stroke: 2px #000; paint-order: stroke fill;")
+RAK["sfx"] = [
+    {"file": "impact", "at": 0.0, "dur": 0.9, "vol": 0.3}, *ticks(0.05, 5),
+    whoosh(("b01-hook", "berselerak", 1, -0.05), 0),
+    {"file": "pop-a", "at": ("beat", "b02-repeat", 0.2), "dur": 0.12, "vol": 0.4}, whoosh(("b02-repeat", "jenis", 1, -0.05), 1),
+    *ticks(("b03-before", "saya", 1, -0.05), 3), {"file": "impact", "at": ("b03-before", "6", 1, -0.05), "dur": 0.9, "vol": 0.3, "track": 6},
+    whoosh(("b04-space", "ruang", 1, -0.05), 2), *ticks(("b04-space", "2", 1, -0.05), 3),
+    whoosh(("beat", "b05-sizes", 0.0), 0), *ticks(("b05-sizes", "80cm", 1, -0.05), 5),
+    {"file": "pop-b", "at": ("b06-small", "kecil", 1, 0.0), "dur": 0.1, "vol": 0.4}, *ticks(("b06-small", "70cm", 1, -0.05), 5),
+    {"file": "pop-a", "at": ("b07-uses", "barang", 1, -0.05), "dur": 0.12, "vol": 0.35}, {"file": "pop-b", "at": ("b07-uses", "keperluan", 1, -0.05), "dur": 0.1, "vol": 0.35},
+    {"file": "pop-a", "at": ("b07-uses", "dapur", 1, -0.05), "dur": 0.12, "vol": 0.35}, {"file": "pop-b", "at": ("b07-uses", "bahan-bahan", 1, -0.05), "dur": 0.1, "vol": 0.35},
+    whoosh(("b08-tidy", "senang", 1, -0.05), 1),
+    {"file": "impact", "at": ("b09-promo", "promo", 1, -0.03), "dur": 0.9, "vol": 0.42, "track": 6}, *ticks(("b09-promo", "turunkan", 1, -0.05), 4),
+    {"file": "impact", "at": ("beat", "b10-cta", 0.0), "dur": 0.9, "vol": 0.35, "track": 7}, {"file": "pop-a", "at": ("b10-cta", "grab", 1, -0.05), "dur": 0.12, "vol": 0.45},
+    whoosh(("b10-cta", "sementara", 1, -0.05), 2),
+]
+
+SPECS = {"deal": DEAL, "pain": PAIN, "tuala": TUALA, "rak": RAK}
