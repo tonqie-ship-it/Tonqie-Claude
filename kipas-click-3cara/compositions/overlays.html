@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    #root .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #root .box { position: absolute; left: 150px; top: 420px; width: 780px; transform: rotate(-7deg); transform-origin: 0 50%; }
+    #root .t { display: block; white-space: nowrap; font-weight: 900; line-height: 0.95; letter-spacing: 0.01em; }
+    #root .t1 { font-size: 110px; color: #fff; -webkit-text-stroke: 3px #0b0b0d; paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,0.75); }
+    #root .t2 { font-size: 94px; color: #3fd0ff; -webkit-text-stroke: 5px #031820; paint-order: stroke fill;
+      text-shadow: 0 0 2px #031820, 0 0 18px rgba(63,208,255,0.9), 0 0 42px rgba(63,208,255,0.55), 0 6px 20px rgba(0,0,0,0.5); }
+    /* numbered step */
+    #root .step { position: absolute; left: 110px; top: 400px; display: flex; align-items: center; gap: 18px; transform: rotate(-5deg); transform-origin: 0 50%; }
+    #root .num { width: 112px; height: 112px; border-radius: 50%; background: #3fd0ff; color: #06202c; font-weight: 900; font-size: 72px;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(63,208,255,0.8), 0 8px 20px rgba(0,0,0,0.4); }
+    #root .lab { font-weight: 900; font-size: 62px; color: #fff; white-space: nowrap; -webkit-text-stroke: 3px #0b0b0d; paint-order: stroke fill;
+      text-shadow: 0 6px 22px rgba(0,0,0,0.75); line-height: 0.95; }
+    #root .lab small { display: block; font-size: 38px; color: #ffd400; -webkit-text-stroke: 2px #0b0b0d; margin-top: 8px; }
+    #root .pill { position: absolute; left: 0; top: 430px; width: 1080px; text-align: center; }
+    #root .pill b { display: inline-block; font-weight: 900; font-size: 70px; color: #111; background: #ffd400; padding: 14px 34px; border-radius: 16px; transform: rotate(-4deg);
+      box-shadow: 0 0 34px rgba(255,212,0,0.6), 0 10px 24px rgba(0,0,0,0.35); }
+    #root .chip { position: absolute; left: 0; top: 690px; width: 1080px; text-align: center; }
+    #root .chip b { display: inline-block; font-weight: 800; font-size: 38px; color: #fff; background: rgba(12,12,14,0.82); border: 2px solid rgba(63,208,255,0.8);
+      padding: 12px 28px; border-radius: 40px; box-shadow: 0 0 24px rgba(63,208,255,0.4); }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="o-hook" class="ov clip" data-start="0.1" data-duration="2.85" data-track-index="0" data-layout-allow-overflow>
+      <div class="box"><span id="hk1" class="t t1">1 KIPAS</span><span id="hk2" class="t t2">3 CARA GUNA!</span></div>
+    </div>
+    <div id="o-st1" class="ov clip" data-start="3.0" data-duration="4.0" data-track-index="0">
+      <div id="st1" class="step"><div class="num">1</div><div class="lab">GANTUNG LEHER<small>tali leher dalam kotak</small></div></div>
+    </div>
+    <div id="o-st2" class="ov clip" data-start="7.0" data-duration="3.8" data-track-index="0">
+      <div id="st2" class="step"><div class="num">2</div><div class="lab">KLIP MANA-MANA<small>klip kat pinggang &amp; beg</small></div></div>
+    </div>
+    <div id="o-st3" class="ov clip" data-start="10.8" data-duration="4.4" data-track-index="0">
+      <div id="st3" class="step"><div class="num">3</div><div class="lab">SANGKUT TALI BEG<small>lekat guna magnet</small></div></div>
+    </div>
+    <div id="o-mag" class="ov clip" data-start="15.2" data-duration="1.8" data-track-index="0">
+      <div id="mag" class="pill"><b>MAGNET, KLIK!</b></div>
+    </div>
+    <div id="o-end" class="ov clip" data-start="17.0" data-duration="3.0" data-track-index="0" data-layout-allow-overflow>
+      <div class="box" style="top: 330px"><span id="en1" class="t t1" style="font-size: 96px">STAY COOL</span><span id="en2" class="t t2" style="font-size: 96px">ANYWHERE!</span></div>
+      <div id="enc" class="chip" style="top: 560px"><b>Aecooly Click · clip-on fan</b><br><b style="margin-top:14px;border-color:#ffd400;box-shadow:0 0 24px rgba(255,212,0,0.4)">95g · 7 m/s · sampai 10 jam</b></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk1", { x: -260, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0.15);
+    tl.fromTo("#hk2", { scale: 1.8, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out", transformOrigin: "0% 50%" }, 0.7);
+    tl.to("#hk2", { scale: 1.08, duration: 0.08, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "0% 50%" }, 2.24);
+    tl.to(["#hk1", "#hk2"], { opacity: 0, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 2.8);
+
+    const step = (id, t, out) => {
+      tl.fromTo(id, { x: -300, opacity: 0, rotation: -12 }, { x: 0, opacity: 1, rotation: -5, duration: 0.32, ease: "back.out(1.6)" }, t);
+      tl.to(id, { x: 120, opacity: 0, duration: 0.14, ease: "power2.in" }, out);
+    };
+    step("#st1", 3.04, 6.84); step("#st2", 7.04, 10.64); step("#st3", 10.84, 15.04);
+    tl.fromTo("#mag", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.2, ease: "back.out(2)" }, 16.4);
+    tl.to("#mag", { opacity: 0, duration: 0.12 }, 16.86);
+
+    tl.fromTo("#en1", { x: -260, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 17.05);
+    tl.fromTo("#en2", { scale: 1.8, opacity: 0, filter: "blur(12px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.22, ease: "expo.out", transformOrigin: "0% 50%" }, 17.4);
+    tl.fromTo("#enc", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 17.35);
+
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
