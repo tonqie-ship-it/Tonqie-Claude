@@ -4,71 +4,87 @@
     #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
     #root .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
 
-    /* hook: lower band, her face sits in the top third */
-    #root .hk { position: absolute; left: 40px; top: 990px; width: 800px; text-align: center; }
-    #root .hk-s { display: block; font-weight: 800; font-size: 44px; letter-spacing: 0.32em; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.65); }
-    #root .hk-b { display: block; font-family: "Great Vibes", cursive; font-size: 112px; line-height: 1.1; color: #fff;
+    /* hook: under the bags */
+    #root .hk { position: absolute; left: 40px; top: 1290px; width: 800px; text-align: center; }
+    #root .hk-s { display: block; font-weight: 800; font-size: 42px; letter-spacing: 0.32em; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.65); }
+    #root .hk-b { display: block; font-family: "Great Vibes", cursive; font-size: 104px; line-height: 1.1; color: #fff;
       text-shadow: 0 4px 22px rgba(0,0,0,0.6), 0 0 30px rgba(255,236,214,0.45); }
 
-    /* persistent title */
-    #root .ttl { position: absolute; left: 40px; top: 1010px; width: 800px; text-align: center; }
-    #root .ttl-b { display: block; font-family: "Great Vibes", cursive; font-size: 96px; line-height: 1; color: #fff;
+    /* title (moves with the block) */
+    #root .ttl { position: absolute; left: 40px; width: 800px; text-align: center; }
+    #root .ttl-b { display: inline-flex; align-items: center; gap: 12px; font-family: "Great Vibes", cursive; font-size: 84px; line-height: 1; color: #fff;
       text-shadow: 0 3px 18px rgba(0,0,0,0.6), 0 0 24px rgba(255,236,214,0.4); }
-    #root .ttl-s { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 34px; color: #fff; letter-spacing: 0.04em;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.5); margin-top: 2px; }
-    #root .ttl-s svg { width: 30px; height: 30px; }
+    #root .ttl-b svg { width: 34px; height: 34px; }
 
     /* one spec pill at a time, under the title */
-    #root .sp { position: absolute; left: 40px; top: 1168px; width: 800px; text-align: center; }
+    #root .sp { position: absolute; left: 40px; width: 800px; text-align: center; }
     #root .sp span { display: inline-block; font-weight: 700; font-size: 32px; color: #fff; padding: 10px 24px; border-radius: 40px;
       background: rgba(20,16,14,0.55); border: 1.5px solid rgba(255,236,214,0.55); text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
     #root .sp b { font-weight: 900; color: #ffe7a8; }
-    #root .scrim { position: absolute; left: 0; top: 900px; width: 1080px; height: 420px;
-      background: radial-gradient(70% 50% at 42% 50%, rgba(10,8,6,0.5) 0%, rgba(10,8,6,0.3) 55%, rgba(10,8,6,0) 100%); }
+    #root .scrim { position: absolute; left: 0; width: 1080px; height: 400px;
+      background: radial-gradient(70% 50% at 42% 50%, rgba(10,8,6,0.45) 0%, rgba(10,8,6,0.25) 55%, rgba(10,8,6,0) 100%); }
   </style>
 
   <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
-    <div id="o-scrim" class="ov clip" data-start="0" data-duration="60.7" data-track-index="3"><div id="scrim" class="scrim"></div></div>
-    <!-- HOOK -->
+    <div id="o-scrim0" class="ov clip" data-start="0" data-duration="7.55" data-track-index="3"><div id="scrim0" class="scrim" style="top:435px"></div></div>
+    <div id="o-scrim1" class="ov clip" data-start="7.55" data-duration="9.85" data-track-index="3"><div id="scrim1" class="scrim" style="top:1190px"></div></div>
+    <div id="o-scrim2" class="ov clip" data-start="17.4" data-duration="12.82" data-track-index="3"><div id="scrim2" class="scrim" style="top:190px"></div></div>
+    <div id="o-scrim3" class="ov clip" data-start="30.22" data-duration="4.22" data-track-index="3"><div id="scrim3" class="scrim" style="top:1190px"></div></div>
+    <div id="o-scrim4" class="ov clip" data-start="34.44" data-duration="3" data-track-index="3"><div id="scrim4" class="scrim" style="top:435px"></div></div>
+    <div id="o-scrim5" class="ov clip" data-start="37.44" data-duration="14.16" data-track-index="3"><div id="scrim5" class="scrim" style="top:1190px"></div></div>
+    <div id="o-scrim6" class="ov clip" data-start="51.6" data-duration="9.1" data-track-index="3"><div id="scrim6" class="scrim" style="top:435px"></div></div>
     <div id="o-hook" class="ov clip" data-start="0.05" data-duration="3.3" data-track-index="0">
       <div class="hk"><span id="hk-s" class="hk-s">PAYDAY SALE</span><span id="hk-b" class="hk-b">beg ni tengah murah</span></div>
     </div>
-
-    <!-- TITLE (stays on) -->
-    <div id="o-title" class="ov clip" data-start="3.4" data-duration="57.3" data-track-index="1">
-      <div class="ttl">
-        <span id="tt-b" class="ttl-b">Beg Serbaguna</span>
-        <span id="tt-s" class="ttl-s">handbag · sling bag <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span>
-      </div>
-    </div>
-
-    <!-- SPEC LINES -->
-    <div id="o-s1" class="ov clip" data-start="3.45" data-duration="4.07" data-track-index="2"><div class="sp"><span id="s1">dah ada warna <b>kofi</b>?</span></div></div>
-    <div id="o-s2" class="ov clip" data-start="7.55" data-duration="3.27" data-track-index="2"><div class="sp"><span id="s2">kali ni <b>soft pink</b> pula</span></div></div>
-    <div id="o-s3" class="ov clip" data-start="10.99" data-duration="6.28" data-track-index="2"><div class="sp"><span id="s3">kecil, tapi <b>muat macam-macam</b></span></div></div>
-    <div id="o-s4" class="ov clip" data-start="17.45" data-duration="4.97" data-track-index="2"><div class="sp"><span id="s4">ruang dalam <b>luas</b></span></div></div>
-    <div id="o-s5" class="ov clip" data-start="22.45" data-duration="4.02" data-track-index="2"><div class="sp"><span id="s5"><b>zip dalam</b> &amp; <b>zip depan</b></span></div></div>
-    <div id="o-s6" class="ov clip" data-start="26.63" data-duration="1.69" data-track-index="2"><div class="sp"><span id="s6">zip <b>smooth</b></span></div></div>
-    <div id="o-s7" class="ov clip" data-start="28.49" data-duration="1.61" data-track-index="2"><div class="sp"><span id="s7">poket <b>kiri &amp; kanan</b></span></div></div>
-    <div id="o-s8" class="ov clip" data-start="30.27" data-duration="4.05" data-track-index="2"><div class="sp"><span id="s8">suka <b>bawa barang banyak</b>?</span></div></div>
-    <div id="o-s9" class="ov clip" data-start="34.49" data-duration="2.83" data-track-index="2"><div class="sp"><span id="s9"><b>2 style</b> nak bawa</span></div></div>
-    <div id="o-s10" class="ov clip" data-start="37.49" data-duration="3.19" data-track-index="2"><div class="sp"><span id="s10">sangkut bahu · jadi <b>handbag</b></span></div></div>
-    <div id="o-s11" class="ov clip" data-start="40.85" data-duration="2.79" data-track-index="2"><div class="sp"><span id="s11">atau jadi <b>sling bag</b></span></div></div>
-    <div id="o-s12" class="ov clip" data-start="43.81" data-duration="7.67" data-track-index="2"><div class="sp"><span id="s12"><b>water resistant</b> · tak mudah basah</span></div></div>
-    <div id="o-s13" class="ov clip" data-start="51.65" data-duration="4.83" data-track-index="2"><div class="sp"><span id="s13">2 warna · <b>kofi</b> &amp; <b>soft pink</b></span></div></div>
-    <div id="o-s14" class="ov clip" data-start="56.65" data-duration="4.05" data-track-index="2"><div class="sp"><span id="s14">sale <b>sehingga 40%</b> · pilih warna</span></div></div>
+    <div id="o-title0" class="ov clip" data-start="3.4" data-duration="4.15" data-track-index="1"><div class="ttl" style="top:545px"><span id="tt0" class="ttl-b">Beg Serbaguna <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span></div></div>
+    <div id="o-title1" class="ov clip" data-start="7.55" data-duration="9.85" data-track-index="1"><div class="ttl" style="top:1300px"><span id="tt1" class="ttl-b">Beg Serbaguna <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span></div></div>
+    <div id="o-title2" class="ov clip" data-start="17.4" data-duration="12.82" data-track-index="1"><div class="ttl" style="top:300px"><span id="tt2" class="ttl-b">Beg Serbaguna <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span></div></div>
+    <div id="o-title3" class="ov clip" data-start="30.22" data-duration="4.22" data-track-index="1"><div class="ttl" style="top:1300px"><span id="tt3" class="ttl-b">Beg Serbaguna <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span></div></div>
+    <div id="o-title4" class="ov clip" data-start="34.44" data-duration="3" data-track-index="1"><div class="ttl" style="top:545px"><span id="tt4" class="ttl-b">Beg Serbaguna <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span></div></div>
+    <div id="o-title5" class="ov clip" data-start="37.44" data-duration="14.16" data-track-index="1"><div class="ttl" style="top:1300px"><span id="tt5" class="ttl-b">Beg Serbaguna <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span></div></div>
+    <div id="o-title6" class="ov clip" data-start="51.6" data-duration="9.1" data-track-index="1"><div class="ttl" style="top:545px"><span id="tt6" class="ttl-b">Beg Serbaguna <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span></div></div>
+    <div id="o-s1" class="ov clip" data-start="3.45" data-duration="4.07" data-track-index="2"><div class="sp" style="top:637px"><span id="s1">dah ada warna <b>kofi</b>?</span></div></div>
+    <div id="o-s2" class="ov clip" data-start="7.55" data-duration="3.27" data-track-index="2"><div class="sp" style="top:1392px"><span id="s2">kali ni <b>soft pink</b> pula</span></div></div>
+    <div id="o-s3" class="ov clip" data-start="10.99" data-duration="6.28" data-track-index="2"><div class="sp" style="top:1392px"><span id="s3">kecil, tapi <b>muat macam-macam</b></span></div></div>
+    <div id="o-s4" class="ov clip" data-start="17.45" data-duration="4.97" data-track-index="2"><div class="sp" style="top:392px"><span id="s4">ruang dalam <b>luas</b></span></div></div>
+    <div id="o-s5" class="ov clip" data-start="22.45" data-duration="4.02" data-track-index="2"><div class="sp" style="top:392px"><span id="s5"><b>zip dalam</b> &amp; <b>zip depan</b></span></div></div>
+    <div id="o-s6" class="ov clip" data-start="26.63" data-duration="1.69" data-track-index="2"><div class="sp" style="top:392px"><span id="s6">zip <b>smooth</b></span></div></div>
+    <div id="o-s7" class="ov clip" data-start="28.49" data-duration="1.61" data-track-index="2"><div class="sp" style="top:392px"><span id="s7">poket <b>kiri &amp; kanan</b></span></div></div>
+    <div id="o-s8" class="ov clip" data-start="30.27" data-duration="4.05" data-track-index="2"><div class="sp" style="top:1392px"><span id="s8">suka <b>bawa barang banyak</b>?</span></div></div>
+    <div id="o-s9" class="ov clip" data-start="34.49" data-duration="2.83" data-track-index="2"><div class="sp" style="top:637px"><span id="s9"><b>2 style</b> nak bawa</span></div></div>
+    <div id="o-s10" class="ov clip" data-start="37.49" data-duration="3.19" data-track-index="2"><div class="sp" style="top:1392px"><span id="s10">sangkut bahu · jadi <b>handbag</b></span></div></div>
+    <div id="o-s11" class="ov clip" data-start="40.85" data-duration="2.79" data-track-index="2"><div class="sp" style="top:1392px"><span id="s11">atau jadi <b>sling bag</b></span></div></div>
+    <div id="o-s12" class="ov clip" data-start="43.81" data-duration="7.67" data-track-index="2"><div class="sp" style="top:1392px"><span id="s12"><b>water resistant</b> · tak mudah basah</span></div></div>
+    <div id="o-s13" class="ov clip" data-start="51.65" data-duration="4.83" data-track-index="2"><div class="sp" style="top:637px"><span id="s13">2 warna · <b>kofi</b> &amp; <b>soft pink</b></span></div></div>
+    <div id="o-s14" class="ov clip" data-start="56.65" data-duration="4.05" data-track-index="2"><div class="sp" style="top:637px"><span id="s14">sale <b>sehingga 40%</b> · pilih warna</span></div></div>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 0);
+    tl.fromTo("#scrim0", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 0);
+    tl.fromTo("#scrim1", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 7.55);
+    tl.fromTo("#scrim2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 17.4);
+    tl.fromTo("#scrim3", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 30.22);
+    tl.fromTo("#scrim4", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 34.44);
+    tl.fromTo("#scrim5", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 37.44);
+    tl.fromTo("#scrim6", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 51.6);
     tl.fromTo("#hk-s", { opacity: 0, scale: 1.25, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.08);
     tl.fromTo("#hk-b", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.3);
     tl.to("#hk-b", { scale: 1.1, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 2.76);
     tl.to(["#hk-s", "#hk-b"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 3.12);
-
-    tl.fromTo("#tt-b", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 3.42);
-    tl.fromTo("#tt-s", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }, 3.66);
+    tl.fromTo("#tt0", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 3.42);
+    tl.to("#tt0", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 7.4);
+    tl.fromTo("#tt1", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 7.57);
+    tl.to("#tt1", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 17.25);
+    tl.fromTo("#tt2", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 17.42);
+    tl.to("#tt2", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 30.07);
+    tl.fromTo("#tt3", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 30.24);
+    tl.to("#tt3", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 34.29);
+    tl.fromTo("#tt4", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 34.46);
+    tl.to("#tt4", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 37.29);
+    tl.fromTo("#tt5", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 37.46);
+    tl.to("#tt5", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power2.in" }, 51.45);
+    tl.fromTo("#tt6", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out" }, 51.62);
     tl.fromTo("#s1", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 3.48);
     tl.to("#s1", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 7.34);
     tl.fromTo("#s2", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 7.58);
