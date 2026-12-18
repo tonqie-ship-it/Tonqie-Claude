@@ -1,0 +1,66 @@
+import sys
+P = sys.argv[1]  # usage: python3 -I tools/overlays.py <project> <skill>/templates/overlays_aesthetic.html
+TOTAL = 43.31
+TITLE_START = 6.65
+# id, start, end(out tween time or None = hold), html, pulse time
+PILLS = [
+    ("s1", 6.7, 8.62, "<b>serap air</b> · lembut", None),
+    ("s2", 8.85, 11.8, "saiz besar · <b>70 × 140 cm</b>", 10.33),
+    ("s3", 12.08, 14.9, "<b>mak-mak</b> pun boleh pakai", None),
+    ("s4", 15.12, 17.1, "atas dada · <b>sampai bawah lutut</b>", None),
+    ("s5", 17.38, 20.85, "<b>lembut</b> · basuh <b>tak turun warna</b>", 20.05),
+    ("s6", 21.12, 22.57, "<b>cepat kering</b>", None),
+    ("s7", 22.84, 25.62, "ada <b>penyangkut</b> · senang sangkut", None),
+    ("s8", 25.89, 30.5, "promosi <b>sehingga 50%</b>", 27.24),
+    ("s9", 30.72, 32.82, "sekarang <b>beli 1 percuma 2</b>", 30.72),
+    ("s10", 33.09, 36.2, "dapat <b>3 helai</b> · harga mampu milik", 33.52),
+    ("s11", 36.45, None, "<b>payday sale</b> · pilih warna sendiri", 36.83),
+]
+def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
+divs, js = [], []
+for i, (pid, st, en, html, pulse) in enumerate(PILLS):
+    end = (PILLS[i + 1][1] - 0.02) if i + 1 < len(PILLS) else TOTAL
+    divs.append(f'    <div id="o-{pid}" class="ov clip" data-start="{r(st - 0.05)}" data-duration="{r(end - st + 0.05)}" data-track-index="2"><div class="sp"><span id="{pid}">{html}</span></div></div>')
+    js.append(f'    tl.fromTo("#{pid}", {{ opacity: 0, y: 10, filter: "blur(6px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }}, {r(st)});')
+    if en is not None:
+        js.append(f'    tl.to("#{pid}", {{ opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }}, {r(en)});')
+    if pulse is not None:
+        js.append(f'    tl.to("#{pid}", {{ scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }}, {r(max(pulse, st + 0.32))});')
+STAR = '<svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg>'
+tpl = open(sys.argv[2]).read()
+head = tpl.split('<div id="root"')[0]
+html = head + f'''<div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="o-scrim" class="ov clip" data-start="0" data-duration="{r(TOTAL)}" data-track-index="3"><div id="scrim" class="scrim"></div></div>
+    <!-- HOOK: "korang yang tengah cari tuala baru... dah lusuh" -->
+    <div id="o-hook" class="ov clip" data-start="0.05" data-duration="6.55" data-track-index="0">
+      <div class="hk"><span id="hk-s" class="hk-s">TUALA KORANG</span><span id="hk-b" class="hk-b">dah lusuh?</span></div>
+    </div>
+
+    <!-- TITLE (stays on) -->
+    <div id="o-title" class="ov clip" data-start="{r(TITLE_START)}" data-duration="{r(TOTAL - TITLE_START)}" data-track-index="1">
+      <div class="ttl">
+        <span id="tt-b" class="ttl-b">Tuala Mandi</span>
+        <span id="tt-s" class="ttl-s">serap air · cepat kering {STAR}</span>
+      </div>
+    </div>
+
+    <!-- SPEC LINES (one at a time, only what she says) -->
+{chr(10).join(divs)}
+  </div>
+
+  <script>
+    const tl = gsap.timeline({{ paused: true }});
+    tl.fromTo("#scrim", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3, ease: "power1.out" }}, 0);
+    tl.fromTo("#hk-s", {{ opacity: 0, scale: 1.25, filter: "blur(6px)" }}, {{ opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }}, 0.08);
+    tl.fromTo("#hk-b", {{ opacity: 0, y: 18, filter: "blur(10px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }}, 0.3);
+    tl.to("#hk-b", {{ scale: 1.1, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }}, 4.37);
+    tl.to(["#hk-s", "#hk-b"], {{ opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }}, 6.4);
+    tl.fromTo("#tt-b", {{ opacity: 0, y: 14, filter: "blur(10px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }}, {r(TITLE_START + 0.02)});
+    tl.fromTo("#tt-s", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }}, {r(TITLE_START + 0.26)});
+{chr(10).join(js)}
+
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
+'''
+open(f"{P}/compositions/overlays.html", "w").write(html)
