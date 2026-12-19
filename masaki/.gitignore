@@ -5,3 +5,4 @@ _footage/
 */.hyperframes/
 */snap*/
 */renders.log
+__pycache__/
