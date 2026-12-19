@@ -50,8 +50,8 @@ PILLS = {
     "handle_b":  [(0, 12.74, "siap masak, <b>buka je</b>", TOP)],
     "simpan":    [(0, 17.14, "<b>senang simpan</b> · tak makan ruang", 520)],
     # she steps back and forward at the start of the CTA: no text until she settles
-    "cta75":     [(0, 3.00, "payday · diskon <b>sehingga 75%</b>", 1440), (2, 10.10, "sekarang <b>tengah murah</b>", 800),
-                  (3, 12.02, "pilih warna · <b>tengok harga</b>", 800)],
+    "cta75":     [(0, 3.00, "payday · diskaun <b>sehingga 75%</b>", 1440), (2, 10.10, "sekarang <b>tengah murah</b>", 800),
+                  (3, 13.02, "pilih warna · <b>tengok harga</b>", 800)],
     "satu2":     [(0, 2.92, "beli set terus · <b>lagi jimat</b>", 800)],
     "membazir":  [(0, 0.00, "beli asing-asing = <b>membazir</b>", TOP), (0, 4.34, "<b>design tak sama</b>", TOP),
                   (0, 6.60, "keluar <b>bajet banyak kali</b>", TOP)],
