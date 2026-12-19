@@ -1,0 +1,92 @@
+{
+ "total": 41.64,
+ "hook": {
+  "caps": "MAK-MAK",
+  "script": "dapur selalu comot?",
+  "end": 4.1,
+  "pulses": [
+   3.12
+  ],
+  "top": 236
+ },
+ "title": {
+  "big": "Spoon Rest",
+  "small": "pelapik senduk \u00b7 dapat 2",
+  "start": 21.0
+ },
+ "pills": [
+  [
+   4.4,
+   "senduk lain, sudu lain\u2026",
+   8.6
+  ],
+  [
+   9.3,
+   "last-last letak <b>atas dapur</b>",
+   11.8
+  ],
+  [
+   12.2,
+   "habis dapur <b>kotor &amp; comot</b>",
+   14.4
+  ],
+  [
+   14.75,
+   "ini <b>spoon rest</b> \u2726",
+   16.55,
+   1
+  ],
+  [
+   16.9,
+   "selesaikan masalah <b>dapur comot</b>",
+   20.8,
+   1
+  ],
+  [
+   21.3,
+   "letak <b>senduk &amp; sudu</b> masa masak",
+   27.4
+  ],
+  [
+   27.9,
+   "<b>ringan</b> \u00b7 mudah cuci",
+   30.15
+  ],
+  [
+   30.3,
+   "<b>tahan panas</b>",
+   31.75
+  ],
+  [
+   32.2,
+   "dapat <b>2 pieces</b> \u00b7 one set",
+   34.55
+  ],
+  [
+   37.75,
+   "harga murah \u00b7 <b>berbaloi</b> \u2726",
+   null,
+   1
+  ]
+ ],
+ "pulses": [
+  [
+   "s3",
+   13.4
+  ],
+  [
+   "s9",
+   33.36
+  ]
+ ],
+ "low": [
+  [
+   14.52,
+   20.94
+  ],
+  [
+   34.74,
+   41.64
+  ]
+ ]
+}

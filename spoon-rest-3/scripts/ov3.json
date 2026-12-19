@@ -1,0 +1,37 @@
+{
+ "total": 29.0,
+ "hook": {
+  "caps": "MAK-MAK",
+  "script": "senduk letak mana?",
+  "end": 3.9,
+  "pulses": []
+ },
+ "title": {
+  "big": "Spoon Rest",
+  "small": "pelapik senduk \u00b7 dapat 2",
+  "start": 4.05
+ },
+ "pills": [
+  [
+   4.6,
+   "senduk &amp; sudu <b>ada tempat</b>",
+   7.3
+  ],
+  [
+   7.8,
+   "kuah jatuh <b>dalam bekas</b>",
+   14.7
+  ],
+  [
+   15.3,
+   "dapat <b>2 pieces</b> \u00b7 one set",
+   22.2
+  ],
+  [
+   22.6,
+   "<b>ringan</b> \u00b7 mudah cuci \u00b7 <b>tahan panas</b>",
+   null
+  ]
+ ],
+ "pulses": []
+}

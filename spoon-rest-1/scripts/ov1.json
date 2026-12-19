@@ -1,0 +1,86 @@
+{
+ "total": 38.66,
+ "hook": {
+  "caps": "MASAK-MASAK",
+  "script": "pernah jadi macam ni?",
+  "end": 2.74,
+  "pulses": [
+   1.26
+  ]
+ },
+ "title": {
+  "big": "Spoon Rest",
+  "small": "pelapik senduk \u00b7 dapat 2",
+  "start": 17.3
+ },
+ "pills": [
+  [
+   2.8,
+   "kuah <b>menitik-nitik</b> masa ceduk?",
+   6.15
+  ],
+  [
+   6.5,
+   "letak atas meja \u00b7 <b>habis kena kuah</b>",
+   11.85
+  ],
+  [
+   12.2,
+   "lap <b>berkali-kali</b>\u2026",
+   14.0
+  ],
+  [
+   14.9,
+   "benda ni <b>sangat berguna</b>",
+   17.0
+  ],
+  [
+   18.4,
+   "letak <b>senduk</b> masa memasak",
+   20.95
+  ],
+  [
+   21.2,
+   "kuah jatuh <b>dalam bekas</b>",
+   24.0
+  ],
+  [
+   24.2,
+   "tak kena <b>meja &amp; tabletop</b>",
+   26.6
+  ],
+  [
+   27.9,
+   "dapat <b>2 pieces</b> \u00b7 one set",
+   32.0,
+   1
+  ],
+  [
+   32.2,
+   "harga <b>sangat berbaloi</b>",
+   34.0,
+   1
+  ],
+  [
+   35.5,
+   "harga <b>mampu milik</b> \u2726",
+   null
+  ]
+ ],
+ "pulses": [
+  [
+   "s6",
+   22.6
+  ],
+  [
+   "s8",
+   29.76
+  ]
+ ],
+ "low": [
+  [
+   26.74,
+   34.14
+  ]
+ ]
+}
