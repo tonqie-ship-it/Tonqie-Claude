@@ -7,3 +7,5 @@ _footage/
 */renders.log
 __pycache__/
 */renders-final.log
+**/snap/
+**/.hyperframes/
