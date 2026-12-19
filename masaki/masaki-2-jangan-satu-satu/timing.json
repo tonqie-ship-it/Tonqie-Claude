@@ -1,0 +1,164 @@
+{
+ "total": 51.52,
+ "clips": [
+  [
+   "satu2_0",
+   "satu2",
+   0,
+   0.0,
+   5.56,
+   1.0,
+   1.06,
+   538,
+   1.36,
+   1.12
+  ],
+  [
+   "membazir_0",
+   "membazir",
+   0,
+   5.56,
+   9.62,
+   1.0,
+   1.06,
+   1056,
+   8.8,
+   1.12
+  ],
+  [
+   "praktikal_0",
+   "praktikal",
+   0,
+   15.18,
+   2.58,
+   1.14,
+   1.08,
+   1056,
+   null,
+   null
+  ],
+  [
+   "praktikal_1",
+   "praktikal",
+   1,
+   17.76,
+   2.9,
+   1.0,
+   1.06,
+   1056,
+   null,
+   null
+  ],
+  [
+   "5in1_b_0",
+   "5in1_b",
+   0,
+   20.66,
+   10.54,
+   1.0,
+   1.06,
+   538,
+   null,
+   null
+  ],
+  [
+   "hidang_0",
+   "hidang",
+   0,
+   31.2,
+   4.06,
+   1.14,
+   1.08,
+   1056,
+   null,
+   null
+  ],
+  [
+   "cta100_0",
+   "cta100",
+   0,
+   35.26,
+   8.74,
+   1.0,
+   1.06,
+   538,
+   39.36,
+   1.12
+  ],
+  [
+   "cta100_1",
+   "cta100",
+   1,
+   44.0,
+   7.52,
+   1.0,
+   1.06,
+   538,
+   null,
+   null
+  ]
+ ],
+ "pills": [
+  [
+   2.92,
+   5.56,
+   "beli set terus \u00b7 <b>lagi jimat</b>",
+   800
+  ],
+  [
+   5.56,
+   9.9,
+   "beli asing-asing = <b>membazir</b>",
+   300
+  ],
+  [
+   9.9,
+   12.16,
+   "<b>design tak sama</b>",
+   300
+  ],
+  [
+   12.16,
+   15.18,
+   "keluar <b>bajet banyak kali</b>",
+   300
+  ],
+  [
+   15.18,
+   20.66,
+   "set yang <b>praktikal</b>",
+   300
+  ],
+  [
+   20.66,
+   24.54,
+   "set periuk <b>MASAKI</b>",
+   860
+  ],
+  [
+   24.54,
+   31.2,
+   "<b>5 in 1</b> \u00b7 periuk, penutup, pemegang",
+   300
+  ],
+  [
+   31.2,
+   35.26,
+   "pemegang <b>boleh cabut</b> \u00b7 senang hidang",
+   1340
+  ],
+  [
+   35.26,
+   44.0,
+   "payday sale \u00b7 <b>bawah RM100</b>",
+   250
+  ],
+  [
+   44.0,
+   51.52,
+   "<b>berbaloi</b> \u00b7 pilih warna sendiri",
+   250
+  ]
+ ],
+ "hook_end": 2.92
+}

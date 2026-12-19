@@ -1,0 +1,37 @@
+"""Source segments (DJI clip id, in, out) shared by the five Masaki edits, and each video's order.
+A segment may have several pieces; pieces are joined back to back (pauses removed)."""
+SEG = {
+    "payday":     [("141417", 0.00, 2.95)],
+    "jgnscroll":  [("141417", 6.20, 9.85)],
+    "5in1_ovh":   [("141444", 7.50, 14.60)],
+    "nonstick":   [("141604", 1.95, 7.35)],
+    "dapur":      [("141604", 14.30, 19.95)],
+    "handle_a":   [("141958", 5.90, 11.05)],
+    "handle_b":   [("141958", 12.75, 15.05)],
+    "simpan":     [("141958", 17.25, 20.75)],
+    "cta75":      [("142020", 0.85, 6.60), ("142020", 6.85, 9.75), ("142020", 10.10, 11.75),
+                   ("142020", 12.05, 14.45), ("142020", 14.95, 16.85)],
+    "satu2":      [("141657", 0.00, 5.30)],
+    "membazir":   [("141835", 0.00, 9.55)],
+    "praktikal":  [("141835", 10.25, 11.95), ("141835", 13.40, 16.20)],
+    "5in1_b":     [("141924", 9.80, 19.90)],
+    "nonstick_b": [("141924", 20.65, 24.10), ("141924", 25.80, 28.10)],
+    "hidang":     [("141542", 1.20, 4.95)],
+    "cta100":     [("141630", 0.00, 8.65), ("141630", 14.15, 21.40)],
+    "fikir":      [("141501", 0.00, 5.60)],
+    "fungsi":     [("141501", 5.95, 12.95)],
+    "masaki":     [("141501", 14.20, 21.00)],
+    "5pcs":       [("141501", 21.95, 27.20)],
+    "tanggal":    [("141501", 28.65, 31.70)],
+    "pindah":     [("141728", 0.00, 4.40), ("141728", 9.10, 13.45)],
+    "praktis":    [("141924", 0.00, 1.30), ("141924", 2.55, 9.10)],
+    "cantik":     [("141901", 4.85, 9.40), ("141901", 9.55, 14.40)],
+    "upgrade":    [("141431", 0.00, 9.60)],
+}
+VIDEOS = {
+    "masaki-1-jangan-scroll":   ["payday", "jgnscroll", "5in1_ovh", "nonstick", "dapur", "handle_a", "handle_b", "simpan", "cta75"],
+    "masaki-2-jangan-satu-satu": ["satu2", "membazir", "praktikal", "5in1_b", "hidang", "cta100"],
+    "masaki-3-fikir-2-3-kali":  ["fikir", "fungsi", "masaki", "5pcs", "tanggal", "handle_b", "simpan", "dapur", "cta75"],
+    "masaki-4-baru-pindah":     ["pindah", "praktis", "5in1_ovh", "nonstick", "handle_a", "handle_b", "simpan", "cta100"],
+    "masaki-5-cantik-gila":     ["cantik", "upgrade", "5in1_b", "nonstick_b", "hidang", "dapur", "cta75"],
+}
