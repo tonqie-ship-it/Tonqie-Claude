@@ -11,7 +11,8 @@ CUTS = [
     ("c04_luas", 17.40, 26.58), ("c05_smooth", 26.58, 28.44), ("c06_poket", 29.02, 30.80),
     ("c07_makmak", 32.68, 36.90), ("c08_2style", 37.30, 40.30), ("c09_handbag", 41.22, 44.58),
     ("c10_sling", 45.28, 48.24), ("c11_air", 51.48, 59.32), ("c12_grab", 59.98, 63.00),
-    ("c13_kuning", 63.44, 65.42), ("c14_sale", 65.44, 69.54),
+    ("c13_kuning", 63.44, 65.42), ("c14_sale", 65.44, 69.48),
+    ("c15_kualiti", 69.48, 71.20), ("c16_harga", 71.56, 75.00),
 ]
 CLOSE = {"c04_luas", "c05_smooth", "c06_poket", "c11_air"}  # product close-ups: origin lower
 CLIPS, t = [], 0.0
@@ -30,7 +31,8 @@ def o(cid, src):
 
 # muted B-roll over the camera shake at the start of c07 (she turns with the pink bag)
 BROLL = [("b01_pusing", START["c07_makmak"], 1.72)]
-SNAPS = [("c01_hook", 2.76), ("c02_warna", 7.88), ("c08_2style", 39.08), ("c11_air", 55.40), ("c14_sale", 66.86)]
+SNAPS = [("c01_hook", 2.76), ("c02_warna", 7.88), ("c08_2style", 39.08), ("c11_air", 55.40), ("c14_sale", 66.86),
+         ("c16_harga", 72.28)]
 SFX = [  # id, file, start, dur, vol
     ("sx-spk", "sparkle", 2.74, 1.6, 0.3),
     ("sx-w1", "whoosh-short", START["c04_luas"] - 0.04, 0.55, 0.15),
@@ -64,7 +66,8 @@ PILLS = [
     (40.85, 43.62, "atau jadi <b>sling bag</b>"),
     (43.81, 51.46, "<b>water resistant</b> · tak mudah basah"),
     (51.65, 56.46, "2 warna · <b>kofi</b> &amp; <b>soft pink</b>"),
-    (56.65, None, "sale <b>sehingga 40%</b> · pilih warna"),
+    (56.65, 60.55, "sale <b>sehingga 40%</b> · tengah murah"),
+    (60.69, None, "<b>berkualiti</b> · pilih warna sendiri"),
 ]
 PILL_PULSE = {13: o("c14_sale", 66.86)}
 
@@ -147,8 +150,8 @@ open(f"{P}/index.html", "w").write(index)
 LOW, MID, TOP = 1300, 545, 300  # block top (title); the pill sits 92 px under it
 # MID = on the chest, between her face and a bag hanging low
 SEGS = [HOOK[3] + 0.1, 7.55, START["c04_luas"], START["c07_makmak"], START["c08_2style"],
-        START["c09_handbag"], START["c12_grab"], TOTAL]
-SEG_POS = [MID, LOW, TOP, LOW, MID, LOW, MID]
+        START["c09_handbag"], START["c12_grab"], START["c14_sale"], TOTAL]
+SEG_POS = [MID, LOW, TOP, LOW, MID, LOW, MID, MID + 155]  # CTA: she steps back, chin drops
 
 
 def pos_at(t):
