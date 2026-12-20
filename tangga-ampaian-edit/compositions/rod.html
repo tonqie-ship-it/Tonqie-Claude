@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .ab { position: absolute; }
+    .lbl { position: absolute; background: #fff; color: #0b0b0b; font-weight: 800; font-size: 34px; letter-spacing: .03em;
+            padding: 6px 16px 5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+    .big { color: #fff; font-weight: 900; letter-spacing: -.01em; line-height: .98; text-transform: uppercase;
+            text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+    .blu { color: #FFD24A; -webkit-text-stroke: 2px #3A2400; paint-order: stroke fill;
+            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 20px rgba(255,200,61,.55), 0 0 42px rgba(200,120,0,.4); }
+    .neon { filter: drop-shadow(0 0 6px #FFC83D) drop-shadow(0 0 14px #B86E00); }
+    .ctr { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .wipe { display: inline-block; }
+    #rt { left: 90px; top: 370px; width: 900px; transform: rotate(-4deg); text-align: center; }
+    #rt1 { font-size: 70px; white-space: nowrap; } #rt2 { font-size: 96px; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="rod" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="l-batang" class="lbl" data-txt="ADA BATANG AMPAIAN DEKAT ATAS" style="left:100px;top:300px;font-size:40px">&nbsp;</div>
+    <div id="rt" class="ab">
+      <div><span id="rt1" class="wipe big">TARIK JE KELUAR</span></div>
+      <div><span id="rt2" class="wipe big blu">JADI AMPAIAN</span></div>
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const typeIn = (sel, t, dur) => {
+      const el = document.querySelector(sel); const txt = el.dataset.txt; const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: dur, ease: "none", immediateRender: false,
+        onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)) || "\u00a0"; } }, t);
+    };
+    const label = (sel, t, out) => {
+      tl.fromTo(sel, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power3.out", transformOrigin: "0% 50%" }, t);
+      typeIn(sel, t + 0.06, Math.min(0.45, 0.035 * document.querySelector(sel).dataset.txt.length));
+      if (out !== undefined) tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out - 0.16);
+    };
+    const wipeIn = (sel, t, dur) => tl.fromTo(sel, { clipPath: "inset(-20% 100% -20% 0%)" },
+      { clipPath: "inset(-20% -15% -20% -15%)", duration: dur || 0.4, ease: "power3.out" }, t);
+    const draw = (sel, t, dur) => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1.1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.5, ease: "power2.inOut" }, t);
+    const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+
+
+    label("#l-batang", 1.4, 3.7333);
+    wipeIn("#rt1", 3.7333, 0.34);
+    wipeIn("#rt2", 5.4333, 0.4);
+    tl.to("#rt2", { scale: 1.08, duration: 0.14, ease: "power2.out" }, 5.9);
+    tl.to("#rt2", { scale: 1, duration: 0.25, ease: "power2.out" }, 6.0667);
+    blurOut("#rt", 6.3333);
+
+    tl.set({}, {}, 6.3333);
+    window.__timelines["rod"] = tl;
+  </script>
+</template>
