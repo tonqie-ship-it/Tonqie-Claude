@@ -1,0 +1,182 @@
+{
+ "total": 50.0,
+ "clips": [
+  [
+   "m_open_0",
+   "m_open",
+   0,
+   0.0,
+   8.8,
+   1.0,
+   1.06,
+   960,
+   0.55,
+   1.12
+  ],
+  [
+   "m_dalam_0",
+   "m_dalam",
+   0,
+   8.8,
+   5.5,
+   1.12,
+   1.06,
+   960,
+   null,
+   null
+  ],
+  [
+   "m_zip_0",
+   "m_zip",
+   0,
+   14.3,
+   2.9,
+   1.0,
+   1.06,
+   960,
+   null,
+   null
+  ],
+  [
+   "m_tali_0",
+   "m_tali",
+   0,
+   17.2,
+   3.95,
+   1.0,
+   1.06,
+   960,
+   null,
+   null
+  ],
+  [
+   "m_depan_0",
+   "m_depan",
+   0,
+   21.15,
+   5.0,
+   1.0,
+   1.06,
+   960,
+   null,
+   null
+  ],
+  [
+   "m_isi_0",
+   "m_isi",
+   0,
+   26.15,
+   6.0,
+   1.12,
+   1.06,
+   960,
+   null,
+   null
+  ],
+  [
+   "m_muat_0",
+   "m_muat",
+   0,
+   32.15,
+   9.5,
+   1.0,
+   1.06,
+   960,
+   null,
+   null
+  ],
+  [
+   "m_tutup_0",
+   "m_tutup",
+   0,
+   41.65,
+   4.7,
+   1.12,
+   1.06,
+   960,
+   null,
+   null
+  ],
+  [
+   "m_akhir_0",
+   "m_akhir",
+   0,
+   46.35,
+   3.65,
+   1.0,
+   1.06,
+   960,
+   null,
+   null
+  ]
+ ],
+ "pills": [
+  [
+   2.9,
+   5.9,
+   "banyak <b>poket zip</b>",
+   250
+  ],
+  [
+   5.9,
+   8.8,
+   "ruang utama <b>luas</b>",
+   250
+  ],
+  [
+   8.8,
+   14.3,
+   "lapisan dalam <b>warna pink</b>",
+   250
+  ],
+  [
+   14.3,
+   17.2,
+   "tali <b>boleh laras</b>",
+   250
+  ],
+  [
+   17.2,
+   21.15,
+   "<b>2 tali</b> \u00b7 panjang & pendek",
+   250
+  ],
+  [
+   21.15,
+   26.15,
+   "poket depan \u00b7 <b>senang capai</b>",
+   250
+  ],
+  [
+   26.15,
+   32.15,
+   "jom <b>isi barang</b>",
+   250
+  ],
+  [
+   32.15,
+   41.65,
+   "barang harian <b>semua muat</b>",
+   250
+  ],
+  [
+   41.65,
+   43.35,
+   "zip & <b>siap!</b>",
+   250
+  ],
+  [
+   43.35,
+   46.35,
+   "ada <b>poket tepi</b>",
+   250
+  ],
+  [
+   46.35,
+   50.0,
+   "suka? <b>tengok harga</b> sekarang",
+   250
+  ]
+ ],
+ "hook_end": 2.9
+}
