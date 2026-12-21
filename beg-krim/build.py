@@ -13,7 +13,7 @@ M = os.path.dirname(os.path.abspath(__file__))
 BEG = os.path.join(os.path.dirname(M), "beg-sling")
 MUSIC = f"{M}/_music/music_beg.wav"
 CREATED = "2026-12-21T14:30:00.000Z"
-CLIP_VOL, BGM_VOL = 0.5, 0.62  # ambient hands/zip under the music
+CLIP_VOL, BGM_VOL = 0.75, 1.0  # ambient hands/zip under the music
 W, H = 1080, 1920
 CUTS = json.load(open(f"{M}/cuts.json"))  # seg -> [[file, in, out], ...]
 
@@ -121,7 +121,7 @@ def build(name):
         out = f"[x{k}]"
         fc.append(f"{prev}[{k}:a]acrossfade=d=2.5:c1=tri:c2=tri{out}")
         prev = out
-    fc.append(f"{prev}atrim=0:{total + 0.3},afade=t=out:st={total - 1.5}:d=1.5,loudnorm=I=-15:TP=-1.5,aresample=48000[o]")
+    fc.append(f"{prev}atrim=0:{total + 0.3},afade=t=out:st={total - 1.5}:d=1.5,loudnorm=I=-14:TP=-1.5,aresample=48000[o]")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[o]", "-ac", "2", bgm], check=True)
 
     # ---- index.html
