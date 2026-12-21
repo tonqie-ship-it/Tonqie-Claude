@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "historyId": "adeb51f4-e20d-485a-a357-9a7ed916eb5a",
+  "currentRevision": "12fe6aa8-f61d-4382-8b07-2e9b4663ec70",
+  "pendingChanges": false,
+  "files": {
+    "assets/fonts/GreatVibes.woff2": {
+      "hash": "c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856",
+      "content": "/root/.cache/hyperframes/history/adeb51f4-e20d-485a-a357-9a7ed916eb5a/blobs/c5/c59dc73d29daf142ef2431f455d21464172374aa750d793a79d608735db2d856"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/root/.cache/hyperframes/history/adeb51f4-e20d-485a-a357-9a7ed916eb5a/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "25edb0580a8724172d5953d6fb2689193ebd1462d48ab969624df80b0bf5475a",
+      "content": "/root/.cache/hyperframes/history/adeb51f4-e20d-485a-a357-9a7ed916eb5a/blobs/25/25edb0580a8724172d5953d6fb2689193ebd1462d48ab969624df80b0bf5475a"
+    },
+    "package.json": {
+      "hash": "6c22f20564409c3aaf719bc4ca7c4d047d9b56d29638a90051426979f4f2eb56",
+      "content": "/root/.cache/hyperframes/history/adeb51f4-e20d-485a-a357-9a7ed916eb5a/blobs/6c/6c22f20564409c3aaf719bc4ca7c4d047d9b56d29638a90051426979f4f2eb56"
+    },
+    "assets/frame.png": {
+      "hash": "0ecd1de8fb744adbc6d9c6967e1f122ed0c9ead3fde49b2980ea5998bf7108d1",
+      "content": "/root/.cache/hyperframes/history/adeb51f4-e20d-485a-a357-9a7ed916eb5a/blobs/0e/0ecd1de8fb744adbc6d9c6967e1f122ed0c9ead3fde49b2980ea5998bf7108d1"
+    }
+  },
+  "revisions": {
+    "12fe6aa8-f61d-4382-8b07-2e9b4663ec70": {
+      "actor": {
+        "kind": "person",
+        "name": "You"
+      },
+      "label": "hyperframes media-treatment",
+      "startedAt": 1797865600004,
+      "endedAt": 1797865600006,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/adeb51f4-e20d-485a-a357-9a7ed916eb5a/blobs/b1/b14d472d6d76857822becd8f297e7ce285cf81bc866d250f9448aeb43b744701",
+          "after": "/root/.cache/hyperframes/history/adeb51f4-e20d-485a-a357-9a7ed916eb5a/blobs/25/25edb0580a8724172d5953d6fb2689193ebd1462d48ab969624df80b0bf5475a"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "1f5f364c-884c-4250-94db-59b571a49364-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "1f5f364c-884c-4250-94db-59b571a49364-0",
+        "image": "/home/user/Tonqie-Claude/beg-krim/beg-2-muat-banyak/thumbnail/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797865606127,
+        "contentHash": "339a1adb143c88e50abd2a52fe78448a2575e1b72b8c57751e5118a133f7183c",
+        "revision": null,
+        "inputFingerprint": "c90defac7eff55489fac29775f4ed38d6e264600ab477f871b424eb91e8885a3",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}
