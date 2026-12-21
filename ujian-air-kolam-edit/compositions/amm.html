@@ -1,0 +1,86 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: 'Montserrat', sans-serif; }
+    .ab { position: absolute; }
+    .lbl { position: absolute; background: #fff; color: #0b0b0b; font-weight: 800; font-size: 34px; letter-spacing: .03em;
+            padding: 6px 16px 5px; line-height: 1.15; white-space: nowrap; box-shadow: 0 6px 22px rgba(0,0,0,.35); }
+    .big { color: #fff; font-weight: 900; letter-spacing: -.01em; line-height: .98; text-transform: uppercase;
+            text-shadow: 0 4px 26px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.6); }
+    .blu { color: #FFE066; -webkit-text-stroke: 2px #3A2A00; paint-order: stroke fill;
+            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 20px rgba(255,204,51,.55), 0 0 42px rgba(200,140,0,.4); }
+    .neon { filter: drop-shadow(0 0 6px #39D5FF) drop-shadow(0 0 14px #C98A00); }
+    .ctr { position: absolute; left: 120px; width: 768px; text-align: center; }
+    .wipe { display: inline-block; }
+
+    .aq { color: #39D5FF; -webkit-text-stroke: 2px #00313d; paint-order: stroke fill;
+           text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 22px rgba(57,213,255,.55); }
+    .chip { position: absolute; background: #39D5FF; color: #00222b; font-weight: 900; font-size: 40px; letter-spacing: .08em;
+             padding: 8px 22px 6px; border-radius: 14px; white-space: nowrap; box-shadow: 0 8px 26px rgba(0,0,0,.35); }
+    .card { position: absolute; left: 140px; width: 780px; border-radius: 34px; background: rgba(8,20,28,.72);
+             border: 4px solid #39D5FF; box-shadow: 0 18px 50px rgba(0,0,0,.4), 0 0 30px rgba(57,213,255,.35); padding: 26px 34px; }
+    .row { display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 800; font-size: 46px;
+            padding: 10px 0; border-top: 2px solid rgba(255,255,255,.15); }
+    .row b { color: #FFE066; font-weight: 900; font-size: 54px; }
+    .res { position: absolute; left: 140px; width: 800px; text-align: center; border-radius: 30px; background: rgba(8,20,28,.78);
+            border: 5px solid #FFE066; padding: 16px 20px 14px; box-shadow: 0 16px 44px rgba(0,0,0,.45), 0 0 28px rgba(255,224,102,.4); }
+    #s2 { left: 0; top: 290px; width: 1080px; text-align: center; }
+    #s2c { position: relative; display: inline-block; }
+    #s2n { font-size: 132px; white-space: nowrap; margin-top: 18px; text-transform: none; }
+
+    #s2n { font-size: 124px; }
+    #resam { top: 300px; }
+    #resam .k { color: #fff; font-weight: 800; font-size: 40px; letter-spacing: .06em; }
+    #resam .v { color: #FFE066; font-weight: 900; font-size: 104px; line-height: 1; white-space: nowrap; }
+    #resam .u { font-size: 52px; }
+
+  </style>
+  <div id="root" data-composition-id="amm" data-width="1080" data-height="1920" data-layout-allow-overlap>
+
+    <div id="s2" class="ab">
+      <div id="s2c" class="chip" style="position:relative">TEST 2</div>
+      <div id="s2n" class="big aq">AMMONIA</div>
+    </div>
+    <div id="l-sam2" class="lbl" data-txt="MASUKKAN SAMPEL AIR" style="left:110px;top:550px;font-size:38px">&nbsp;</div>
+    <div id="l-r1" class="lbl" data-txt="TITIS REAGEN 1" style="left:110px;top:320px;font-size:44px">&nbsp;</div>
+    <div id="l-r2" class="lbl" data-txt="TITIS REAGEN 2" style="left:110px;top:320px;font-size:44px">&nbsp;</div>
+    <div id="l-gnc2" class="lbl" data-txt="GONCANG, TENGOK WARNA" style="left:110px;top:320px;font-size:44px">&nbsp;</div>
+    <div id="l-bnd2" class="lbl" data-txt="BANDINGKAN DENGAN KAD WARNA" style="left:110px;top:320px;font-size:34px">&nbsp;</div>
+    <div id="resam" class="res ab"><div class="k">BACAAN AMMONIA</div><div class="v">±0.1–0.2 <span class="u">mg/L</span></div></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const typeIn = (sel, t, dur) => {
+      const el = document.querySelector(sel); const txt = el.dataset.txt; const o = { n: 0 };
+      tl.fromTo(o, { n: 0 }, { n: txt.length, duration: dur, ease: "none", immediateRender: false,
+        onUpdate: () => { el.textContent = txt.slice(0, Math.round(o.n)) || "\u00a0"; } }, t);
+    };
+    const label = (sel, t, out) => {
+      tl.fromTo(sel, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "power3.out", transformOrigin: "0% 50%" }, t);
+      typeIn(sel, t + 0.06, Math.min(0.32, 0.022 * document.querySelector(sel).dataset.txt.length));
+      if (out !== undefined) tl.to(sel, { opacity: 0, filter: "blur(6px)", duration: 0.16, ease: "power2.in" }, out - 0.16);
+    };
+    const wipeIn = (sel, t, dur) => tl.fromTo(sel, { clipPath: "inset(-20% 100% -20% 0%)" },
+      { clipPath: "inset(-20% -15% -20% -15%)", duration: dur || 0.4, ease: "power3.out" }, t);
+    const draw = (sel, t, dur) => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1.1 } },
+      { attr: { "stroke-dashoffset": 0 }, duration: dur || 0.5, ease: "power2.inOut" }, t);
+    const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+
+
+    tl.fromTo("#s2c", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.0);
+    tl.fromTo("#s2n", { scale: 2.4, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0.0667);
+    label("#l-sam2", 0.35, 1.5);
+    blurOut("#s2", 1.5);
+    label("#l-r1", 1.5333, 3.0);
+    label("#l-r2", 3.0667, 4.5);
+    label("#l-gnc2", 4.5333, 6.0);
+    label("#l-bnd2", 6.1, 7.5);
+    tl.fromTo("#resam", { scale: 0, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.42, ease: "back.out(1.8)" }, 8.2);
+    tl.to("#resam .v", { scale: 1.1, duration: 0.12, ease: "power2.out" }, 8.6667);
+    tl.to("#resam .v", { scale: 1, duration: 0.22, ease: "power2.out" }, 8.8);
+    blurOut("#resam", 10.0);
+
+    tl.set({}, {}, 10.0);
+    window.__timelines["amm"] = tl;
+  </script>
+</template>
