@@ -5,15 +5,15 @@ TITLE_START = 2.6
 # id, start, end(out tween time or None = hold), html, pulse time. Only what the footage shows (no voice, no product page).
 PILLS = [
     ("s1", 2.65, 4.84, "jom <b>unboxing</b>", None),
-    ("s2", 5.05, 8.44, "beg <b>travel</b> serba guna", None),
-    ("s3", 8.65, 11.64, "buka penuh · <b>2 ruang</b>", 9.05),
-    ("s4", 11.85, 14.24, "ada <b>poket kecil</b> · muat botol", None),
+    ("s2", 5.05, 8.44, "kain <b>Oxford</b> · ringan &amp; tahan koyak", None),
+    ("s3", 8.65, 11.64, "buka penuh · <b>1 ruang besar</b>", 9.05),
+    ("s4", 11.85, 14.24, "<b>4 slot getah</b> · stokin &amp; botol kecil", None),
     ("s5", 14.45, 18.24, "muat <b>kit ubat</b> &amp; barang kecil", None),
-    ("s6", 18.45, 23.04, "ada <b>pouch zip</b> kecil", 18.6),
+    ("s6", 18.45, 23.04, "<b>poket zip</b> · barang kecil &amp; basah", 18.6),
     ("s7", 23.25, 26.24, "semua <b>masuk</b> satu beg", None),
-    ("s8", 26.45, 28.64, "<b>kemas</b> · tak bersepah", None),
+    ("s8", 26.45, 28.64, "<b>muat</b> dalam luggage", None),
     ("s9", 28.85, 31.98, "tutup <b>zip</b> · siap!", 30.4),
-    ("s10", 32.25, None, "ada <b>pemegang</b> · senang bawa", 32.4),
+    ("s10", 32.25, None, "ada pemegang · <b>6 pilihan warna</b>", 32.4),
 ]
 def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
 divs, js = [], []
@@ -55,7 +55,7 @@ html = head + f'''<div id="root" data-composition-id="overlays" data-width="1080
     <div id="o-title" class="ov clip" data-start="{r(TITLE_START)}" data-duration="{r(TOTAL - TITLE_START)}" data-track-index="1">
       <div class="ttl">
         <span id="tt-b" class="ttl-b">Beg Organizer</span>
-        <span id="tt-s" class="ttl-s">travel · banyak ruang {STAR}</span>
+        <span id="tt-s" class="ttl-s">kalis air · banyak ruang {STAR}</span>
       </div>
     </div>
 
