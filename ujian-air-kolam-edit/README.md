@@ -1,5 +1,11 @@
 # Ujian Air Kolam — HyperFrames edit (preview, belum render final)
 
+**Versi semasa (v2, 44.6 s): VO suara pemilik** (fail ElevenLabs "Tonqie", dipotong ikut jeda ke `assets/vo/v01–v10.wav`,
+teks + masa sumber dalam `vo_script.json`). Susunan ikut VO: rutin pagi → TEST 1 pH → TEST 2 Ammonia → bagi makan →
+sistem oksigen (RAS) → test kit + beg kuning. Bahagian penutup (selepas bacaan ammonia) tiada teks atas skrin.
+Muzik diduck automatik di bawah VO. Versi v1 (tanpa VO, 33.5 s) ada dalam sejarah git.
+
+
 Sumber: `1221.mp4` (63.2 s, 1080×1920 60 fps, Drive). **Tiada suara bercakap** — whisper large-v3 + VAD jumpa 0 s pertuturan,
 cuma bunyi air/pam. Jadi "transkrip" diganti dengan shot log visual (lihat `EDL.md`), dan cerita dibawa oleh teks atas skrin, SFX dan muzik.
 

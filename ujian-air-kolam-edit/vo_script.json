@@ -1,71 +1,16 @@
 {
-  "voice": "Husein",
-  "note": "VO gaya bercerita rutin pagi (orang pertama). Nombor ditulis dalam perkataan supaya TTS sebut betul.",
+  "voice": "Tonqie (ElevenLabs, fail daripada pemilik: ElevenLabs_2026-12-21T06_58_36_Tonqie_eleven_v4.mp3)",
+  "note": "Satu fail VO dipotong ikut jeda kepada frasa (masa sumber dalam saat). Suara tidak diubah, cuma potong + loudnorm.",
   "lines": [
-    {
-      "id": "l01",
-      "section": "hook",
-      "text": "Ikan nampak sihat. Tapi air kolam, selamat ke?"
-    },
-    {
-      "id": "l02",
-      "section": "pagi",
-      "text": "Pagi-pagi lagi, rutin aku sama je. Bagi ikan makan dulu."
-    },
-    {
-      "id": "l03",
-      "section": "pagi",
-      "text": "Tengok tu, berebut-rebut. Selera tengah baik."
-    },
-    {
-      "id": "l04",
-      "section": "sampel",
-      "text": "Lepas tu, aku ambil sikit sampel air kolam. Ikan aktif, tak semestinya air dia okay."
-    },
-    {
-      "id": "l05",
-      "section": "ph",
-      "text": "Test pertama, pH. Titis reagen, lepas tu goncang sikit."
-    },
-    {
-      "id": "l06",
-      "section": "ph",
-      "text": "Warna dia jadi kuning. Banding dengan kad, lebih kurang enam perpuluhan empat."
-    },
-    {
-      "id": "l07",
-      "section": "amm",
-      "text": "Test kedua, ammonia. Masukkan sampel, titis reagen satu, lepas tu reagen dua."
-    },
-    {
-      "id": "l08",
-      "section": "amm",
-      "text": "Goncang, tunggu warna keluar."
-    },
-    {
-      "id": "l09",
-      "section": "amm",
-      "text": "Kuning pucat je. Dalam kosong perpuluhan satu, ke kosong perpuluhan dua."
-    },
-    {
-      "id": "l10",
-      "section": "outro",
-      "text": "Okay, lega. Barulah senang hati tengok dia orang makan."
-    },
-    {
-      "id": "l11",
-      "section": "outro",
-      "text": "Last sekali, check pam udara. Pastikan oksigen cukup untuk ikan."
-    },
-    {
-      "id": "l12",
-      "section": "outro",
-      "text": "Itu je rutin pagi aku."
-    },
-    {
-      "id": "l13",
-      "section": "outro",
-      "text": "Senang je, tapi penting. Jumpa esok!"
-    }
+    {"id": "v01", "src": [0.00, 2.22],  "text": "Rutin pagi sebelum beri ikan makan."},
+    {"id": "v02", "src": [2.27, 4.62],  "text": "Jom, cek pH air dan ammonia."},
+    {"id": "v03", "src": [4.97, 6.47],  "text": "First test pH air."},
+    {"id": "v04", "src": [6.83, 8.74],  "text": "Dah dapat bacaan pH air,"},
+    {"id": "v05", "src": [8.92, 10.96], "text": "test pula kandungan ammonia dalam tangki ni."},
+    {"id": "v06", "src": [11.25, 15.10], "text": "Bacaan kedua-dua test ni menunjukkan kolam aku dalam keadaan stabil."},
+    {"id": "v07", "src": [15.15, 17.25], "text": "So, kita bagi ikan tilapia ni makan."},
+    {"id": "v08", "src": [17.60, 20.82], "text": "Sistem oksigen sangat penting dalam sistem RAS ni."},
+    {"id": "v09", "src": [21.19, 24.79], "text": "Korang yang mana ada pelihara ikan, test kit wajib ada di rumah."},
+    {"id": "v10", "src": [25.14, 28.20], "text": "Aku dah sediakan beg kuning di bawah jika korang nak buat pembelian."}
   ]
 }

@@ -22,7 +22,7 @@
   </style>
   <div id="root" data-composition-id="sampel" data-width="1080" data-height="1920" data-layout-allow-overlap>
 
-    <div id="l-amb" class="lbl" data-txt="AMBIL SAMPEL AIR KOLAM" style="left:110px;top:320px;font-size:42px">&nbsp;</div>
+    <div id="l-amb" class="lbl" data-txt="AMBIL SAMPEL AIR KOLAM" style="left:110px;top:620px;font-size:42px">&nbsp;</div>
 
   </div>
   <script>
@@ -44,9 +44,9 @@
     const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
 
 
-    label("#l-amb", 0.3, 3.5);
+    label("#l-amb", 0.25, 3.0);
 
-    tl.set({}, {}, 5.5);
+    tl.set({}, {}, 3.0);
     window.__timelines["sampel"] = tl;
   </script>
 </template>

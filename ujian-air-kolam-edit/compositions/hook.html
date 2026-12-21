@@ -19,21 +19,22 @@
     .res { position: absolute; left: 140px; width: 800px; text-align: center; border-radius: 30px; background: rgba(8,20,28,.78);
             border: 5px solid #FFE066; padding: 16px 20px 14px; box-shadow: 0 16px 44px rgba(0,0,0,.45), 0 0 28px rgba(255,224,102,.4); }
     #hk1 { left: 40px; top: 330px; width: 1000px; transform: rotate(-4deg); text-align: center; }
-    #hk11 { font-size: 84px; white-space: nowrap; } #hk12 { font-size: 120px; white-space: nowrap; }
+    #hk11 { font-size: 120px; white-space: nowrap; } #hk12 { font-size: 72px; white-space: nowrap; }
     #hk2 { left: 40px; top: 330px; width: 1000px; transform: rotate(-4deg); text-align: center; }
-    #hk21 { font-size: 78px; white-space: nowrap; } #hk22 { font-size: 120px; white-space: nowrap; }
+    #hk21 { font-size: 84px; white-space: nowrap; } #hk22 { font-size: 112px; white-space: nowrap; }
     #hk12 { color: #fff; }
+    #hk22 { text-transform: none; }
 
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-layout-allow-overlap>
 
     <div id="hk1" class="ab">
-      <div><span id="hk11" class="wipe big">IKAN NAMPAK</span></div>
-      <div><span id="hk12" class="wipe big big">SIHAT...</span></div>
+      <div><span id="hk11" class="wipe big">RUTIN PAGI</span></div>
+      <div><span id="hk12" class="wipe big big">SEBELUM BAGI MAKAN</span></div>
     </div>
     <div id="hk2" class="ab">
-      <div><span id="hk21" class="wipe big">TAPI AIR KOLAM</span></div>
-      <div><span id="hk22" class="wipe big blu">SELAMAT KE?</span></div>
+      <div><span id="hk21" class="wipe big">JOM CEK</span></div>
+      <div><span id="hk22" class="wipe big blu">pH &amp; AMMONIA</span></div>
     </div>
 
   </div>
@@ -59,14 +60,14 @@
     tl.fromTo("#hk1", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "expo.out" }, 0.02);
     wipeIn("#hk11", 0.02, 0.25);
     wipeIn("#hk12", 0.3, 0.3);
-    blurOut("#hk1", 1.5);
-    wipeIn("#hk21", 1.5333, 0.28);
-    wipeIn("#hk22", 1.9, 0.32);
-    tl.to("#hk22", { scale: 1.1, duration: 0.12, ease: "power2.out" }, 2.4);
-    tl.to("#hk22", { scale: 1, duration: 0.22, ease: "power2.out" }, 2.5333);
-    blurOut("#hk2", 3.0);
+    blurOut("#hk1", 2.4);
+    wipeIn("#hk21", 2.4, 0.28);
+    wipeIn("#hk22", 2.7333, 0.32);
+    tl.to("#hk22", { scale: 1.1, duration: 0.12, ease: "power2.out" }, 3.5);
+    tl.to("#hk22", { scale: 1, duration: 0.22, ease: "power2.out" }, 3.6333);
+    blurOut("#hk2", 4.9);
 
-    tl.set({}, {}, 3.0);
+    tl.set({}, {}, 4.9);
     window.__timelines["hook"] = tl;
   </script>
 </template>

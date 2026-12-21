@@ -1,8 +1,8 @@
 """Generate the HyperFrames project for the pond water-test edit (Ujian Air Kolam), VO version.
 
 Source = one 63.2 s 1080x1920 60 fps phone clip with no speech (VAD found none): ambient water + air pump only.
-v2: a first-person voiceover (assets/vo/*.wav, script in vo_script.json, Malaysian Parler-TTS voice "Husein")
-tells the morning routine: feed the fish -> take a sample -> pH test -> ammonia test -> check the air pump.
+v2: the owner's own voiceover (ElevenLabs "Tonqie" file, cut at its pauses into assets/vo/v01-v10.wav, see vo_script.json)
+tells the morning routine: pH test -> ammonia test -> feed the fish -> oxygen system -> test kit CTA (beg kuning).
 Shots are sized to the VO. The outro (after the ammonia result) carries no on-screen text.
 
 Run: python3 -I tools/build.py .
@@ -20,29 +20,28 @@ AMM_READ = "±0.1–0.2"
 # ---------------------------------------------------------------- cut list
 # (id, src, media_start, duration, audio)   src None = assets/footage.mp4
 SEGS = [
-    ("h1", None,                 41.60, 1.5, True),   # HOOK: fish frenzy, splashing
-    ("h2", "drop_slow.mp4",       0.00, 1.5, False),  # HOOK: red reagent drop, 0.5x slow-mo (60 fps source)
-    ("g1", None,                  0.30, 2.5, True),   # PAGI: feeding, fish frenzy (shot A)
-    ("g2", None,                 43.20, 2.5, True),   # feeding, frenzy (shot B)
-    ("g3", None,                 45.70, 1.5, True),   # frenzy settling
-    ("s1", None,                  3.45, 2.0, True),   # SAMPEL: dip the tube in the pond
-    ("s2", None,                  9.30, 1.5, True),   # tube up with the sample
-    ("s3", None,                 47.30, 2.0, True),   # calm fish ("ikan aktif, tak semestinya air dia okay")
-    ("p3", None,                 11.40, 2.5, True),   # TEST 1 pH: reagent drops, water turns red
+    ("h1", None,                 41.60, 1.8, True),   # HOOK: fish frenzy, splashing  ("Rutin pagi sebelum beri ikan makan")
+    ("h2", "drop_slow.mp4",       0.00, 1.5, False),  # HOOK: red reagent drop, 0.5x slow-mo ("Jom, cek pH air dan ammonia")
+    ("s1", None,                  3.45, 2.0, True),   # dip the tube in the pond
+    ("s2", None,                  9.40, 1.0, True),   # tube up with the sample
+    ("p3", None,                 11.40, 2.5, True),   # TEST 1 pH: reagent drops, water turns red  ("First test pH air")
     ("p4", "ph_shake_2x.mp4",     0.00, 1.5, False),  # shake, red -> yellow (2x)
     ("p5", None,                 18.60, 2.0, True),   # hold against the pH card
-    ("pf", "ph_freeze.mp4",       0.00, 2.5, False),  # FREEZE: zoom on the card, circle 6.4
-    ("a1", None,                 22.00, 2.5, True),   # TEST 2 ammonia: pipette the sample in
+    ("pf", "ph_freeze.mp4",       0.00, 2.5, False),  # FREEZE: zoom on the card, circle 6.4  ("Dah dapat bacaan pH air,")
+    ("a1", None,                 22.00, 2.5, True),   # TEST 2 ammonia: pipette  ("test pula kandungan ammonia dalam tangki ni")
     ("a2", None,                 26.50, 1.5, True),   # reagent 1
     ("a3", None,                 30.30, 1.5, True),   # reagent 2
     ("a4", "amm_shake_2x.mp4",    0.00, 1.5, False),  # shake (2x)
     ("a5", None,                 38.00, 1.5, True),   # hold against the ammonia card
-    ("af", "amm_freeze.mp4",      0.00, 3.5, False),  # FREEZE: zoom on the card, circle 0.1-0.2
-    ("o1", None,                 39.85, 1.7, True),   # OUTRO (no text): fish feeding
-    ("o2", None,                 49.30, 2.0, True),   # fish swimming calm
-    ("o3", None,                 53.40, 3.0, True),   # air pump
-    ("o4", None,                 56.90, 3.0, True),   # tanks overview
-    ("o5", None,                 60.30, 2.8, True),   # fish, sign-off
+    ("af", "amm_freeze.mp4",      0.00, 2.5, False),  # FREEZE: circle 0.1-0.2  ("Bacaan kedua-dua test ni ...")
+    ("o1", None,                 47.30, 2.4, True),   # OUTRO (no text): calm fish  ("... kolam aku dalam keadaan stabil")
+    ("o2", None,                  0.30, 2.7, True),   # feeding frenzy A  ("So, kita bagi ikan tilapia ni makan")
+    ("o3", None,                 43.30, 2.5, True),   # feeding frenzy B, natural sound breathes
+    ("o4", None,                 53.40, 3.5, True),   # air pump  ("Sistem oksigen sangat penting dalam sistem RAS ni")
+    ("o5", None,                 56.90, 2.0, True),   # tanks overview  ("Korang yang mana ada pelihara ikan,")
+    ("o6", None,                 16.90, 1.7, True),   # test kit: tube + pH card  ("test kit wajib ada di rumah")
+    ("o7", None,                 60.20, 3.0, True),   # fish  ("Aku dah sediakan beg kuning di bawah ...")
+    ("o8", "end_freeze.mp4",      0.00, 1.0, False),  # last frame held, fade to black
 ]
 
 def q(t):
@@ -65,19 +64,16 @@ for fn in sorted(os.listdir(f"{PROJ}/assets/vo")):
         with wave.open(f"{PROJ}/assets/vo/{fn}") as w_:
             VO_DUR[fn[:-4]] = w_.getnframes() / w_.getframerate()
 VO = [
-    ("l01", 0.15),            # Ikan nampak sihat. Tapi air kolam, selamat ke?
-    ("l02", at("g1", 0.3)),   # Pagi-pagi lagi, rutin aku sama je. Bagi ikan makan dulu.
-    ("l03", at("g2", 1.6)),   # Tengok tu, berebut-rebut. Selera tengah baik.
-    ("l04", at("s1", 0.3)),   # Lepas tu, aku ambil sikit sampel air kolam. Ikan aktif, tak semestinya air dia okay.
-    ("l05", at("p3", 0.2)),   # Test pertama, pH. Titis reagen, lepas tu goncang sikit.
-    ("l06", at("p5", 0.0)),   # Warna dia jadi kuning. Banding dengan kad, lebih kurang enam perpuluhan empat.
-    ("l07", at("a1", 0.2)),   # Test kedua, ammonia. Masukkan sampel, titis reagen satu, lepas tu reagen dua.
-    ("l08", at("a4", 0.0)),   # Goncang, tunggu warna keluar.
-    ("l09", at("a5", 0.7)),   # Kuning pucat je. Dalam kosong perpuluhan satu, ke kosong perpuluhan dua.
-    ("l10", at("o1", 0.3)),   # Okay, lega. Barulah senang hati tengok dia orang makan.
-    ("l11", at("o3", 0.1)),   # Last sekali, check pam udara. Pastikan oksigen cukup untuk ikan.
-    ("l12", at("o4", 1.4)),   # Itu je rutin pagi aku.
-    ("l13", at("o5", 0.2)),   # Senang je, tapi penting. Jumpa esok!
+    ("v01", 0.05),            # Rutin pagi sebelum beri ikan makan.
+    ("v02", 2.40),            # Jom, cek pH air dan ammonia.
+    ("v03", at("p3", 0.25)),  # First test pH air.
+    ("v04", at("pf", 0.7)),   # Dah dapat bacaan pH air,
+    ("v05", at("a1", 0.25)),  # test pula kandungan ammonia dalam tangki ni.
+    ("v06", at("af", 0.9)),   # Bacaan kedua-dua test ni menunjukkan kolam aku dalam keadaan stabil.
+    ("v07", at("o2", 0.15)),  # So, kita bagi ikan tilapia ni makan.
+    ("v08", at("o4", 0.2)),   # Sistem oksigen sangat penting dalam sistem RAS ni.
+    ("v09", at("o5", 0.1)),   # Korang yang mana ada pelihara ikan, test kit wajib ada di rumah.
+    ("v10", at("o7", 0.15)),  # Aku dah sediakan beg kuning di bawah jika korang nak buat pembelian.
 ]
 VO = [(i, q(s), q(VO_DUR[i])) for i, s in VO]
 for (i, s, d), (j, s2, _) in zip(VO, VO[1:]):
@@ -95,16 +91,12 @@ GRADE = {"preset": "skin-soft", "intensity": 0.3,
 
 # camera moves per shot: (offset, scale, ease, dur); first entry = base scale. Origins per shot (x%, y%).
 ORIGIN = {"h1": "50% 60%", "h2": "50% 45%", "p3": "45% 55%", "p5": "50% 68%", "pf": "52% 69%",
-          "a2": "55% 45%", "a3": "55% 50%", "a5": "50% 55%", "af": "50% 58%", "o3": "55% 45%", "g2": "50% 60%"}
+          "a2": "55% 45%", "a3": "55% 50%", "a5": "50% 55%", "af": "50% 58%", "o4": "55% 45%", "o6": "45% 70%"}
 cam_moves = {
-    "h1": [(0, 1.35, None, 0), (0.0, 1.12, "expo.out", 0.6)],                 # punch out from a crash zoom
     "h2": [(0, 1.25, None, 0), (0.0, 1.45, "none", 1.5)],                     # slow push on the drop
-    "g1": [(0, 1.0, None, 0), (0.0, 1.1, "none", 2.5)],
-    "g2": [(0, 1.15, None, 0), (0.0, 1.05, "none", 2.5), (1.6, 1.05, "power3.out", 0.18)],   # punch on "tengok tu"
-    "g3": [(0, 1.0, None, 0), (0.0, 1.08, "none", 1.5)],
+    "h1": [(0, 1.35, None, 0), (0.0, 1.12, "expo.out", 0.6)],
     "s1": [(0, 1.0, None, 0), (0.0, 1.08, "none", 2.0)],
-    "s2": [(0, 1.15, None, 0), (0.0, 1.0, "power2.out", 1.5)],
-    "s3": [(0, 1.0, None, 0), (0.0, 1.1, "none", 2.0)],
+    "s2": [(0, 1.15, None, 0), (0.0, 1.0, "power2.out", 1.0)],
     "p3": [(0, 1.2, None, 0), (0.0, 1.32, "none", 2.5), (1.2, 1.12, "power3.out", 0.18)],
     "p4": [(0, 1.1, None, 0), (0.0, 1.0, "none", 1.5)],
     "p5": [(0, 1.0, None, 0), (0.0, 1.12, "power1.inOut", 2.0)],
@@ -115,11 +107,14 @@ cam_moves = {
     "a4": [(0, 1.1, None, 0), (0.0, 1.0, "none", 1.5)],
     "a5": [(0, 1.0, None, 0), (0.0, 1.1, "power1.inOut", 1.5)],
     "af": [(0, 1.1, None, 0), (0.1, 1.6, "expo.inOut", 0.9)],
-    "o1": [(0, 1.2, None, 0), (0.0, 1.05, "power2.out", 1.7)],
-    "o2": [(0, 1.0, None, 0), (0.0, 1.08, "none", 2.0)],
-    "o3": [(0, 1.0, None, 0), (0.0, 1.18, "none", 3.0)],
-    "o4": [(0, 1.15, None, 0), (0.0, 1.0, "none", 3.0)],
-    "o5": [(0, 1.0, None, 0), (0.0, 1.12, "none", 2.8)],
+    "o1": [(0, 1.0, None, 0), (0.0, 1.1, "none", 2.4)],
+    "o2": [(0, 1.2, None, 0), (0.0, 1.05, "power2.out", 2.7)],
+    "o3": [(0, 1.05, None, 0), (0.0, 1.15, "none", 2.5), (0.9, 1.15, "power3.out", 0.18)],
+    "o4": [(0, 1.0, None, 0), (0.0, 1.2, "none", 3.5)],
+    "o5": [(0, 1.15, None, 0), (0.0, 1.0, "none", 2.0)],
+    "o6": [(0, 1.0, None, 0), (0.0, 1.12, "power1.inOut", 1.7)],
+    "o7": [(0, 1.0, None, 0), (0.0, 1.12, "none", 3.0)],
+    "o8": [(0, 1.12, None, 0), (0.0, 1.16, "none", 1.0)],
 }
 
 # freeze-frame overlays live inside the zoomed camera so they track the zoom (freeze-frame pixel coordinates)
@@ -174,17 +169,17 @@ def dip(t, d=0.5):
 
 shake("#cam-h1 .pz", 0.0, 0.4, 16)
 flash(at("h2"), 0.5, 0.25)
-whip("h2", "g1")
-whip("g3", "s1")
-whip("s3", "p3")
+whip("h2", "s1")
+whip("s2", "p3")
 flash(at("pf"), 0.95, 0.4)
 cams_js.append(f'      tl.to("#ring-pf", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.45, ease: "power2.inOut" }}, {at("pf", 0.6)});')
 whip("pf", "a1")
 flash(at("af"), 0.95, 0.4)
 cams_js.append(f'      tl.to("#ring-af", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.45, ease: "power2.inOut" }}, {at("af", 0.6)});')
 dip(at("o1"))
-dip(at("o3"))
-dip(at("o5"))
+dip(at("o4"))
+dip(at("o7"))
+cams_js.append(f'      tl.fromTo("#fade", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.8, ease: "power1.in", immediateRender: false }}, {q(TOTAL - 0.8)});')
 
 # ---------------------------------------------------------------- SFX (kept light under the VO)
 SFX = []
@@ -195,7 +190,6 @@ sfx("impact-bass-1", 0.0, 0.5)
 sfx("whoosh-short", at("h2") - 0.08, 0.25)
 sfx("drip", at("h2", 0.4), 0.45)            # slow-mo drop lands
 sfx("drip", at("h2", 1.3), 0.35)
-sfx("whoosh", at("g1") - 0.15, 0.22)
 sfx("whoosh-short", at("s1") - 0.1, 0.2)
 sfx("whoosh-cinematic", at("p3") - 0.25, 0.25)
 sfx("impact-bass-2", at("p3"), 0.32)
@@ -211,18 +205,20 @@ sfx("drip", at("a3", 0.5), 0.3)
 sfx("whoosh-short", at("a4"), 0.2)
 sfx("click", at("af"), 0.5)
 sfx("sparkle", at("af", 0.6), 0.28)
-sfx("chime", at("o1", 0.1), 0.22)
+sfx("chime", at("o1", 0.1), 0.2)
+sfx("whoosh-short", at("o4") - 0.1, 0.18)
+sfx("pop", at("o6", 0.2), 0.2)
 
 # ---------------------------------------------------------------- scenes (graphics compositions)
 SCENES = []
 def scene(sid, start, dur, kind="graphics"):
     SCENES.append((sid, q(start), q(dur), kind))
 
-scene("hook", 0, at("g1"))
+scene("hook", 0, 4.9)
 scene("sampel", at("s1"), at("p3") - at("s1"))
 scene("ph", at("p3"), at("a1") - at("p3"))
-scene("amm", at("a1"), at("o1") - at("a1"))
-# feeding (g1-g3) and outro (o1-o5) carry no on-screen text: the VO tells it
+scene("amm", at("a1"), at("o1", 0.6) - at("a1"))
+# outro (o1-o8) carries no on-screen text: the VO tells it
 
 exec(open(os.path.join(HERE, "helpers.py")).read())
 
@@ -261,28 +257,28 @@ def section_card(id_, num, name, t0):
 
 # ---- 1 HOOK: IKAN NAMPAK SIHAT... / TAPI AIR KOLAM SELAMAT KE?
 sd = SCENES[0][2]; r = lambda t: rel("hook", t)
-c1, b1 = title2("hk1", "IKAN NAMPAK", "SIHAT...", TT + 40, 84, 120, "big")
-c2, b2 = title2("hk2", "TAPI AIR KOLAM", "SELAMAT KE?", TT + 40, 78, 120, "blu")
-files["hook"] = scene_file("hook", EXTRA_CSS + c1 + c2 + '    #hk12 { color: #fff; }\n', f'''
+c1, b1 = title2("hk1", "RUTIN PAGI", "SEBELUM BAGI MAKAN", TT + 40, 120, 72, "big")
+c2, b2 = title2("hk2", "JOM CEK", "pH &amp; AMMONIA", TT + 40, 84, 112, "blu")
+files["hook"] = scene_file("hook", EXTRA_CSS + c1 + c2 + '    #hk12 { color: #fff; }\n    #hk22 { text-transform: none; }\n', f'''
 {b1}
 {b2}
 ''', f'''
     tl.fromTo("#hk1", {{ scale: 1.6, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.22, ease: "expo.out" }}, 0.02);
     wipeIn("#hk11", 0.02, 0.25);
     wipeIn("#hk12", 0.3, 0.3);
-    blurOut("#hk1", {r(at("h2"))});
-    wipeIn("#hk21", {r(at("h2", 0.05))}, 0.28);
-    wipeIn("#hk22", {r(at("h2", 0.4))}, 0.32);
-{pop("#hk22", r(at("h2", 0.9)))}
+    blurOut("#hk1", {r(2.4)});
+    wipeIn("#hk21", {r(2.4)}, 0.28);
+    wipeIn("#hk22", {r(2.75)}, 0.32);
+{pop("#hk22", r(3.5))}
     blurOut("#hk2", {sd});
 ''', sd)
 
 # ---- 2 SAMPEL: label only
 sd = SCENES[1][2]; r = lambda t: rel("sampel", t)
 files["sampel"] = scene_file("sampel", EXTRA_CSS, f'''
-{lbl("l-amb", "AMBIL SAMPEL AIR KOLAM", 110, TT + 30, "font-size:42px")}
+{lbl("l-amb", "AMBIL SAMPEL AIR KOLAM", 110, TT + 330, "font-size:42px")}
 ''', f'''
-    label("#l-amb", 0.3, {r(at("s3"))});
+    label("#l-amb", 0.25, {sd});
 ''', sd)
 
 # ---- 3 TEST 1: pH TEST
@@ -300,8 +296,8 @@ files["ph"] = scene_file("ph", EXTRA_CSS + cs + f'''
     <div id="resph" class="res ab"><div class="k">BACAAN pH</div><div class="v">{PH_READ}</div></div>
 ''', f'''
 {js}
-    blurOut("#t1", {r(at("p3", 1.4))});
-    label("#l-ttk", {r(at("p3", 1.4))}, {r(at("p4"))});
+    blurOut("#t1", {r(at("p3", 1.05))});
+    label("#l-ttk", {r(at("p3", 1.05))}, {r(at("p4"))});
     label("#l-gnc", {r(at("p4", 0.05))}, {r(at("p5"))});
     label("#l-bnd", {r(at("p5", 0.1))}, {r(at("pf"))});
     tl.fromTo("#resph", {{ scale: 0, opacity: 0, rotation: -8 }}, {{ scale: 1, opacity: 1, rotation: -3, duration: 0.42, ease: "back.out(1.8)" }}, {r(at("pf", 0.7))});
@@ -364,7 +360,7 @@ bgm_tag = (f'      <audio id="bgm" class="clip" src="assets/bgm.wav" data-timeli
 hosts = []
 for sid, st, du, kind in SCENES:
     hosts.append(f'''      <div id="{sid}" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html"
-        data-start="{st}" data-duration="{du}" data-track-index="1" data-track-kind="{kind}"
+        data-start="{st}" data-duration="{du}" data-track-index="{2 if sid == 'hook' else 1}" data-track-kind="{kind}"
         data-width="{W}" data-height="{H}" style="z-index:50"></div>''')
 
 INDEX = f'''<!doctype html>
@@ -382,6 +378,7 @@ INDEX = f'''<!doctype html>
       .cam video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
       .fz {{ position: absolute; left: 0; top: 0; }}
       #flash {{ position: absolute; inset: 0; background: #ffffff; opacity: 0; z-index: 40; pointer-events: none; }}
+      #fade {{ position: absolute; inset: 0; background: #000; opacity: 0; z-index: 90; pointer-events: none; }}
     </style>
   </head>
   <body>
@@ -390,6 +387,7 @@ INDEX = f'''<!doctype html>
       <!-- FOOTAGE: jump-cut edit of assets/footage.mp4 + slow-mo / 2x / freeze clips -->
 {chr(10).join(vids)}
       <div id="flash"></div>
+      <div id="fade"></div>
       <!-- OVERLAYS (graphics) -->
 {chr(10).join(hosts)}
       <!-- VOICEOVER -->
@@ -422,15 +420,15 @@ with open(f"{PROJ}/EDL.md", "w") as f:
     f.write(f"# Edit decision list (versi VO)\n\nTotal: {TOTAL:.2f}s (source 63.25s, 1 clip, no speech; VO TTS)\n\n"
             "| # | Out | Source | Shot |\n|---|---|---|---|\n")
     notes = {"h1": "Hook: ikan berebut makan", "h2": "Hook: titisan reagen pH (slow-mo 0.5x)",
-             "g1": "Pagi: bagi ikan makan", "g2": "Ikan berebut", "g3": "Ikan berebut (reda)",
-             "s1": "Ambil sampel", "s2": "Tabung berisi sampel", "s3": "Ikan berenang tenang",
+             "s1": "Ambil sampel", "s2": "Tabung berisi sampel",
              "p3": "TEST 1 pH: titis reagen", "p4": "Goncang, merah → kuning (2x)", "p5": "Banding kad pH",
              "pf": "Freeze + zoom kad, bulat 6.4", "a1": "TEST 2 Ammonia: pipet sampel", "a2": "Reagen 1", "a3": "Reagen 2",
              "a4": "Goncang (2x)", "a5": "Banding kad ammonia", "af": "Freeze + zoom kad, bulat 0.1–0.2",
-             "o1": "Ikan makan (tiada teks)", "o2": "Ikan berenang (tiada teks)", "o3": "Pam udara (tiada teks)",
-             "o4": "Setup kolam (tiada teks)", "o5": "Ikan, penutup (tiada teks)"}
+             "o1": "Ikan tenang (tiada teks)", "o2": "Bagi makan, ikan berebut (tiada teks)", "o3": "Ikan berebut (tiada teks)",
+             "o4": "Pam udara / sistem oksigen (tiada teks)", "o5": "Setup kolam RAS (tiada teks)", "o6": "Test kit: tabung + kad pH (tiada teks)",
+             "o7": "Ikan, CTA beg kuning (tiada teks)", "o8": "Frame akhir ditahan, fade hitam"}
     srcdur = {"drop_slow.mp4": (11.95, 0.5), "ph_shake_2x.mp4": (14.05, 2), "amm_shake_2x.mp4": (34.0, 2),
-              "ph_freeze.mp4": (20.6, 0), "amm_freeze.mp4": (39.2, 0)}
+              "ph_freeze.mp4": (20.6, 0), "amm_freeze.mp4": (39.2, 0), "end_freeze.mp4": (63.15, 0)}
     for i, (sid, src, ms, os_, od, aud) in enumerate(timeline):
         if src:
             a, sp = srcdur[src]
