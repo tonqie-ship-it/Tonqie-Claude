@@ -1,0 +1,71 @@
+{
+  "voice": "Husein",
+  "note": "VO gaya bercerita rutin pagi (orang pertama). Nombor ditulis dalam perkataan supaya TTS sebut betul.",
+  "lines": [
+    {
+      "id": "l01",
+      "section": "hook",
+      "text": "Ikan nampak sihat. Tapi air kolam, selamat ke?"
+    },
+    {
+      "id": "l02",
+      "section": "pagi",
+      "text": "Pagi-pagi lagi, rutin aku sama je. Bagi ikan makan dulu."
+    },
+    {
+      "id": "l03",
+      "section": "pagi",
+      "text": "Tengok tu, berebut-rebut. Selera tengah baik."
+    },
+    {
+      "id": "l04",
+      "section": "sampel",
+      "text": "Lepas tu, aku ambil sikit sampel air kolam. Ikan aktif, tak semestinya air dia okay."
+    },
+    {
+      "id": "l05",
+      "section": "ph",
+      "text": "Test pertama, pH. Titis reagen, lepas tu goncang sikit."
+    },
+    {
+      "id": "l06",
+      "section": "ph",
+      "text": "Warna dia jadi kuning. Banding dengan kad, lebih kurang enam perpuluhan empat."
+    },
+    {
+      "id": "l07",
+      "section": "amm",
+      "text": "Test kedua, ammonia. Masukkan sampel, titis reagen satu, lepas tu reagen dua."
+    },
+    {
+      "id": "l08",
+      "section": "amm",
+      "text": "Goncang, tunggu warna keluar."
+    },
+    {
+      "id": "l09",
+      "section": "amm",
+      "text": "Kuning pucat je. Dalam kosong perpuluhan satu, ke kosong perpuluhan dua."
+    },
+    {
+      "id": "l10",
+      "section": "outro",
+      "text": "Okay, lega. Barulah senang hati tengok dia orang makan."
+    },
+    {
+      "id": "l11",
+      "section": "outro",
+      "text": "Last sekali, check pam udara. Pastikan oksigen cukup untuk ikan."
+    },
+    {
+      "id": "l12",
+      "section": "outro",
+      "text": "Itu je rutin pagi aku."
+    },
+    {
+      "id": "l13",
+      "section": "outro",
+      "text": "Senang je, tapi penting. Jumpa esok!"
+    }
+  ]
+}

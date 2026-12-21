@@ -1,8 +1,9 @@
-"""Generate the HyperFrames project for the pond water-test edit (Ujian Air Kolam).
+"""Generate the HyperFrames project for the pond water-test edit (Ujian Air Kolam), VO version.
 
 Source = one 63.2 s 1080x1920 60 fps phone clip with no speech (VAD found none): ambient water + air pump only.
-So the story is carried by on-screen text, SFX and a music bed (assets/bgm.wav, tools/gen_music.py).
-Cuts sit on a 120 BPM grid (0.5 s beats) so they land on the music.
+v2: a first-person voiceover (assets/vo/*.wav, script in vo_script.json, Malaysian Parler-TTS voice "Husein")
+tells the morning routine: feed the fish -> take a sample -> pH test -> ammonia test -> check the air pump.
+Shots are sized to the VO. The outro (after the ammonia result) carries no on-screen text.
 
 Run: python3 -I tools/build.py .
 """
@@ -18,28 +19,30 @@ AMM_READ = "±0.1–0.2"
 
 # ---------------------------------------------------------------- cut list
 # (id, src, media_start, duration, audio)   src None = assets/footage.mp4
-# dropped: 5.0-9.4 (hand off-frame fumbling with the tube), 17.0-18.6 (bringing the card in), 23.5-26.6 (pipette repeat),
-# 28.1-30.3 (swapping bottles), 37.0-38.0, 47-53 repeat fish shots, 55-57 walking, all the waiting time.
 SEGS = [
     ("h1", None,                 41.60, 1.5, True),   # HOOK: fish frenzy, splashing
     ("h2", "drop_slow.mp4",       0.00, 1.5, False),  # HOOK: red reagent drop, 0.5x slow-mo (60 fps source)
-    ("p1", None,                  3.45, 1.5, True),   # TEST 1 pH: dip the tube in the pond
-    ("p2", None,                  9.40, 1.0, True),   # tube up with the sample
-    ("p3", None,                 12.50, 1.5, True),   # reagent drops, water turns red
+    ("g1", None,                  0.30, 2.5, True),   # PAGI: feeding, fish frenzy (shot A)
+    ("g2", None,                 43.20, 2.5, True),   # feeding, frenzy (shot B)
+    ("g3", None,                 45.70, 1.5, True),   # frenzy settling
+    ("s1", None,                  3.45, 2.0, True),   # SAMPEL: dip the tube in the pond
+    ("s2", None,                  9.30, 1.5, True),   # tube up with the sample
+    ("s3", None,                 47.30, 2.0, True),   # calm fish ("ikan aktif, tak semestinya air dia okay")
+    ("p3", None,                 11.40, 2.5, True),   # TEST 1 pH: reagent drops, water turns red
     ("p4", "ph_shake_2x.mp4",     0.00, 1.5, False),  # shake, red -> yellow (2x)
     ("p5", None,                 18.60, 2.0, True),   # hold against the pH card
     ("pf", "ph_freeze.mp4",       0.00, 2.5, False),  # FREEZE: zoom on the card, circle 6.4
-    ("a1", None,                 22.00, 1.5, True),   # TEST 2 ammonia: pipette the sample in
-    ("a2", None,                 26.60, 1.5, True),   # reagent 1
+    ("a1", None,                 22.00, 2.5, True),   # TEST 2 ammonia: pipette the sample in
+    ("a2", None,                 26.50, 1.5, True),   # reagent 1
     ("a3", None,                 30.30, 1.5, True),   # reagent 2
     ("a4", "amm_shake_2x.mp4",    0.00, 1.5, False),  # shake (2x)
     ("a5", None,                 38.00, 1.5, True),   # hold against the ammonia card
-    ("af", "amm_freeze.mp4",      0.00, 2.5, False),  # FREEZE: zoom on the card, circle 0.1-0.2
-    ("o1", None,                  0.30, 2.5, True),   # fish frenzy + results recap
-    ("o2", None,                 47.30, 1.5, True),   # fish swimming calm
-    ("o3", None,                 53.60, 2.0, True),   # air pump
-    ("o4", None,                 57.20, 1.5, True),   # tanks overview
-    ("o5", None,                 60.20, 3.0, True),   # fish, CTA
+    ("af", "amm_freeze.mp4",      0.00, 3.5, False),  # FREEZE: zoom on the card, circle 0.1-0.2
+    ("o1", None,                 39.85, 1.7, True),   # OUTRO (no text): fish feeding
+    ("o2", None,                 49.30, 2.0, True),   # fish swimming calm
+    ("o3", None,                 53.40, 3.0, True),   # air pump
+    ("o4", None,                 56.90, 3.0, True),   # tanks overview
+    ("o5", None,                 60.30, 2.8, True),   # fish, sign-off
 ]
 
 def q(t):
@@ -54,6 +57,33 @@ SEG = {s[0]: s for s in timeline}
 def at(sid, off=0.0):
     return q(SEG[sid][3] + off)
 
+# ---------------------------------------------------------------- voiceover: (line id, start)
+VO_DUR = {}
+import wave
+for fn in sorted(os.listdir(f"{PROJ}/assets/vo")):
+    if fn.endswith(".wav"):
+        with wave.open(f"{PROJ}/assets/vo/{fn}") as w_:
+            VO_DUR[fn[:-4]] = w_.getnframes() / w_.getframerate()
+VO = [
+    ("l01", 0.15),            # Ikan nampak sihat. Tapi air kolam, selamat ke?
+    ("l02", at("g1", 0.3)),   # Pagi-pagi lagi, rutin aku sama je. Bagi ikan makan dulu.
+    ("l03", at("g2", 1.6)),   # Tengok tu, berebut-rebut. Selera tengah baik.
+    ("l04", at("s1", 0.3)),   # Lepas tu, aku ambil sikit sampel air kolam. Ikan aktif, tak semestinya air dia okay.
+    ("l05", at("p3", 0.2)),   # Test pertama, pH. Titis reagen, lepas tu goncang sikit.
+    ("l06", at("p5", 0.0)),   # Warna dia jadi kuning. Banding dengan kad, lebih kurang enam perpuluhan empat.
+    ("l07", at("a1", 0.2)),   # Test kedua, ammonia. Masukkan sampel, titis reagen satu, lepas tu reagen dua.
+    ("l08", at("a4", 0.0)),   # Goncang, tunggu warna keluar.
+    ("l09", at("a5", 0.7)),   # Kuning pucat je. Dalam kosong perpuluhan satu, ke kosong perpuluhan dua.
+    ("l10", at("o1", 0.3)),   # Okay, lega. Barulah senang hati tengok dia orang makan.
+    ("l11", at("o3", 0.1)),   # Last sekali, check pam udara. Pastikan oksigen cukup untuk ikan.
+    ("l12", at("o4", 1.4)),   # Itu je rutin pagi aku.
+    ("l13", at("o5", 0.2)),   # Senang je, tapi penting. Jumpa esok!
+]
+VO = [(i, q(s), q(VO_DUR[i])) for i, s in VO]
+for (i, s, d), (j, s2, _) in zip(VO, VO[1:]):
+    assert s + d <= s2 + 1e-6, f"VO overlap {i} -> {j}: {s + d:.2f} > {s2:.2f}"
+assert VO[-1][1] + VO[-1][2] <= TOTAL - 0.3, "last VO line runs past the end"
+
 # ---------------------------------------------------------------- look
 FONT = "'Montserrat', sans-serif"
 NEON = "#39D5FF"   # water aqua
@@ -65,27 +95,31 @@ GRADE = {"preset": "skin-soft", "intensity": 0.3,
 
 # camera moves per shot: (offset, scale, ease, dur); first entry = base scale. Origins per shot (x%, y%).
 ORIGIN = {"h1": "50% 60%", "h2": "50% 45%", "p3": "45% 55%", "p5": "50% 68%", "pf": "52% 69%",
-          "a2": "55% 45%", "a3": "55% 50%", "a5": "50% 55%", "af": "50% 58%", "o3": "55% 45%"}
+          "a2": "55% 45%", "a3": "55% 50%", "a5": "50% 55%", "af": "50% 58%", "o3": "55% 45%", "g2": "50% 60%"}
 cam_moves = {
     "h1": [(0, 1.35, None, 0), (0.0, 1.12, "expo.out", 0.6)],                 # punch out from a crash zoom
     "h2": [(0, 1.25, None, 0), (0.0, 1.45, "none", 1.5)],                     # slow push on the drop
-    "p1": [(0, 1.0, None, 0), (0.0, 1.08, "none", 1.5)],
-    "p2": [(0, 1.15, None, 0), (0.0, 1.0, "power2.out", 1.0)],
-    "p3": [(0, 1.2, None, 0), (0.0, 1.3, "none", 1.5), (0.75, 1.12, "power3.out", 0.18)],
+    "g1": [(0, 1.0, None, 0), (0.0, 1.1, "none", 2.5)],
+    "g2": [(0, 1.15, None, 0), (0.0, 1.05, "none", 2.5), (1.6, 1.05, "power3.out", 0.18)],   # punch on "tengok tu"
+    "g3": [(0, 1.0, None, 0), (0.0, 1.08, "none", 1.5)],
+    "s1": [(0, 1.0, None, 0), (0.0, 1.08, "none", 2.0)],
+    "s2": [(0, 1.15, None, 0), (0.0, 1.0, "power2.out", 1.5)],
+    "s3": [(0, 1.0, None, 0), (0.0, 1.1, "none", 2.0)],
+    "p3": [(0, 1.2, None, 0), (0.0, 1.32, "none", 2.5), (1.2, 1.12, "power3.out", 0.18)],
     "p4": [(0, 1.1, None, 0), (0.0, 1.0, "none", 1.5)],
     "p5": [(0, 1.0, None, 0), (0.0, 1.12, "power1.inOut", 2.0)],
     "pf": [(0, 1.12, None, 0), (0.1, 1.75, "expo.inOut", 0.9)],               # freeze: zoom into the card
-    "a1": [(0, 1.0, None, 0), (0.0, 1.08, "none", 1.5)],
+    "a1": [(0, 1.0, None, 0), (0.0, 1.1, "none", 2.5)],
     "a2": [(0, 1.15, None, 0), (0.0, 1.25, "none", 1.5)],
     "a3": [(0, 1.0, None, 0), (0.0, 1.1, "none", 1.5), (0.6, 1.1, "power3.out", 0.18)],
     "a4": [(0, 1.1, None, 0), (0.0, 1.0, "none", 1.5)],
     "a5": [(0, 1.0, None, 0), (0.0, 1.1, "power1.inOut", 1.5)],
     "af": [(0, 1.1, None, 0), (0.1, 1.6, "expo.inOut", 0.9)],
-    "o1": [(0, 1.2, None, 0), (0.0, 1.05, "power2.out", 2.5)],
-    "o2": [(0, 1.0, None, 0), (0.0, 1.08, "none", 1.5)],
-    "o3": [(0, 1.0, None, 0), (0.0, 1.15, "none", 2.0)],
-    "o4": [(0, 1.15, None, 0), (0.0, 1.0, "none", 1.5)],
-    "o5": [(0, 1.0, None, 0), (0.0, 1.1, "none", 3.0)],
+    "o1": [(0, 1.2, None, 0), (0.0, 1.05, "power2.out", 1.7)],
+    "o2": [(0, 1.0, None, 0), (0.0, 1.08, "none", 2.0)],
+    "o3": [(0, 1.0, None, 0), (0.0, 1.18, "none", 3.0)],
+    "o4": [(0, 1.15, None, 0), (0.0, 1.0, "none", 3.0)],
+    "o5": [(0, 1.0, None, 0), (0.0, 1.12, "none", 2.8)],
 }
 
 # freeze-frame overlays live inside the zoomed camera so they track the zoom (freeze-frame pixel coordinates)
@@ -101,7 +135,7 @@ FREEZE_SVG = {
 vids, cams_js = [], []
 for i, (sid, src, ms, os_, od, aud) in enumerate(timeline):
     path = f"assets/{src}" if src else "assets/footage.mp4"
-    audio = 'data-has-audio="true" data-volume="0.45" data-fade-in="0.03" data-fade-out="0.05"' if aud else "muted"
+    audio = 'data-has-audio="true" data-volume="0.28" data-fade-in="0.04" data-fade-out="0.06"' if aud else "muted"
     vids.append(f'''      <div id="cam-{sid}" class="cam" style="z-index:{i + 1};transform-origin:{ORIGIN.get(sid, '50% 50%')}"><div id="pz-{sid}" class="pz" style="transform-origin:{ORIGIN.get(sid, '50% 50%')}">
         <video id="v-{sid}" class="clip src" src="{path}" playsinline {audio}
           data-start="{os_}" data-duration="{od}" data-media-start="{ms}" data-track-index="0"
@@ -133,60 +167,62 @@ def whip(sid_out, sid_in):
 def flash(t, peak=0.85, d=0.35):
     cams_js.append(f'      tl.fromTo("#flash", {{ opacity: {peak} }}, {{ opacity: 0, duration: {d}, ease: "power2.out", immediateRender: false }}, {q(t)});')
 
+def dip(t, d=0.5):
+    """soft dip-to-white between story beats (warmer than a whip, fits the vlog part)"""
+    cams_js.append(f'      tl.fromTo("#flash", {{ opacity: 0 }}, {{ opacity: 0.55, duration: {d / 2}, ease: "power1.in", immediateRender: false }}, {q(t - d / 2)});')
+    cams_js.append(f'      tl.to("#flash", {{ opacity: 0, duration: {d / 2}, ease: "power1.out" }}, {q(t)});')
+
 shake("#cam-h1 .pz", 0.0, 0.4, 16)
 flash(at("h2"), 0.5, 0.25)
-whip("h2", "p1")
+whip("h2", "g1")
+whip("g3", "s1")
+whip("s3", "p3")
 flash(at("pf"), 0.95, 0.4)
 cams_js.append(f'      tl.to("#ring-pf", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.45, ease: "power2.inOut" }}, {at("pf", 0.6)});')
 whip("pf", "a1")
 flash(at("af"), 0.95, 0.4)
 cams_js.append(f'      tl.to("#ring-af", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: 0.45, ease: "power2.inOut" }}, {at("af", 0.6)});')
-whip("af", "o1")
-shake("#cam-o1 .pz", at("o1"), 0.35, 10)
-whip("o2", "o3")
+dip(at("o1"))
+dip(at("o3"))
+dip(at("o5"))
 
-# ---------------------------------------------------------------- SFX
+# ---------------------------------------------------------------- SFX (kept light under the VO)
 SFX = []
 def sfx(name, t, vol=0.5):
     SFX.append((name, q(max(t, 0)), vol))
 
-sfx("impact-bass-1", 0.0, 0.55)
-sfx("whoosh-short", at("h2") - 0.08, 0.3)
-sfx("drip", at("h2", 0.4), 0.55)            # slow-mo drop lands
-sfx("drip", at("h2", 1.3), 0.45)
-sfx("whoosh-cinematic", at("p1") - 0.25, 0.3)
-sfx("impact-bass-2", at("p1"), 0.4)
-sfx("drip", at("p3", 0.15), 0.4)
-sfx("drip", at("p3", 0.75), 0.4)
-sfx("whoosh-short", at("p4"), 0.25)
-sfx("click", at("pf"), 0.6)                  # shutter on the freeze
-sfx("whoosh", at("pf", 0.1), 0.25)
-sfx("sparkle", at("pf", 0.6), 0.35)
-sfx("whoosh-cinematic", at("a1") - 0.25, 0.3)
-sfx("impact-bass-2", at("a1"), 0.4)
-sfx("drip", at("a2", 0.5), 0.4)
-sfx("drip", at("a3", 0.5), 0.4)
-sfx("whoosh-short", at("a4"), 0.25)
-sfx("click", at("af"), 0.6)
-sfx("whoosh", at("af", 0.1), 0.25)
-sfx("sparkle", at("af", 0.6), 0.35)
-sfx("whoosh-cinematic", at("o1") - 0.25, 0.3)
-sfx("impact-bass-1", at("o1"), 0.4)
-sfx("chime", at("o1", 0.5), 0.3)
-sfx("whoosh-short", at("o3") - 0.1, 0.28)
-sfx("pop", at("o3", 0.25), 0.3)
-sfx("notification", at("o5", 0.1), 0.3)
-sfx("pop", at("o5", 0.7), 0.3)
+sfx("impact-bass-1", 0.0, 0.5)
+sfx("whoosh-short", at("h2") - 0.08, 0.25)
+sfx("drip", at("h2", 0.4), 0.45)            # slow-mo drop lands
+sfx("drip", at("h2", 1.3), 0.35)
+sfx("whoosh", at("g1") - 0.15, 0.22)
+sfx("whoosh-short", at("s1") - 0.1, 0.2)
+sfx("whoosh-cinematic", at("p3") - 0.25, 0.25)
+sfx("impact-bass-2", at("p3"), 0.32)
+sfx("drip", at("p3", 0.75), 0.3)
+sfx("drip", at("p3", 1.25), 0.3)
+sfx("whoosh-short", at("p4"), 0.2)
+sfx("click", at("pf"), 0.5)                  # shutter on the freeze
+sfx("sparkle", at("pf", 0.6), 0.28)
+sfx("whoosh-cinematic", at("a1") - 0.25, 0.25)
+sfx("impact-bass-2", at("a1"), 0.32)
+sfx("drip", at("a2", 0.5), 0.3)
+sfx("drip", at("a3", 0.5), 0.3)
+sfx("whoosh-short", at("a4"), 0.2)
+sfx("click", at("af"), 0.5)
+sfx("sparkle", at("af", 0.6), 0.28)
+sfx("chime", at("o1", 0.1), 0.22)
 
 # ---------------------------------------------------------------- scenes (graphics compositions)
 SCENES = []
 def scene(sid, start, dur, kind="graphics"):
     SCENES.append((sid, q(start), q(dur), kind))
 
-scene("hook", 0, at("p1"))
-scene("ph", at("p1"), at("a1") - at("p1"))
+scene("hook", 0, at("g1"))
+scene("sampel", at("s1"), at("p3") - at("s1"))
+scene("ph", at("p3"), at("a1") - at("p3"))
 scene("amm", at("a1"), at("o1") - at("a1"))
-scene("outro", at("o1"), TOTAL - at("o1"))
+# feeding (g1-g3) and outro (o1-o5) carry no on-screen text: the VO tells it
 
 exec(open(os.path.join(HERE, "helpers.py")).read())
 
@@ -196,11 +232,6 @@ EXTRA_CSS = f'''
            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 22px rgba(57,213,255,.55); }}
     .chip {{ position: absolute; background: {NEON}; color: #00222b; font-weight: 900; font-size: 40px; letter-spacing: .08em;
              padding: 8px 22px 6px; border-radius: 14px; white-space: nowrap; box-shadow: 0 8px 26px rgba(0,0,0,.35); }}
-    .card {{ position: absolute; left: 140px; width: 780px; border-radius: 34px; background: rgba(8,20,28,.72);
-             border: 4px solid {NEON}; box-shadow: 0 18px 50px rgba(0,0,0,.4), 0 0 30px rgba(57,213,255,.35); padding: 26px 34px; }}
-    .row {{ display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 800; font-size: 46px;
-            padding: 10px 0; border-top: 2px solid rgba(255,255,255,.15); }}
-    .row b {{ color: #FFE066; font-weight: 900; font-size: 54px; }}
     .res {{ position: absolute; left: 140px; width: 800px; text-align: center; border-radius: 30px; background: rgba(8,20,28,.78);
             border: 5px solid #FFE066; padding: 16px 20px 14px; box-shadow: 0 16px 44px rgba(0,0,0,.45), 0 0 28px rgba(255,224,102,.4); }}
 '''
@@ -246,25 +277,31 @@ files["hook"] = scene_file("hook", EXTRA_CSS + c1 + c2 + '    #hk12 { color: #ff
     blurOut("#hk2", {sd});
 ''', sd)
 
-# ---- 2 TEST 1: pH TEST
-sd = SCENES[1][2]; r = lambda t: rel("ph", t)
-cs, bs, js = section_card("s1", 1, "pH TEST", 0.0)
+# ---- 2 SAMPEL: label only
+sd = SCENES[1][2]; r = lambda t: rel("sampel", t)
+files["sampel"] = scene_file("sampel", EXTRA_CSS, f'''
+{lbl("l-amb", "AMBIL SAMPEL AIR KOLAM", 110, TT + 30, "font-size:42px")}
+''', f'''
+    label("#l-amb", 0.3, {r(at("s3"))});
+''', sd)
+
+# ---- 3 TEST 1: pH TEST
+sd = SCENES[2][2]; r = lambda t: rel("ph", t)
+cs, bs, js = section_card("t1", 1, "pH TEST", 0.0)
 files["ph"] = scene_file("ph", EXTRA_CSS + cs + f'''
     #resph {{ top: {TT + 10}px; }}
     #resph .k {{ color: #fff; font-weight: 800; font-size: 40px; letter-spacing: .06em; }}
     #resph .v {{ color: #FFE066; font-weight: 900; font-size: 128px; line-height: 1; }}
 ''', f'''
 {bs}
-{lbl("l-amb", "AMBIL SAMPEL AIR KOLAM", 110, TT + 260, "font-size:38px")}
 {lbl("l-ttk", "TITIS REAGEN pH", 110, TT + 30, "font-size:44px")}
 {lbl("l-gnc", "GONCANG, TENGOK WARNA", 110, TT + 30, "font-size:44px")}
 {lbl("l-bnd", "BANDINGKAN DENGAN KAD WARNA", 110, TT + 30, "font-size:34px")}
     <div id="resph" class="res ab"><div class="k">BACAAN pH</div><div class="v">{PH_READ}</div></div>
 ''', f'''
 {js}
-    label("#l-amb", 0.35, {r(at("p3"))});
-    blurOut("#s1", {r(at("p3"))});
-    label("#l-ttk", {r(at("p3", 0.05))}, {r(at("p4"))});
+    blurOut("#t1", {r(at("p3", 1.4))});
+    label("#l-ttk", {r(at("p3", 1.4))}, {r(at("p4"))});
     label("#l-gnc", {r(at("p4", 0.05))}, {r(at("p5"))});
     label("#l-bnd", {r(at("p5", 0.1))}, {r(at("pf"))});
     tl.fromTo("#resph", {{ scale: 0, opacity: 0, rotation: -8 }}, {{ scale: 1, opacity: 1, rotation: -3, duration: 0.42, ease: "back.out(1.8)" }}, {r(at("pf", 0.7))});
@@ -272,11 +309,11 @@ files["ph"] = scene_file("ph", EXTRA_CSS + cs + f'''
     blurOut("#resph", {sd});
 ''', sd)
 
-# ---- 3 TEST 2: AMMONIA TEST
-sd = SCENES[2][2]; r = lambda t: rel("amm", t)
-cs, bs, js = section_card("s2", 2, "AMMONIA", 0.0)
+# ---- 4 TEST 2: AMMONIA TEST
+sd = SCENES[3][2]; r = lambda t: rel("amm", t)
+cs, bs, js = section_card("t2", 2, "AMMONIA", 0.0)
 files["amm"] = scene_file("amm", EXTRA_CSS + cs + f'''
-    #s2n {{ font-size: 124px; }}
+    #t2n {{ font-size: 124px; }}
     #resam {{ top: {TT + 10}px; }}
     #resam .k {{ color: #fff; font-weight: 800; font-size: 40px; letter-spacing: .06em; }}
     #resam .v {{ color: #FFE066; font-weight: 900; font-size: 104px; line-height: 1; white-space: nowrap; }}
@@ -291,8 +328,8 @@ files["amm"] = scene_file("amm", EXTRA_CSS + cs + f'''
     <div id="resam" class="res ab"><div class="k">BACAAN AMMONIA</div><div class="v">{AMM_READ} <span class="u">mg/L</span></div></div>
 ''', f'''
 {js}
-    label("#l-sam2", 0.35, {r(at("a2"))});
-    blurOut("#s2", {r(at("a2"))});
+    label("#l-sam2", 0.9, {r(at("a2"))});
+    blurOut("#t2", {r(at("a2"))});
     label("#l-r1", {r(at("a2", 0.05))}, {r(at("a3"))});
     label("#l-r2", {r(at("a3", 0.05))}, {r(at("a4"))});
     label("#l-gnc2", {r(at("a4", 0.05))}, {r(at("a5"))});
@@ -302,49 +339,27 @@ files["amm"] = scene_file("amm", EXTRA_CSS + cs + f'''
     blurOut("#resam", {sd});
 ''', sd)
 
-# ---- 4 OUTRO: recap card, pump tip, CTA
-sd = SCENES[3][2]; r = lambda t: rel("outro", t)
-BOOKMARK = '<svg viewBox="0 0 100 100" style="width:62px;height:62px;vertical-align:-12px;margin-right:12px"><path d="M24 10 H76 V92 L50 72 L24 92Z" fill="#FFE066" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round"/></svg>'
-c3, b3 = title2("ct", "SAVE VIDEO NI", "UNTUK RUJUKAN", TT + 30, 76, 68, "aq", rot=-3)
-files["outro"] = scene_file("outro", EXTRA_CSS + c3 + f'''
-    #recap {{ top: {TT}px; }}
-    #recap .h {{ color: {NEON}; font-weight: 900; font-size: 44px; letter-spacing: .08em; padding-bottom: 12px; }}
-    #ct1 svg {{ display: inline-block; }}
-    #fol {{ left: 0; top: {TT + 300}px; width: {W}px; text-align: center; }}
-    #fol span {{ display: inline-block; background: #fff; color: #0b0b0b; font-weight: 900; font-size: 36px; padding: 10px 24px; border-radius: 16px; line-height: 1.25; text-align: center;
-                 box-shadow: 0 8px 26px rgba(0,0,0,.35); white-space: nowrap; }}
-''', f'''
-    <div id="recap" class="card">
-      <div class="h">KEPUTUSAN UJIAN AIR</div>
-      <div id="rw1" class="row"><span>pH</span><b>{PH_READ}</b></div>
-      <div id="rw2" class="row"><span>AMMONIA</span><b>{AMM_READ} mg/L</b></div>
-    </div>
-{lbl("l-pam", "JANGAN LUPA PAM UDARA", 110, TT + 30, "font-size:46px")}
-{lbl("l-oks", "OKSIGEN CUKUP, IKAN AKTIF", 110, TT + 110, "font-size:38px")}
-{b3}
-    <div id="fol" class="ab"><span>FOLLOW UNTUK TIPS<br>KOLAM SETERUSNYA</span></div>
-''', f'''
-    tl.fromTo("#recap", {{ y: -70, opacity: 0, scale: 0.88 }}, {{ y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }}, 0.1);
-    tl.fromTo("#rw1", {{ x: -80, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, 0.45);
-    tl.fromTo("#rw2", {{ x: -80, opacity: 0 }}, {{ x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }}, 0.7);
-    blurOut("#recap", {r(at("o3"))});
-    label("#l-pam", {r(at("o3", 0.25))}, {r(at("o5"))});
-    label("#l-oks", {r(at("o3", 0.7))}, {r(at("o5"))});
-    wipeIn("#ct1", {r(at("o5", 0.1))}, 0.3);
-    wipeIn("#ct2", {r(at("o5", 0.35))}, 0.32);
-    tl.fromTo("#fol span", {{ scale: 0, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)" }}, {r(at("o5", 0.7))});
-{pop("#ct2", r(at("o5", 1.4)))}
-''', sd)
-
 # ---------------------------------------------------------------- audio tags
 MAN = json.load(open(f"{PROJ}/assets/sfx/manifest.json"))
 SFX.sort(key=lambda s: s[1])
 SFX_MAX = {"whoosh-cinematic": 1.3, "impact-bass-1": 1.6, "impact-bass-2": 1.6, "sparkle": 1.2, "chime": 1.6, "notification": 1.4}
 audio_tags = [f'      <audio id="sfx{i:02d}-{n}" class="clip" src="assets/sfx/{n}.mp3" data-start="{st}" '
-              f'data-duration="{min(MAN[n]["duration"], SFX_MAX.get(n, 9), q(TOTAL - st))}" data-volume="{vol}" data-track-index="{9 + i % 4}"></audio>'
+              f'data-duration="{min(MAN[n]["duration"], SFX_MAX.get(n, 9), q(TOTAL - st))}" data-volume="{vol}" data-track-index="{10 + i % 4}"></audio>'
               for i, (n, st, vol) in enumerate(SFX)]
+vo_tags = [f'      <audio id="vo-{i}" class="clip" src="assets/vo/{i}.wav" data-timeline-role="voiceover" data-start="{s}" '
+           f'data-duration="{d}" data-volume="1.0" data-track-index="7"></audio>' for i, s, d in VO]
+
+# music bed ducked under the VO: open up only in gaps >= 0.6 s
+LOUD, DUCK = 0.45, 0.13
+pts = [(0.0, DUCK)]
+for (i, s, d), nxt in zip(VO, VO[1:] + [(None, TOTAL + 1, 0)]):
+    g0, g1 = s + d, nxt[1]
+    if g1 - g0 >= 0.6:
+        pts += [(q(g0 + 0.05), DUCK), (q(g0 + 0.25), LOUD), (q(min(g1, TOTAL) - 0.25), LOUD), (q(min(g1, TOTAL) - 0.05), DUCK)]
+pts = [p for p in pts if p[0] <= TOTAL]
+auto = json.dumps({"version": 1, "lanes": [{"target": "volume", "points": [{"t": t_, "v": round(v, 3)} for t_, v in pts]}]})
 bgm_tag = (f'      <audio id="bgm" class="clip" src="assets/bgm.wav" data-timeline-role="music" data-start="0" '
-           f'data-duration="{TOTAL}" data-volume="0.5" data-fade-out="0.8" data-track-index="8"></audio>') if os.path.exists(f"{PROJ}/assets/bgm.wav") else ""
+           f'data-duration="{TOTAL}" data-volume="{LOUD}" data-fade-out="1.2" data-track-index="8" data-automation=\'{auto}\'></audio>')
 
 hosts = []
 for sid, st, du, kind in SCENES:
@@ -377,7 +392,9 @@ INDEX = f'''<!doctype html>
       <div id="flash"></div>
       <!-- OVERLAYS (graphics) -->
 {chr(10).join(hosts)}
-      <!-- MUSIC -->
+      <!-- VOICEOVER -->
+{chr(10).join(vo_tags)}
+      <!-- MUSIC (ducked under VO) -->
 {bgm_tag}
       <!-- SFX -->
 {chr(10).join(audio_tags)}
@@ -393,17 +410,25 @@ INDEX = f'''<!doctype html>
 '''
 
 os.makedirs(f"{PROJ}/compositions", exist_ok=True)
+for fn in os.listdir(f"{PROJ}/compositions"):
+    if fn.endswith(".html") and fn[:-5] not in files:
+        os.remove(f"{PROJ}/compositions/{fn}")
 open(f"{PROJ}/index.html", "w").write(INDEX)
 for k, v in files.items():
     open(f"{PROJ}/compositions/{k}.html", "w").write(v)
 
+VO_TXT = {l["id"]: l["text"] for l in json.load(open(f"{PROJ}/vo_script.json"))["lines"]}
 with open(f"{PROJ}/EDL.md", "w") as f:
-    f.write(f"# Edit decision list\n\nTotal: {TOTAL:.2f}s (source 63.25s, 1 clip, no speech)\n\n| # | Out | Source | Shot |\n|---|---|---|---|\n")
-    notes = {"h1": "Hook: ikan berebut makan", "h2": "Hook: titisan reagen pH (slow-mo 0.5x)", "p1": "TEST 1 pH: ambil sampel",
-             "p2": "Tabung berisi sampel", "p3": "Titis reagen pH", "p4": "Goncang, merah → kuning (2x)", "p5": "Banding kad pH",
+    f.write(f"# Edit decision list (versi VO)\n\nTotal: {TOTAL:.2f}s (source 63.25s, 1 clip, no speech; VO TTS)\n\n"
+            "| # | Out | Source | Shot |\n|---|---|---|---|\n")
+    notes = {"h1": "Hook: ikan berebut makan", "h2": "Hook: titisan reagen pH (slow-mo 0.5x)",
+             "g1": "Pagi: bagi ikan makan", "g2": "Ikan berebut", "g3": "Ikan berebut (reda)",
+             "s1": "Ambil sampel", "s2": "Tabung berisi sampel", "s3": "Ikan berenang tenang",
+             "p3": "TEST 1 pH: titis reagen", "p4": "Goncang, merah → kuning (2x)", "p5": "Banding kad pH",
              "pf": "Freeze + zoom kad, bulat 6.4", "a1": "TEST 2 Ammonia: pipet sampel", "a2": "Reagen 1", "a3": "Reagen 2",
-             "a4": "Goncang (2x)", "a5": "Banding kad ammonia", "af": "Freeze + zoom kad, bulat 0.1–0.2", "o1": "Ikan + rumusan keputusan",
-             "o2": "Ikan berenang", "o3": "Pam udara", "o4": "Setup kolam", "o5": "Ikan + CTA"}
+             "a4": "Goncang (2x)", "a5": "Banding kad ammonia", "af": "Freeze + zoom kad, bulat 0.1–0.2",
+             "o1": "Ikan makan (tiada teks)", "o2": "Ikan berenang (tiada teks)", "o3": "Pam udara (tiada teks)",
+             "o4": "Setup kolam (tiada teks)", "o5": "Ikan, penutup (tiada teks)"}
     srcdur = {"drop_slow.mp4": (11.95, 0.5), "ph_shake_2x.mp4": (14.05, 2), "amm_shake_2x.mp4": (34.0, 2),
               "ph_freeze.mp4": (20.6, 0), "amm_freeze.mp4": (39.2, 0)}
     for i, (sid, src, ms, os_, od, aud) in enumerate(timeline):
@@ -413,4 +438,9 @@ with open(f"{PROJ}/EDL.md", "w") as f:
         else:
             s_txt = f"{ms:.2f}–{ms + od:.2f}"
         f.write(f"| {i+1} | {os_:.2f}–{os_+od:.2f} | {s_txt} | {notes[sid]} |\n")
-print("TOTAL", TOTAL, "segs", len(timeline), "sfx", len(SFX))
+    f.write("\n## Voiceover\n\n| Out | Line |\n|---|---|\n")
+    for i, s, d in VO:
+        f.write(f"| {s:.2f}–{s + d:.2f} | {VO_TXT[i]} |\n")
+print("TOTAL", TOTAL, "segs", len(timeline), "sfx", len(SFX), "vo", len(VO))
+for i, s, d in VO:
+    print(f"  {i} {s:6.2f}-{s + d:6.2f}")

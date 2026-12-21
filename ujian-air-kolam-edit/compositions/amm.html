@@ -16,18 +16,13 @@
            text-shadow: 0 3px 10px rgba(0,0,0,.85), 0 0 22px rgba(57,213,255,.55); }
     .chip { position: absolute; background: #39D5FF; color: #00222b; font-weight: 900; font-size: 40px; letter-spacing: .08em;
              padding: 8px 22px 6px; border-radius: 14px; white-space: nowrap; box-shadow: 0 8px 26px rgba(0,0,0,.35); }
-    .card { position: absolute; left: 140px; width: 780px; border-radius: 34px; background: rgba(8,20,28,.72);
-             border: 4px solid #39D5FF; box-shadow: 0 18px 50px rgba(0,0,0,.4), 0 0 30px rgba(57,213,255,.35); padding: 26px 34px; }
-    .row { display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 800; font-size: 46px;
-            padding: 10px 0; border-top: 2px solid rgba(255,255,255,.15); }
-    .row b { color: #FFE066; font-weight: 900; font-size: 54px; }
     .res { position: absolute; left: 140px; width: 800px; text-align: center; border-radius: 30px; background: rgba(8,20,28,.78);
             border: 5px solid #FFE066; padding: 16px 20px 14px; box-shadow: 0 16px 44px rgba(0,0,0,.45), 0 0 28px rgba(255,224,102,.4); }
-    #s2 { left: 0; top: 290px; width: 1080px; text-align: center; }
-    #s2c { position: relative; display: inline-block; }
-    #s2n { font-size: 132px; white-space: nowrap; margin-top: 18px; text-transform: none; }
+    #t2 { left: 0; top: 290px; width: 1080px; text-align: center; }
+    #t2c { position: relative; display: inline-block; }
+    #t2n { font-size: 132px; white-space: nowrap; margin-top: 18px; text-transform: none; }
 
-    #s2n { font-size: 124px; }
+    #t2n { font-size: 124px; }
     #resam { top: 300px; }
     #resam .k { color: #fff; font-weight: 800; font-size: 40px; letter-spacing: .06em; }
     #resam .v { color: #FFE066; font-weight: 900; font-size: 104px; line-height: 1; white-space: nowrap; }
@@ -36,9 +31,9 @@
   </style>
   <div id="root" data-composition-id="amm" data-width="1080" data-height="1920" data-layout-allow-overlap>
 
-    <div id="s2" class="ab">
-      <div id="s2c" class="chip" style="position:relative">TEST 2</div>
-      <div id="s2n" class="big aq">AMMONIA</div>
+    <div id="t2" class="ab">
+      <div id="t2c" class="chip" style="position:relative">TEST 2</div>
+      <div id="t2n" class="big aq">AMMONIA</div>
     </div>
     <div id="l-sam2" class="lbl" data-txt="MASUKKAN SAMPEL AIR" style="left:110px;top:550px;font-size:38px">&nbsp;</div>
     <div id="l-r1" class="lbl" data-txt="TITIS REAGEN 1" style="left:110px;top:320px;font-size:44px">&nbsp;</div>
@@ -67,20 +62,20 @@
     const blurOut = (sel, t) => tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
 
 
-    tl.fromTo("#s2c", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.0);
-    tl.fromTo("#s2n", { scale: 2.4, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0.0667);
-    label("#l-sam2", 0.35, 1.5);
-    blurOut("#s2", 1.5);
-    label("#l-r1", 1.5333, 3.0);
-    label("#l-r2", 3.0667, 4.5);
-    label("#l-gnc2", 4.5333, 6.0);
-    label("#l-bnd2", 6.1, 7.5);
-    tl.fromTo("#resam", { scale: 0, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.42, ease: "back.out(1.8)" }, 8.2);
-    tl.to("#resam .v", { scale: 1.1, duration: 0.12, ease: "power2.out" }, 8.6667);
-    tl.to("#resam .v", { scale: 1, duration: 0.22, ease: "power2.out" }, 8.8);
-    blurOut("#resam", 10.0);
+    tl.fromTo("#t2c", { y: -60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)" }, 0.0);
+    tl.fromTo("#t2n", { scale: 2.4, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" }, 0.0667);
+    label("#l-sam2", 0.9, 2.5);
+    blurOut("#t2", 2.5);
+    label("#l-r1", 2.5667, 4.0);
+    label("#l-r2", 4.0333, 5.5);
+    label("#l-gnc2", 5.5667, 7.0);
+    label("#l-bnd2", 7.1, 8.5);
+    tl.fromTo("#resam", { scale: 0, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -3, duration: 0.42, ease: "back.out(1.8)" }, 9.2);
+    tl.to("#resam .v", { scale: 1.1, duration: 0.12, ease: "power2.out" }, 9.6333);
+    tl.to("#resam .v", { scale: 1, duration: 0.22, ease: "power2.out" }, 9.7667);
+    blurOut("#resam", 12.0);
 
-    tl.set({}, {}, 10.0);
+    tl.set({}, {}, 12.0);
     window.__timelines["amm"] = tl;
   </script>
 </template>
