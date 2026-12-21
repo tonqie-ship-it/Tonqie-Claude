@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Bufos 135</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      .cam, .pz { position: absolute; inset: 0; }
+      .cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #flash { position: absolute; inset: 0; background: #ffffff; opacity: 0; z-index: 40; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51.6"
+      data-width="1080" data-height="1920">
+      <!-- FOOTAGE: jump-cut edit of assets/footage.mp4 (7 clips joined) cut to the VO -->
+      <div id="cam-c01" class="cam" style="z-index:1;transform-origin:50% 50%"><div id="pz-c01" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c01" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="0.0" data-duration="1.1" data-media-start="0.3" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c02" class="cam" style="z-index:2;transform-origin:50% 50%"><div id="pz-c02" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c02" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="1.1" data-duration="1.1" data-media-start="6.2" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c03" class="cam" style="z-index:3;transform-origin:50% 50%"><div id="pz-c03" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c03" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="2.2" data-duration="1.1" data-media-start="12.3" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c04" class="cam" style="z-index:4;transform-origin:50% 50%"><div id="pz-c04" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c04" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="3.3" data-duration="2.1" data-media-start="14.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c05" class="cam" style="z-index:5;transform-origin:50% 50%"><div id="pz-c05" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c05" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="5.4" data-duration="2.9" data-media-start="74.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c06" class="cam" style="z-index:6;transform-origin:50% 45%"><div id="pz-c06" class="pz" style="transform-origin:50% 45%">
+        <video id="v-c06" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="8.3" data-duration="2.0" data-media-start="16.7" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c07" class="cam" style="z-index:7;transform-origin:50% 40%"><div id="pz-c07" class="pz" style="transform-origin:50% 40%">
+        <video id="v-c07" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="10.3" data-duration="1.3" data-media-start="19.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c08" class="cam" style="z-index:8;transform-origin:50% 50%"><div id="pz-c08" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c08" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="11.6" data-duration="3.0" data-media-start="37.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c09" class="cam" style="z-index:9;transform-origin:50% 55%"><div id="pz-c09" class="pz" style="transform-origin:50% 55%">
+        <video id="v-c09" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="14.6" data-duration="2.5" data-media-start="46.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c10" class="cam" style="z-index:10;transform-origin:50% 50%"><div id="pz-c10" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c10" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="17.1" data-duration="3.2" data-media-start="56.5" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c11" class="cam" style="z-index:11;transform-origin:50% 50%"><div id="pz-c11" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c11" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="20.3" data-duration="1.0" data-media-start="100.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c12" class="cam" style="z-index:12;transform-origin:50% 50%"><div id="pz-c12" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c12" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="21.3" data-duration="1.0" data-media-start="138.5" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c13" class="cam" style="z-index:13;transform-origin:50% 50%"><div id="pz-c13" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c13" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="22.3" data-duration="1.0" data-media-start="142.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c14" class="cam" style="z-index:14;transform-origin:50% 50%"><div id="pz-c14" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c14" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="23.3" data-duration="2.5" data-media-start="112.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c15" class="cam" style="z-index:15;transform-origin:50% 50%"><div id="pz-c15" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c15" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="25.8" data-duration="3.6" data-media-start="189.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c16" class="cam" style="z-index:16;transform-origin:50% 50%"><div id="pz-c16" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c16" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="29.4" data-duration="4.1" data-media-start="84.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c17" class="cam" style="z-index:17;transform-origin:60% 60%"><div id="pz-c17" class="pz" style="transform-origin:60% 60%">
+        <video id="v-c17" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="33.5" data-duration="2.1" data-media-start="24.3" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c18" class="cam" style="z-index:18;transform-origin:50% 50%"><div id="pz-c18" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c18" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="35.6" data-duration="1.4" data-media-start="216.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c19" class="cam" style="z-index:19;transform-origin:50% 50%"><div id="pz-c19" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c19" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="37.0" data-duration="2.2" data-media-start="128.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c20" class="cam" style="z-index:20;transform-origin:50% 50%"><div id="pz-c20" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c20" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="39.2" data-duration="2.9" data-media-start="106.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c21" class="cam" style="z-index:21;transform-origin:50% 50%"><div id="pz-c21" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c21" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="42.1" data-duration="2.5" data-media-start="200.0" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c22" class="cam" style="z-index:22;transform-origin:50% 50%"><div id="pz-c22" class="pz" style="transform-origin:50% 50%">
+        <video id="v-c22" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="44.6" data-duration="2.3" data-media-start="22.5" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="cam-c23" class="cam" style="z-index:23;transform-origin:50% 45%"><div id="pz-c23" class="pz" style="transform-origin:50% 45%">
+        <video id="v-c23" class="clip src" src="assets/footage.mp4" playsinline data-has-audio="true" data-volume="0.22"
+          data-fade-in="0.04" data-fade-out="0.06" data-start="46.9" data-duration="4.7" data-media-start="16.6" data-track-index="0"
+          data-color-grading='{"preset": "skin-soft", "intensity": 0.25, "adjust": {"exposure": 0.02, "contrast": 0.14, "highlights": -0.18, "shadows": 0.08, "whites": 0.0, "blacks": -0.06, "temperature": 0.01, "tint": 0.0, "vibrance": 0.16, "saturation": 0.02}, "details": {"vignette": 0.18}}'></video>
+      </div></div>
+      <div id="flash"></div>
+      <!-- OVERLAYS + CAPTIONS -->
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0.0" data-duration="8.3" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="produk" data-composition-id="produk" data-composition-src="compositions/produk.html"
+        data-start="8.3" data-duration="8.8" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="rumpai" data-composition-id="rumpai" data-composition-src="compositions/rumpai.html"
+        data-start="17.1" data-duration="16.4" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="label" data-composition-id="label" data-composition-src="compositions/label.html"
+        data-start="33.5" data-duration="8.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html"
+        data-start="42.1" data-duration="9.5" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index:50"></div>
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="51.6" data-track-index="2" data-track-kind="captions"
+        data-width="1080" data-height="1920" style="z-index:60"></div>
+      <!-- VOICEOVER -->
+      <audio id="vo" class="clip" src="assets/vo/vo.wav" data-timeline-role="voiceover" data-start="0" data-duration="50.7667" data-volume="1.0" data-track-index="7"></audio>
+      <!-- MUSIC (ducked under VO) -->
+      <audio id="bgm" class="clip" src="assets/bgm.wav" data-timeline-role="music" data-start="0" data-duration="51.6" data-volume="0.42" data-fade-out="1.0" data-track-index="8" data-automation='{"version": 1, "lanes": [{"target": "volume", "points": [{"t": 0.0, "v": 0.13}, {"t": 4.9667, "v": 0.13}, {"t": 5.0667, "v": 0.315}, {"t": 5.3, "v": 0.315}, {"t": 5.4, "v": 0.13}, {"t": 7.9, "v": 0.13}, {"t": 8.0, "v": 0.315}, {"t": 8.2333, "v": 0.315}, {"t": 8.3333, "v": 0.13}, {"t": 25.4333, "v": 0.13}, {"t": 25.5333, "v": 0.315}, {"t": 25.7333, "v": 0.315}, {"t": 25.8333, "v": 0.13}, {"t": 35.4333, "v": 0.13}, {"t": 35.5333, "v": 0.315}, {"t": 35.7667, "v": 0.315}, {"t": 35.8667, "v": 0.13}, {"t": 44.6, "v": 0.13}, {"t": 44.7, "v": 0.315}, {"t": 44.8667, "v": 0.315}, {"t": 44.9667, "v": 0.13}, {"t": 50.7667, "v": 0.13}, {"t": 51.0, "v": 0.42}]}]}'></audio>
+      <!-- SFX -->
+      <audio id="sfx00-impact-bass-1" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="0.0" data-duration="1.6" data-volume="0.45" data-track-index="10"></audio>
+      <audio id="sfx01-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="1.0333" data-duration="0.57" data-volume="0.2" data-track-index="11"></audio>
+      <audio id="sfx02-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.1333" data-duration="0.57" data-volume="0.2" data-track-index="12"></audio>
+      <audio id="sfx03-riser" class="clip" src="assets/sfx/riser.mp3" data-start="7.1" data-duration="1.4" data-volume="0.14" data-track-index="13"></audio>
+      <audio id="sfx04-whoosh-cinematic" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="8.0667" data-duration="1.3" data-volume="0.25" data-track-index="10"></audio>
+      <audio id="sfx05-impact-bass-2" class="clip" src="assets/sfx/impact-bass-2.mp3" data-start="8.3" data-duration="1.6" data-volume="0.3" data-track-index="11"></audio>
+      <audio id="sfx06-key-press" class="clip" src="assets/sfx/key-press.mp3" data-start="12.0" data-duration="0.4" data-volume="0.3" data-track-index="12"></audio>
+      <audio id="sfx07-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="17.0" data-duration="0.57" data-volume="0.18" data-track-index="13"></audio>
+      <audio id="sfx08-pop" class="clip" src="assets/sfx/pop.mp3" data-start="20.7667" data-duration="0.72" data-volume="0.24" data-track-index="10"></audio>
+      <audio id="sfx09-pop" class="clip" src="assets/sfx/pop.mp3" data-start="21.7333" data-duration="0.72" data-volume="0.24" data-track-index="11"></audio>
+      <audio id="sfx10-pop" class="clip" src="assets/sfx/pop.mp3" data-start="22.7667" data-duration="0.72" data-volume="0.24" data-track-index="12"></audio>
+      <audio id="sfx11-pop" class="clip" src="assets/sfx/pop.mp3" data-start="24.5667" data-duration="0.72" data-volume="0.24" data-track-index="13"></audio>
+      <audio id="sfx12-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="25.7" data-duration="0.57" data-volume="0.18" data-track-index="10"></audio>
+      <audio id="sfx13-pop" class="clip" src="assets/sfx/pop.mp3" data-start="30.3333" data-duration="0.72" data-volume="0.22" data-track-index="11"></audio>
+      <audio id="sfx14-pop" class="clip" src="assets/sfx/pop.mp3" data-start="30.9" data-duration="0.72" data-volume="0.22" data-track-index="12"></audio>
+      <audio id="sfx15-pop" class="clip" src="assets/sfx/pop.mp3" data-start="31.9333" data-duration="0.72" data-volume="0.22" data-track-index="13"></audio>
+      <audio id="sfx16-click" class="clip" src="assets/sfx/click.mp3" data-start="33.6" data-duration="0.37" data-volume="0.3" data-track-index="10"></audio>
+      <audio id="sfx17-whoosh-short" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="42.0" data-duration="0.57" data-volume="0.18" data-track-index="11"></audio>
+      <audio id="sfx18-notification" class="clip" src="assets/sfx/notification.mp3" data-start="47.0667" data-duration="1.4" data-volume="0.26" data-track-index="12"></audio>
+      <audio id="sfx19-pop" class="clip" src="assets/sfx/pop.mp3" data-start="50.0667" data-duration="0.72" data-volume="0.24" data-track-index="13"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam-c01", { scale: 1.35 }, { scale: 1.1, duration: 0.7, ease: "expo.out", immediateRender: false }, 0.0);
+      tl.fromTo("#cam-c02", { scale: 1.2 }, { scale: 1.05, duration: 0.7, ease: "expo.out", immediateRender: false }, 1.1);
+      tl.fromTo("#cam-c03", { scale: 1.25 }, { scale: 1.08, duration: 0.7, ease: "expo.out", immediateRender: false }, 2.2);
+      tl.fromTo("#cam-c04", { scale: 1.0 }, { scale: 1.12, duration: 2.1, ease: "none", immediateRender: false }, 3.3);
+      tl.fromTo("#cam-c05", { scale: 1.0 }, { scale: 1.1, duration: 2.9, ease: "none", immediateRender: false }, 5.4);
+      tl.fromTo("#cam-c06", { scale: 1.25 }, { scale: 1.0, duration: 0.7, ease: "expo.out", immediateRender: false }, 8.3);
+      tl.fromTo("#pz-c06", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power3.out", immediateRender: false }, 9.5333);
+      tl.fromTo("#cam-c07", { scale: 1.15 }, { scale: 1.3, duration: 1.3, ease: "none", immediateRender: false }, 10.3);
+      tl.fromTo("#cam-c08", { scale: 1.0 }, { scale: 1.12, duration: 3.0, ease: "none", immediateRender: false }, 11.6);
+      tl.fromTo("#cam-c09", { scale: 1.1 }, { scale: 1.0, duration: 2.5, ease: "power2.out", immediateRender: false }, 14.6);
+      tl.fromTo("#pz-c09", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power3.out", immediateRender: false }, 14.6667);
+      tl.fromTo("#cam-c10", { scale: 1.0 }, { scale: 1.1, duration: 3.2, ease: "none", immediateRender: false }, 17.1);
+      tl.fromTo("#cam-c11", { scale: 1.12 }, { scale: 1.0, duration: 1.0, ease: "none", immediateRender: false }, 20.3);
+      tl.fromTo("#cam-c12", { scale: 1.0 }, { scale: 1.12, duration: 1.0, ease: "none", immediateRender: false }, 21.3);
+      tl.fromTo("#cam-c13", { scale: 1.12 }, { scale: 1.0, duration: 1.0, ease: "none", immediateRender: false }, 22.3);
+      tl.fromTo("#cam-c14", { scale: 1.0 }, { scale: 1.1, duration: 2.5, ease: "none", immediateRender: false }, 23.3);
+      tl.fromTo("#cam-c15", { scale: 1.0 }, { scale: 1.12, duration: 3.6, ease: "none", immediateRender: false }, 25.8);
+      tl.fromTo("#cam-c16", { scale: 1.1 }, { scale: 1.0, duration: 4.1, ease: "none", immediateRender: false }, 29.4);
+      tl.fromTo("#cam-c17", { scale: 1.0 }, { scale: 1.1, duration: 2.1, ease: "none", immediateRender: false }, 33.5);
+      tl.fromTo("#cam-c18", { scale: 1.12 }, { scale: 1.0, duration: 1.4, ease: "none", immediateRender: false }, 35.6);
+      tl.fromTo("#cam-c19", { scale: 1.0 }, { scale: 1.1, duration: 2.2, ease: "none", immediateRender: false }, 37.0);
+      tl.fromTo("#cam-c20", { scale: 1.0 }, { scale: 1.1, duration: 2.9, ease: "none", immediateRender: false }, 39.2);
+      tl.fromTo("#cam-c21", { scale: 1.1 }, { scale: 1.0, duration: 2.5, ease: "none", immediateRender: false }, 42.1);
+      tl.fromTo("#pz-c21", { scale: 1 }, { scale: 1.12, duration: 0.18, ease: "power3.out", immediateRender: false }, 42.9667);
+      tl.fromTo("#cam-c22", { scale: 1.0 }, { scale: 1.08, duration: 2.3, ease: "none", immediateRender: false }, 44.6);
+      tl.fromTo("#cam-c23", { scale: 1.0 }, { scale: 1.08, duration: 4.7, ease: "none", immediateRender: false }, 46.9);
+      tl.to("#cam-c01 .pz", { keyframes: [{ x: 16, y: -10 }, { x: -13, y: 8 }, { x: 8, y: 11 }, { x: -6, y: -6 }, { x: 3, y: 2 }, { x: 0, y: 0 }], duration: 0.4, ease: "none" }, 0.0);
+      tl.to("#cam-c02 .pz", { keyframes: [{ x: 9, y: -5 }, { x: -7, y: 4 }, { x: 4, y: 6 }, { x: -4, y: -4 }, { x: 2, y: 1 }, { x: 0, y: 0 }], duration: 0.25, ease: "none" }, 1.1);
+      tl.to("#cam-c03 .pz", { keyframes: [{ x: 9, y: -5 }, { x: -7, y: 4 }, { x: 4, y: 6 }, { x: -4, y: -4 }, { x: 2, y: 1 }, { x: 0, y: 0 }], duration: 0.25, ease: "none" }, 2.2);
+      tl.to("#pz-c05", { x: -260, scale: 1.3, filter: "blur(18px)", duration: 0.12, ease: "power2.in" }, 8.1667);
+      tl.fromTo("#pz-c06", { x: 240, scale: 1.5, filter: "blur(22px)" }, { x: 0, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out", immediateRender: false }, 8.3);
+      tl.fromTo("#flash", { opacity: 0.8 }, { opacity: 0, duration: 0.35, ease: "power2.out", immediateRender: false }, 8.3);
+      tl.to("#pz-c09", { x: -260, scale: 1.3, filter: "blur(18px)", duration: 0.12, ease: "power2.in" }, 16.9667);
+      tl.fromTo("#pz-c10", { x: 240, scale: 1.5, filter: "blur(22px)" }, { x: 0, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out", immediateRender: false }, 17.1);
+      tl.to("#pz-c14", { x: -260, scale: 1.3, filter: "blur(18px)", duration: 0.12, ease: "power2.in" }, 25.6667);
+      tl.fromTo("#pz-c15", { x: 240, scale: 1.5, filter: "blur(22px)" }, { x: 0, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out", immediateRender: false }, 25.8);
+      tl.to("#pz-c16", { x: -260, scale: 1.3, filter: "blur(18px)", duration: 0.12, ease: "power2.in" }, 33.3667);
+      tl.fromTo("#pz-c17", { x: 240, scale: 1.5, filter: "blur(22px)" }, { x: 0, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out", immediateRender: false }, 33.5);
+      tl.to("#pz-c20", { x: -260, scale: 1.3, filter: "blur(18px)", duration: 0.12, ease: "power2.in" }, 41.9667);
+      tl.fromTo("#pz-c21", { x: 240, scale: 1.5, filter: "blur(22px)" }, { x: 0, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power3.out", immediateRender: false }, 42.1);
+      tl.fromTo("#flash", { opacity: 0.6 }, { opacity: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, 46.9);
+      tl.set({}, {}, 51.6);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
