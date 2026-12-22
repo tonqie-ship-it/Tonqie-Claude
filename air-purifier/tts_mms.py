@@ -1,4 +1,4 @@
-# Malay TTS for the temporary voiceover (facebook/mms-tts-zlm via transformers). Usage: python3 -I tts_mms.py _vo/vo-tts.json <outdir> 1.12
+# Malay TTS for the temporary voiceover (facebook/mms-tts-zlm via transformers). Usage: python3 -I tts_mms.py _vo/tts/vo-tts.json _vo/tts 1.12
 import sys, json, torch, numpy as np, soundfile as sf
 from transformers import VitsModel, AutoTokenizer
 # usage: tts_mms.py lines.json outdir  (lines.json: {"name": "text", ...})

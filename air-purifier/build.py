@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Air purifier (tall white tower, 360 filter, touch panel, phone app): one TikTok edit over a minute, aesthetic style,
-with a voiceover. The footage has no voice, so the VO is a Malay TTS guide track (_vo/<seg>.wav, made by tts_mms.py
-from _vo/vo-tts.json); swap in the creator's own recording line by line with the same file names.
+with a voiceover. The footage has no voice: the VO is the creator's ElevenLabs read of SKRIP-VO.md
+(_vo/elevenlabs-full.mp3), split at its pauses into one line per segment (_vo/<seg>.wav). The earlier Malay TTS
+guide lines (tts_mms.py) are kept in _vo/tts/.
 
 Usage: python3 build.py [video ...]      (no args = all)
 Needs: _footage/<seg>_<j>.mp4 (cut by cut.py from cuts.json; raw v.mp4), _vo/*.wav and _music/music_air.wav.
@@ -33,8 +34,8 @@ HOOK_END = {"air-1-bulu-kucing": ("hook", 0, None)}
 # VO line per segment: (offset after the segment starts); a line never starts before the previous one ends + GAP
 VO = {"hook": 0.12, "reveal": 0.3, "buka": 0.25, "filter": 0.25, "dalam": 0.3, "pasang": 0.5, "panel": 0.6,
       "sentuh": 0.3, "tarik": 0.3, "sisi": 0.3, "grill": 0.3, "app1": 0.25, "app2": 0.2, "cta": 0.3}
-GAP = 0.25
-VO_TEMPO = 1.05  # the TTS guide reads a touch slow; set 1.0 for a real recording
+GAP = 0.2
+VO_TEMPO = 1.0  # 1.05 for the TTS guide in _vo/tts/ (it reads a touch slow)
 PILLS = {
     "reveal": [(0, 3.1, "air purifier untuk <b>ruang tamu</b>", 1650)],
     "buka":   [(0, 10.5, "bawah <b>pusing & buka</b>", LAND)],
@@ -42,12 +43,12 @@ PILLS = {
     "dalam":  [(0, 20.0, "dalam <b>senang lap</b>", LAND)],
     "pasang": [(0, 29.0, "masuk balik · <b>siap</b>", LAND)],
     "panel":  [(0, 36.5, "panel <b>sentuh</b> di atas", LAND)],
-    "sentuh": [(0, 43.0, "kipas · <b>auto</b> · <b>mod tidur</b>", TOP), (0, 47.0, "cincin lampu = <b>kualiti udara</b>", TOP)],
+    "sentuh": [(0, 43.0, "kipas · <b>auto</b> · <b>mod tidur</b>", TOP), (0, 47.0, "lampu tunjuk <b>kualiti udara</b>", TOP)],
     "tarik":  [(0, 52.5, "tinggi · sesuai <b>ruang besar</b>", TOP)],
     "sisi":   [(0, 62.0, "ada <b>tempat pegang</b>", TOP, 64.0)],
     "grill":  [(0, 70.3, "udara masuk <b>keliling bawah</b>", TOP)],
     "app1":   [(0, 75.5, "kawal guna <b>app telefon</b>", LOW)],
-    "app2":   [(0, 84.3, "<b>PM2.5</b> · hayat filter · <b>tutup lampu</b>", LOW)],
+    "app2":   [(0, 84.3, "<b>kualiti udara</b> · hayat filter · <b>tutup lampu</b>", LOW)],
     "cta":    [(0, 56.2, "nak udara <b>lebih bersih?</b>", 200), (1, 72.1, "<b>tengok harga</b> sekarang", 200)],
 }
 CLOSE = set(CUTS)  # every shot is a product shot: zoom from the centre
@@ -141,8 +142,7 @@ def build(name):
         ins += ["-i", f"{M}/_vo/{seg}.wav"]
         fc.append(f"[{k}:a]aresample=48000,pan=mono|c0=c0,atempo={VO_TEMPO},adelay={int(st * 1000)}:all=1[a{k}]")
     fc.append("".join(f"[a{k}]" for k in range(len(vo_at))) + f"amix=inputs={len(vo_at)}:normalize=0,"
-              "highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=220:t=q:w=1:g=1.5,"
-              "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,"
+              "highpass=f=75,acompressor=threshold=-22dB:ratio=2.5:attack=5:release=90,"
               f"apad,atrim=0:{total},loudnorm=I=-14:TP=-1.5,aresample=48000[o]")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[o]", "-ac", "2",
                     f"{P}/assets/vo/vo.wav"], check=True)
