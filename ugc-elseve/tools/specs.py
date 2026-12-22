@@ -439,6 +439,15 @@ def bright_room(spec, acc, acc_dark, rgb):
     return spec
 
 
+def tuala_look(spec):
+    """The towel edit's look: reference blue neon kept, yellow accent words with a dark glow, outlined captions."""
+    for g in spec["gfx"]:
+        if "html" in g:
+            g["html"] = g["html"].replace("<b>", '<b style="color:#FFD43B; text-shadow: 0 0 10px rgba(0,0,0,.6), 0 0 26px rgba(255,190,0,.55)">')
+    spec["caption_css"] = CAPTION_CSS.replace("letter-spacing: .03em;", "letter-spacing: .03em; -webkit-text-stroke: 2px #000; paint-order: stroke fill;")
+    return spec
+
+
 # ======================================================================= KARPET V1 — makeover angle
 KV1 = dict(COMMON)
 KV1.update({
@@ -492,7 +501,7 @@ KV1["sfx"] = [
     *ticks(("beat", "b08-cta", 0.0), 5), whoosh(("b08-cta", "paling", 1, -0.05), 2),
     {"file": "impact", "at": ("b08-cta", "sekarang", 1, -0.03), "dur": 0.9, "vol": 0.38, "track": 7}, whoosh(("b08-cta", "tengok", 1, -0.05), 0),
 ]
-bright_room(KV1, "#FF4F8B", "#F2266E", "255,79,139")
+tuala_look(KV1)
 
 # ======================================================================= KARPET V2 — anti-slip angle
 KV2 = dict(COMMON)
@@ -549,6 +558,6 @@ KV2["sfx"] = [
     {"file": "impact", "at": ("beat", "b08-cta", 0.0), "dur": 0.9, "vol": 0.38, "track": 6}, {"file": "pop-a", "at": ("b08-cta", "pergi", 1, -0.05), "dur": 0.12, "vol": 0.45},
     whoosh(("beat", "b09-end", 0.0), 1),
 ]
-bright_room(KV2, "#FF8A1F", "#FF7A00", "255,138,31")
+tuala_look(KV2)
 
 SPECS = {"deal": DEAL, "pain": PAIN, "tuala": TUALA, "rak": RAK, "karpet-v1": KV1, "karpet-v2": KV2}
