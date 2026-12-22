@@ -23,7 +23,7 @@ VIDEOS = {
                           "tarik", "sisi", "grill", "app1", "app2", "cta"],
 }
 TOP = 250       # portrait shots: above the product
-LAND = 470      # landscape shots (buka..panel): in the blurred band above the picture
+LAND = 250      # former landscape shots (buka..panel), now cropped to full frame
 LOW = 1560      # phone-app shots: below the screen
 
 # hook: (caps, script, top, punch(seg, piece, src))
