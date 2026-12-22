@@ -1,0 +1,1045 @@
+{
+ "beats": [
+  {
+   "id": "b01-hook",
+   "src": "assets/b01-hook.mp4",
+   "duration": 7.2,
+   "cuts": [],
+   "words": [
+    {
+     "text": "Korang",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "text": "pernah",
+     "start": 0.4,
+     "end": 0.52
+    },
+    {
+     "text": "tak",
+     "start": 0.52,
+     "end": 0.84
+    },
+    {
+     "text": "beli",
+     "start": 0.84,
+     "end": 1.7
+    },
+    {
+     "text": "karpet",
+     "start": 1.7,
+     "end": 2.16
+    },
+    {
+     "text": "kan",
+     "start": 2.16,
+     "end": 2.28
+    },
+    {
+     "text": "sebab",
+     "start": 2.28,
+     "end": 2.62
+    },
+    {
+     "text": "tengok",
+     "start": 2.62,
+     "end": 2.96
+    },
+    {
+     "text": "cantik",
+     "start": 2.96,
+     "end": 3.54
+    },
+    {
+     "text": "tapi",
+     "start": 3.54,
+     "end": 3.7
+    },
+    {
+     "text": "bila",
+     "start": 3.7,
+     "end": 4.2
+    },
+    {
+     "text": "bentang",
+     "start": 4.2,
+     "end": 4.64
+    },
+    {
+     "text": "dekat",
+     "start": 4.64,
+     "end": 4.82
+    },
+    {
+     "text": "rumah",
+     "start": 4.82,
+     "end": 5.1
+    },
+    {
+     "text": "karpet",
+     "start": 5.1,
+     "end": 6.22
+    },
+    {
+     "text": "bergerak-gerak",
+     "start": 6.22,
+     "end": 7.04
+    }
+   ],
+   "removed": 0.05
+  },
+  {
+   "id": "b02-belakang",
+   "src": "assets/b02-belakang.mp4",
+   "duration": 11.8,
+   "cuts": [
+    4.878,
+    6.511
+   ],
+   "words": [
+    {
+     "text": "Haa",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "text": "sebab",
+     "start": 0.14,
+     "end": 0.44
+    },
+    {
+     "text": "tu",
+     "start": 0.44,
+     "end": 0.58
+    },
+    {
+     "text": "kan",
+     "start": 0.58,
+     "end": 0.76
+    },
+    {
+     "text": "benda",
+     "start": 0.76,
+     "end": 1.16
+    },
+    {
+     "text": "macam",
+     "start": 1.16,
+     "end": 1.38
+    },
+    {
+     "text": "ni",
+     "start": 1.38,
+     "end": 1.66
+    },
+    {
+     "text": "korang",
+     "start": 1.66,
+     "end": 2.08
+    },
+    {
+     "text": "perlu",
+     "start": 2.08,
+     "end": 2.22
+    },
+    {
+     "text": "ambil",
+     "start": 2.22,
+     "end": 2.6
+    },
+    {
+     "text": "perhatian",
+     "start": 2.6,
+     "end": 3.14
+    },
+    {
+     "text": "juga",
+     "start": 3.14,
+     "end": 3.3
+    },
+    {
+     "text": "sebelum",
+     "start": 3.3,
+     "end": 4.06
+    },
+    {
+     "text": "beli",
+     "start": 4.06,
+     "end": 4.28
+    },
+    {
+     "text": "karpet",
+     "start": 4.28,
+     "end": 4.72
+    },
+    {
+     "text": "Sebab",
+     "start": 4.72,
+     "end": 5.22
+    },
+    {
+     "text": "bila",
+     "start": 5.22,
+     "end": 5.4
+    },
+    {
+     "text": "kita",
+     "start": 5.4,
+     "end": 5.54
+    },
+    {
+     "text": "pilih",
+     "start": 5.54,
+     "end": 5.86
+    },
+    {
+     "text": "karpet",
+     "start": 5.86,
+     "end": 6.22
+    },
+    {
+     "text": "kan",
+     "start": 6.22,
+     "end": 6.34
+    },
+    {
+     "text": "jangan",
+     "start": 6.34,
+     "end": 6.72
+    },
+    {
+     "text": "tengok",
+     "start": 6.72,
+     "end": 7.5
+    },
+    {
+     "text": "bahagian",
+     "start": 7.5,
+     "end": 7.9
+    },
+    {
+     "text": "atas",
+     "start": 7.9,
+     "end": 8.34
+    },
+    {
+     "text": "sahaja",
+     "start": 8.34,
+     "end": 8.64
+    },
+    {
+     "text": "Korang",
+     "start": 8.64,
+     "end": 9.16
+    },
+    {
+     "text": "kena",
+     "start": 9.16,
+     "end": 9.34
+    },
+    {
+     "text": "tengok",
+     "start": 9.34,
+     "end": 9.74
+    },
+    {
+     "text": "juga",
+     "start": 9.74,
+     "end": 9.92
+    },
+    {
+     "text": "bahagian",
+     "start": 9.92,
+     "end": 10.7
+    },
+    {
+     "text": "belakang",
+     "start": 10.7,
+     "end": 11.26
+    },
+    {
+     "text": "karpet",
+     "start": 11.26,
+     "end": 11.7
+    }
+   ],
+   "removed": 0.65
+  },
+  {
+   "id": "b03a-silikon",
+   "src": "assets/b03a-silikon.mp4",
+   "duration": 7.4,
+   "cuts": [
+    1.815,
+    5.159
+   ],
+   "words": [
+    {
+     "text": "Okey,",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "text": "kalau",
+     "start": 0.26,
+     "end": 0.44
+    },
+    {
+     "text": "korang",
+     "start": 0.44,
+     "end": 0.7
+    },
+    {
+     "text": "tengok,",
+     "start": 0.7,
+     "end": 1.14
+    },
+    {
+     "text": "karpet",
+     "start": 1.14,
+     "end": 1.76
+    },
+    {
+     "text": "Kashmiri",
+     "start": 1.76,
+     "end": 2.38
+    },
+    {
+     "text": "ni",
+     "start": 2.38,
+     "end": 2.52
+    },
+    {
+     "text": "kan,",
+     "start": 2.52,
+     "end": 2.7
+    },
+    {
+     "text": "belakang",
+     "start": 2.82,
+     "end": 3.56
+    },
+    {
+     "text": "dia,",
+     "start": 3.56,
+     "end": 3.72
+    },
+    {
+     "text": "dia",
+     "start": 3.78,
+     "end": 3.94
+    },
+    {
+     "text": "jenis",
+     "start": 3.94,
+     "end": 4.26
+    },
+    {
+     "text": "silikon",
+     "start": 4.26,
+     "end": 4.9
+    },
+    {
+     "text": "tau",
+     "start": 4.9,
+     "end": 5.04
+    },
+    {
+     "text": "nampak",
+     "start": 5.04,
+     "end": 5.56
+    },
+    {
+     "text": "tak",
+     "start": 5.56,
+     "end": 5.6
+    },
+    {
+     "text": "ada",
+     "start": 5.6,
+     "end": 5.78
+    },
+    {
+     "text": "bintik-bintik",
+     "start": 5.78,
+     "end": 6.54
+    },
+    {
+     "text": "macam",
+     "start": 6.54,
+     "end": 6.74
+    },
+    {
+     "text": "ni",
+     "start": 6.74,
+     "end": 7.02
+    }
+   ],
+   "removed": 0.85
+  },
+  {
+   "id": "b03b-antislip",
+   "src": "assets/b03b-antislip.mp4",
+   "duration": 8.4,
+   "cuts": [
+    2.519,
+    2.955,
+    4.743,
+    7.244
+   ],
+   "words": [
+    {
+     "text": "So",
+     "start": 0.0,
+     "end": 0.1
+    },
+    {
+     "text": "yang",
+     "start": 0.1,
+     "end": 0.22
+    },
+    {
+     "text": "ni",
+     "start": 0.22,
+     "end": 0.38
+    },
+    {
+     "text": "kan",
+     "start": 0.38,
+     "end": 0.5
+    },
+    {
+     "text": "dia",
+     "start": 0.5,
+     "end": 0.66
+    },
+    {
+     "text": "anti-slip,",
+     "start": 0.66,
+     "end": 1.48
+    },
+    {
+     "text": "so",
+     "start": 1.48,
+     "end": 1.66
+    },
+    {
+     "text": "bila",
+     "start": 1.66,
+     "end": 1.92
+    },
+    {
+     "text": "kita",
+     "start": 1.92,
+     "end": 2.16
+    },
+    {
+     "text": "letak",
+     "start": 2.16,
+     "end": 3.74
+    },
+    {
+     "text": "dekat",
+     "start": 3.74,
+     "end": 4.08
+    },
+    {
+     "text": "atas",
+     "start": 4.08,
+     "end": 4.62
+    },
+    {
+     "text": "lantai",
+     "start": 4.62,
+     "end": 5.38
+    },
+    {
+     "text": "ataupun",
+     "start": 5.38,
+     "end": 5.68
+    },
+    {
+     "text": "simen",
+     "start": 5.68,
+     "end": 6.04
+    },
+    {
+     "text": "dekat",
+     "start": 6.04,
+     "end": 6.24
+    },
+    {
+     "text": "rumah",
+     "start": 6.24,
+     "end": 6.38
+    },
+    {
+     "text": "kita",
+     "start": 6.38,
+     "end": 6.62
+    },
+    {
+     "text": "korang,",
+     "start": 6.62,
+     "end": 7.04
+    },
+    {
+     "text": "dia",
+     "start": 7.04,
+     "end": 7.34
+    },
+    {
+     "text": "grip",
+     "start": 7.34,
+     "end": 7.62
+    },
+    {
+     "text": "elok",
+     "start": 7.62,
+     "end": 8.02
+    },
+    {
+     "text": "tau",
+     "start": 8.02,
+     "end": 8.14
+    }
+   ],
+   "removed": 0.63
+  },
+  {
+   "id": "b04-berlari",
+   "src": "assets/b04-berlari.mp4",
+   "duration": 6.0,
+   "cuts": [
+    0.868,
+    2.772,
+    3.609
+   ],
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 0.0,
+     "end": 0.18
+    },
+    {
+     "text": "kata",
+     "start": 0.18,
+     "end": 0.64
+    },
+    {
+     "text": "ada",
+     "start": 0.64,
+     "end": 1.0
+    },
+    {
+     "text": "anak-anak",
+     "start": 1.0,
+     "end": 1.52
+    },
+    {
+     "text": "berlari",
+     "start": 1.52,
+     "end": 2.04
+    },
+    {
+     "text": "pun",
+     "start": 2.04,
+     "end": 2.16
+    },
+    {
+     "text": "kan,",
+     "start": 2.16,
+     "end": 2.4
+    },
+    {
+     "text": "nampak",
+     "start": 2.52,
+     "end": 3.12
+    },
+    {
+     "text": "tak",
+     "start": 3.12,
+     "end": 3.2
+    },
+    {
+     "text": "korang",
+     "start": 3.2,
+     "end": 3.54
+    },
+    {
+     "text": "Dia",
+     "start": 3.56,
+     "end": 3.86
+    },
+    {
+     "text": "tak",
+     "start": 3.86,
+     "end": 4.02
+    },
+    {
+     "text": "akan",
+     "start": 4.02,
+     "end": 4.18
+    },
+    {
+     "text": "bergerak",
+     "start": 4.18,
+     "end": 4.62
+    },
+    {
+     "text": "ya,",
+     "start": 4.62,
+     "end": 4.7
+    },
+    {
+     "text": "memang",
+     "start": 4.76,
+     "end": 5.06
+    },
+    {
+     "text": "grip",
+     "start": 5.06,
+     "end": 5.38
+    },
+    {
+     "text": "elok.",
+     "start": 5.38,
+     "end": 5.84
+    }
+   ],
+   "removed": 0.7
+  },
+  {
+   "id": "b05-duduk",
+   "src": "assets/b05-duduk.mp4",
+   "duration": 6.2,
+   "cuts": [
+    0.815,
+    3.883
+   ],
+   "words": [
+    {
+     "text": "Kalau",
+     "start": 0.0,
+     "end": 0.14
+    },
+    {
+     "text": "kata",
+     "start": 0.14,
+     "end": 0.6
+    },
+    {
+     "text": "korang",
+     "start": 0.6,
+     "end": 1.06
+    },
+    {
+     "text": "nak",
+     "start": 1.06,
+     "end": 1.14
+    },
+    {
+     "text": "duduk",
+     "start": 1.14,
+     "end": 1.56
+    },
+    {
+     "text": "dekat",
+     "start": 1.56,
+     "end": 1.72
+    },
+    {
+     "text": "atas",
+     "start": 1.72,
+     "end": 1.94
+    },
+    {
+     "text": "karpet",
+     "start": 1.94,
+     "end": 2.26
+    },
+    {
+     "text": "pun",
+     "start": 2.26,
+     "end": 2.36
+    },
+    {
+     "text": "kan",
+     "start": 2.36,
+     "end": 2.5
+    },
+    {
+     "text": "sambil",
+     "start": 2.5,
+     "end": 2.86
+    },
+    {
+     "text": "tengok",
+     "start": 2.86,
+     "end": 3.08
+    },
+    {
+     "text": "TV",
+     "start": 3.08,
+     "end": 3.34
+    },
+    {
+     "text": "pun",
+     "start": 3.34,
+     "end": 3.54
+    },
+    {
+     "text": "kan",
+     "start": 3.54,
+     "end": 3.72
+    },
+    {
+     "text": "Sangat",
+     "start": 3.72,
+     "end": 4.34
+    },
+    {
+     "text": "selesa",
+     "start": 4.34,
+     "end": 4.82
+    },
+    {
+     "text": "sebab",
+     "start": 4.82,
+     "end": 5.18
+    },
+    {
+     "text": "karpet",
+     "start": 5.18,
+     "end": 5.56
+    },
+    {
+     "text": "ni",
+     "start": 5.56,
+     "end": 5.62
+    },
+    {
+     "text": "lembut",
+     "start": 5.62,
+     "end": 6.06
+    }
+   ],
+   "removed": 1.05
+  },
+  {
+   "id": "b06-promo",
+   "src": "assets/b06-promo.mp4",
+   "duration": 3.2,
+   "cuts": [
+    1.273
+   ],
+   "words": [
+    {
+     "text": "Harga",
+     "start": 0.0,
+     "end": 0.46
+    },
+    {
+     "text": "memang",
+     "start": 0.46,
+     "end": 0.62
+    },
+    {
+     "text": "murah",
+     "start": 0.62,
+     "end": 1.14
+    },
+    {
+     "text": "Sekarang",
+     "start": 1.14,
+     "end": 1.66
+    },
+    {
+     "text": "pula",
+     "start": 1.66,
+     "end": 1.86
+    },
+    {
+     "text": "kan",
+     "start": 1.86,
+     "end": 2.0
+    },
+    {
+     "text": "payday",
+     "start": 2.0,
+     "end": 2.48
+    },
+    {
+     "text": "sale",
+     "start": 2.48,
+     "end": 2.78
+    }
+   ],
+   "removed": 0.3
+  },
+  {
+   "id": "b07-saiz",
+   "src": "assets/b07-saiz.mp4",
+   "duration": 5.1,
+   "cuts": [],
+   "words": [
+    {
+     "text": "Dia",
+     "start": 0.0,
+     "end": 0.1
+    },
+    {
+     "text": "banyak",
+     "start": 0.1,
+     "end": 0.26
+    },
+    {
+     "text": "lagi",
+     "start": 0.26,
+     "end": 0.46
+    },
+    {
+     "text": "pilihan",
+     "start": 0.46,
+     "end": 0.8
+    },
+    {
+     "text": "corak",
+     "start": 0.8,
+     "end": 1.16
+    },
+    {
+     "text": "yang",
+     "start": 1.16,
+     "end": 1.24
+    },
+    {
+     "text": "lain,",
+     "start": 1.24,
+     "end": 1.58
+    },
+    {
+     "text": "dia",
+     "start": 1.64,
+     "end": 2.0
+    },
+    {
+     "text": "ada",
+     "start": 2.0,
+     "end": 2.16
+    },
+    {
+     "text": "juga",
+     "start": 2.16,
+     "end": 2.3
+    },
+    {
+     "text": "saiz",
+     "start": 2.3,
+     "end": 2.76
+    },
+    {
+     "text": "sehingga",
+     "start": 2.76,
+     "end": 3.22
+    },
+    {
+     "text": "6XXL",
+     "start": 3.22,
+     "end": 4.64
+    },
+    {
+     "text": "tau.",
+     "start": 4.64,
+     "end": 4.76
+    }
+   ],
+   "removed": 0.0
+  },
+  {
+   "id": "b08-cta",
+   "src": "assets/b08-cta.mp4",
+   "duration": 7.0,
+   "cuts": [
+    1.848,
+    2.824,
+    5.496
+   ],
+   "words": [
+    {
+     "text": "Sekarang",
+     "start": 0.0,
+     "end": 0.52
+    },
+    {
+     "text": "pula",
+     "start": 0.52,
+     "end": 0.76
+    },
+    {
+     "text": "tengah",
+     "start": 0.76,
+     "end": 1.14
+    },
+    {
+     "text": "promo,",
+     "start": 1.14,
+     "end": 1.36
+    },
+    {
+     "text": "yang",
+     "start": 1.68,
+     "end": 1.96
+    },
+    {
+     "text": "mana",
+     "start": 1.96,
+     "end": 2.16
+    },
+    {
+     "text": "nak",
+     "start": 2.16,
+     "end": 2.34
+    },
+    {
+     "text": "grab,",
+     "start": 2.34,
+     "end": 2.6
+    },
+    {
+     "text": "pergi",
+     "start": 2.74,
+     "end": 3.02
+    },
+    {
+     "text": "buat",
+     "start": 3.02,
+     "end": 3.32
+    },
+    {
+     "text": "pilihan",
+     "start": 3.32,
+     "end": 3.72
+    },
+    {
+     "text": "design,",
+     "start": 3.72,
+     "end": 4.06
+    },
+    {
+     "text": "buat",
+     "start": 4.24,
+     "end": 4.38
+    },
+    {
+     "text": "pilihan",
+     "start": 4.38,
+     "end": 4.74
+    },
+    {
+     "text": "saiz,",
+     "start": 4.74,
+     "end": 5.06
+    },
+    {
+     "text": "harga",
+     "start": 5.28,
+     "end": 5.88
+    },
+    {
+     "text": "memang",
+     "start": 5.88,
+     "end": 6.0
+    },
+    {
+     "text": "tengah",
+     "start": 6.0,
+     "end": 6.3
+    },
+    {
+     "text": "murah",
+     "start": 6.3,
+     "end": 6.58
+    },
+    {
+     "text": "korang",
+     "start": 6.58,
+     "end": 6.82
+    }
+   ],
+   "removed": 1.25
+  },
+  {
+   "id": "b09-end",
+   "src": "assets/b09-end.mp4",
+   "duration": 2.367,
+   "cuts": [],
+   "words": [
+    {
+     "text": "Cepat-cepat",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "text": "grab",
+     "start": 0.4,
+     "end": 0.6
+    },
+    {
+     "text": "sementara",
+     "start": 0.6,
+     "end": 1.22
+    },
+    {
+     "text": "masih",
+     "start": 1.22,
+     "end": 1.56
+    },
+    {
+     "text": "ada",
+     "start": 1.56,
+     "end": 1.82
+    },
+    {
+     "text": "stok",
+     "start": 1.82,
+     "end": 2.24
+    }
+   ],
+   "removed": 0.03
+  }
+ ],
+ "broll": [
+  {
+   "id": "r-back1",
+   "src": "assets/r-back1.mp4",
+   "duration": 3.6
+  },
+  {
+   "id": "r-back2",
+   "src": "assets/r-back2.mp4",
+   "duration": 3.0
+  },
+  {
+   "id": "r-push",
+   "src": "assets/r-push.mp4",
+   "duration": 5.0
+  },
+  {
+   "id": "r-walk",
+   "src": "assets/r-walk.mp4",
+   "duration": 5.0
+  },
+  {
+   "id": "r-cat",
+   "src": "assets/r-cat.mp4",
+   "duration": 3.0
+  },
+  {
+   "id": "r-room",
+   "src": "assets/r-room.mp4",
+   "duration": 4.0
+  }
+ ]
+}

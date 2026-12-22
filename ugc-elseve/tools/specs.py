@@ -421,4 +421,134 @@ RAK["sfx"] = [
     whoosh(("b10-cta", "sementara", 1, -0.05), 2),
 ]
 
-SPECS = {"deal": DEAL, "pain": PAIN, "tuala": TUALA, "rak": RAK}
+# ======================================================================= shared look for bright rooms
+def bright_room(spec, acc, acc_dark, rgb):
+    """Recolour the reference blue to `acc`, give titles a dark lift and a white-stroked accent, outline captions."""
+    def rc(x):
+        for o, n in (("#2F7BFF", acc), ("#1F6FFF", acc_dark), ("rgba(47,123,255", f"rgba({rgb}")):
+            x = x.replace(o, n)
+        return x
+    for g in spec["gfx"]:
+        if "html" in g:
+            g["html"] = g["html"].replace('class="gt-t" style="', 'class="gt-t" style="text-shadow: 0 0 10px rgba(255,255,255,.45), 0 4px 16px rgba(0,0,0,.8), 0 0 34px rgba(47,123,255,.7); ')
+            g["html"] = g["html"].replace("<b>", '<b style="color:#1F6FFF; -webkit-text-stroke: 5px #fff; paint-order: stroke fill; text-shadow: 0 4px 16px rgba(0,0,0,.6), 0 0 24px rgba(47,123,255,.8)">')
+        for k in ("html", "js"):
+            if k in g: g[k] = rc(g[k])
+    spec["gfx_css"] = rc(BASE_CSS)
+    spec["caption_css"] = CAPTION_CSS.replace("letter-spacing: .03em;", "letter-spacing: .03em; -webkit-text-stroke: 2px #000; paint-order: stroke fill;")
+    return spec
+
+
+# ======================================================================= KARPET V1 — makeover angle
+KV1 = dict(COMMON)
+KV1.update({
+    "rate": 1.12, "tail": 1.4, "caption_offset": 0.05, "frames": [1.0, 1.15], "cam_origin": "50% 26%",
+    "order": ["b01-hook", "b02-corak", "b04-lembut", "b05-cantik", "b06-murah", "b07-payday", "b08-cta"],
+    "punch": [("b01-hook", "cantik", 1, 1.1), ("b02-corak", "bukan", 1, 1.08), ("b05-cantik", "eksklusif", 1, 1.1),
+              ("b06-murah", "seller", 1, 1.08), ("b07-payday", "40%", 1, 1.12), ("b08-cta", "6xxl", 1, 1.08)],
+    "broll": [
+        {"clip": "r-room1", "start": ("b01-hook", "ruang", 1, -0.05), "end": ("end", "b01-hook"), "enter": "whip", "push": 1.08},
+        {"clip": "r-fur", "start": ("b02-corak", "corak", 2, -0.05), "end": ("b02-corak", "yang", 2, -0.03), "enter": "punch", "push": 1.1},
+        {"clip": "r-texture", "start": ("b04-lembut", "lembut", 1, -0.05), "end": ("b04-lembut", "pijak", 1, -0.05), "enter": "whip", "push": 1.08},
+        {"clip": "r-walk", "start": ("b04-lembut", "pijak", 1, -0.05), "end": ("end", "b04-lembut"), "enter": "cut", "push": 1.06},
+        {"clip": "r-room2", "start": ("b05-cantik", "letak", 1, -0.05), "end": ("b05-cantik", "nampak", 2, -0.03), "enter": "whip", "push": 1.08},
+        {"clip": "r-cat", "start": ("beat", "b06-murah", 0.0), "end": ("b06-murah", "hari", 1, -0.03), "enter": "punch", "push": 1.06},
+    ],
+    "gfx": [
+        flash("f0", 0, color="#fff", peak=0.7, dur=0.3),
+        box_label("b-bajet", 0, ("b01-hook", "korang", 1, -0.05), "TAK PERLU BAJET MAHAL", top=820, size=46),
+        glow_title("t-ruang", ("b01-hook", "korang", 1, -0.05), ("end", "b01-hook"), "TERUS <b>CANTIK!</b>", top=800, size=100, scrim=True),
+        glow_title("t-kash", ("b02-corak", "karpet", 1, -0.05), ("b02-corak", "corak", 2, -0.05), "KARPET <b>KASHMIRI</b>", top=800, size=88, scrim=True),
+        dashed("d-timbul", ("b02-corak", "corak", 2, -0.05), ("b02-corak", "yang", 2, -0.03), 540, 960, 360, 360,
+               extra_html='<div class="gt" id="d-timbul-t" style="top:900px"><div class="gt-in scrim" style="transform: perspective(800px) rotateY(-12deg) rotate(-4deg)"><span class="gt-t" style="font-size:78px">CORAK <b>TIMBUL</b></span></div></div>',
+               extra_js="""
+    tl.fromTo("#d-timbul-t .gt-t", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power3.out" }, 0.15);"""),
+        box_label("b-printed", ("b02-corak", "bukan", 1, -0.05), ("end", "b02-corak"), "BUKAN PRINTED ✗", top=880, size=58),
+        glow_ring("r-lembut", ("b04-lembut", "lembut", 1, -0.05), ("b04-lembut", "pijak", 1, -0.05), "LEMBUT", cy=900, r=260, icon=SPARK, size=96, scrim=True),
+        box_label("b-selesa", ("b04-lembut", "pijak", 1, -0.05), ("_shift", ("end", "b04-lembut"), 0.2), "SELESA DIPIJAK", top=880, size=58),
+        arc_label("a-terus", ("b05-cantik", "terus", 1, -0.05), ("b05-cantik", "nampak", 2, -0.05), "Terus cantik ruang tamu", top=330, icon=SPARK),
+        glow_title("t-eks", ("b05-cantik", "nampak", 2, -0.05), ("end", "b05-cantik"), "NAMPAK <b>EKSKLUSIF</b>", top=800, size=84, scrim=True),
+        arc_label("a-sangka", ("beat", "b06-murah", 0.0), ("b06-murah", "murah", 1, -0.05), "Tak sangka…", top=330, icon=SPARK),
+        glow_title("t-murah", ("b06-murah", "murah", 1, -0.05), ("b06-murah", "seller", 1, -0.05), "MURAH <b>SANGAT</b>", top=800, size=92, scrim=True),
+        box_label("b-seller", ("b06-murah", "seller", 1, -0.05), ("end", "b06-murah"), "SELLER TURUN HARGA!", top=880, size=54),
+        flash("f1", ("b07-payday", "payday", 1, -0.03)),
+        glow_title("t-payday", ("b07-payday", "payday", 1, -0.03), ("b07-payday", "diskaun", 1, -0.05), "PAYDAY <b>SALE</b>", top=800, size=86, scrim=True),
+        glow_ring("r-40", ("b07-payday", "diskaun", 1, -0.05), ("_shift", ("end", "b07-payday"), 0.15), "DISKAUN 40%", cy=900, r=280, icon=BOLT, size=74, scrim=True),
+        box_label("b-design", ("beat", "b08-cta", 0.0), ("b08-cta", "paling", 1, -0.05), "BANYAK PILIHAN DESIGN", top=880, size=50),
+        glow_title("t-6xxl", ("b08-cta", "paling", 1, -0.05), ("b08-cta", "sekarang", 1, -0.05), "SAIZ SAMPAI <b>6XXL</b>", top=800, size=70, scrim=True),
+        flash("f2", ("b08-cta", "sekarang", 1, -0.03), dur=0.35),
+        promo("p-card", ("b08-cta", "sekarang", 1, -0.03), ("b08-cta", "tengok", 1, -0.05), 150, 760, "PAYDAY SALE", "KARPET KASHMIRI", "CORAK TIMBUL", "DISKAUN 40%", "CHECK BEG KUNING"),
+        check_label("c-beg", ("b08-cta", "tengok", 1, -0.05), ("_shift", ("end", "b08-cta"), 1.4), "CHECK BEG KUNING", 140, 760, 540, 1120, 330, 280),
+    ],
+})
+KV1["sfx"] = [
+    {"file": "impact", "at": 0.0, "dur": 0.9, "vol": 0.3}, *ticks(0.05, 5),
+    whoosh(("b01-hook", "korang", 1, -0.05), 0), whoosh(("b01-hook", "ruang", 1, -0.05), 1),
+    whoosh(("b02-corak", "karpet", 1, -0.05), 2), {"file": "pop-a", "at": ("b02-corak", "corak", 2, 0.0), "dur": 0.12, "vol": 0.4}, *ticks(("b02-corak", "bukan", 1, -0.05), 4),
+    {"file": "pop-b", "at": ("b04-lembut", "lembut", 1, 0.0), "dur": 0.1, "vol": 0.4}, *ticks(("b04-lembut", "pijak", 1, -0.05), 4),
+    whoosh(("b05-cantik", "letak", 1, -0.05), 0), {"file": "impact", "at": ("b05-cantik", "nampak", 2, -0.05), "dur": 0.9, "vol": 0.3, "track": 6},
+    {"file": "pop-a", "at": ("beat", "b06-murah", 0.1), "dur": 0.12, "vol": 0.35}, whoosh(("b06-murah", "murah", 1, -0.05), 1), *ticks(("b06-murah", "seller", 1, -0.05), 5),
+    {"file": "impact", "at": ("b07-payday", "payday", 1, -0.03), "dur": 0.9, "vol": 0.42, "track": 6}, {"file": "pop-b", "at": ("b07-payday", "diskaun", 1, 0.1), "dur": 0.1, "vol": 0.4},
+    *ticks(("beat", "b08-cta", 0.0), 5), whoosh(("b08-cta", "paling", 1, -0.05), 2),
+    {"file": "impact", "at": ("b08-cta", "sekarang", 1, -0.03), "dur": 0.9, "vol": 0.38, "track": 7}, whoosh(("b08-cta", "tengok", 1, -0.05), 0),
+]
+bright_room(KV1, "#FF4F8B", "#F2266E", "255,79,139")
+
+# ======================================================================= KARPET V2 — anti-slip angle
+KV2 = dict(COMMON)
+KV2.update({
+    "rate": 1.14, "tail": 1.4, "caption_offset": 0.05, "frames": [1.0, 1.15], "cam_origin": "50% 24%",
+    "order": ["b01-hook", "b02-belakang", "b03a-silikon", "b03b-antislip", "b04-berlari", "b07-saiz", "b08-cta", "b09-end"],
+    "punch": [("b01-hook", "bergerak-gerak", 1, 1.12), ("b02-belakang", "jangan", 1, 1.08),
+              ("b03b-antislip", "grip", 1, 1.1), ("b07-saiz", "6xxl", 1, 1.1)],
+    "broll": [
+        {"clip": "r-room", "start": ("b02-belakang", "sebab", 2, -0.05), "end": ("b02-belakang", "korang", 2, -0.03), "enter": "whip", "push": 1.06},
+        {"clip": "r-back1", "start": ("b02-belakang", "belakang", 1, -0.05), "end": ("end", "b02-belakang"), "enter": "punch", "push": 1.1},
+        {"clip": "r-back2", "start": ("b03a-silikon", "nampak", 1, -0.05), "end": ("end", "b03a-silikon"), "enter": "whip", "push": 1.1},
+        {"clip": "r-push", "start": ("b03b-antislip", "letak", 1, -0.05), "end": ("b03b-antislip", "dia", 2, -0.03), "enter": "whip", "push": 1.06},
+        {"clip": "r-walk", "start": ("b04-berlari", "anak-anak", 1, -0.05), "end": ("b04-berlari", "dia", 1, -0.03), "enter": "punch", "push": 1.08},
+        {"clip": "r-cat", "start": ("b08-cta", "harga", 1, -0.05), "end": ("end", "b08-cta"), "enter": "cut", "push": 1.06},
+    ],
+    "gfx": [
+        flash("f0", 0, color="#fff", peak=0.7, dur=0.3),
+        box_label("b-pernah", 0, ("b01-hook", "cantik", 1, -0.05), "KORANG PERNAH TAK?", top=820, size=50),
+        glow_title("t-tapi", ("b01-hook", "cantik", 1, -0.05), ("b01-hook", "bentang", 1, -0.05), "CANTIK <b>TAPI…</b>", top=800, size=86, scrim=True),
+        flash("f1", ("b01-hook", "bergerak-gerak", 1, -0.05)),
+        glow_title("t-gerak", ("b01-hook", "bentang", 1, -0.05), ("end", "b01-hook"), "KARPET <b>BERGERAK?!</b>", top=800, size=80, scrim=True),
+        box_label("b-sebelum", ("b02-belakang", "benda", 1, -0.05), ("b02-belakang", "jangan", 1, -0.05), "PERHATI SEBELUM BELI", top=880, size=46),
+        glow_title("t-atas", ("b02-belakang", "jangan", 1, -0.05), ("b02-belakang", "korang", 2, -0.05), "JANGAN TENGOK <b>ATAS JE</b>", top=800, size=66, scrim=True),
+        glow_title("t-belakang", ("b02-belakang", "korang", 2, -0.05), ("end", "b02-belakang"), "TENGOK <b>BELAKANG</b>", top=800, size=86, scrim=True),
+        arc_label("a-kash", ("b03a-silikon", "karpet", 1, -0.05), ("b03a-silikon", "belakang", 1, -0.05), "Karpet Kashmiri", top=330, icon=SPARK),
+        glow_ring("r-silikon", ("b03a-silikon", "belakang", 1, -0.05), ("b03a-silikon", "nampak", 1, -0.05), "SILIKON", cy=900, r=270, icon=DROP, size=92, scrim=True),
+        dashed("d-bintik", ("b03a-silikon", "nampak", 1, -0.05), ("end", "b03a-silikon"), 540, 960, 340, 340,
+               extra_html='<div class="gt" id="d-bintik-t" style="top:900px"><div class="gt-in scrim" style="transform: perspective(800px) rotateY(-12deg) rotate(-4deg)"><span class="gt-t" style="font-size:74px">BINTIK <b>GETAH</b></span></div></div>',
+               extra_js="""
+    tl.fromTo("#d-bintik-t .gt-t", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.32, ease: "power3.out" }, 0.15);"""),
+        check_label("c-anti", ("beat", "b03b-antislip", 0.0), ("b03b-antislip", "letak", 1, -0.05), "ANTI-SLIP", 140, 760, 540, 1120, 330, 280),
+        box_label("b-lantai", ("b03b-antislip", "lantai", 1, -0.05), ("b03b-antislip", "grip", 1, -0.05), "LANTAI / SIMEN", top=880, size=58),
+        glow_title("t-grip", ("b03b-antislip", "grip", 1, -0.05), ("_shift", ("end", "b03b-antislip"), 0.1), "GRIP <b>ELOK!</b>", top=800, size=90, scrim=True),
+        box_label("b-lari", ("b04-berlari", "anak-anak", 1, -0.05), ("b04-berlari", "dia", 1, -0.05), "ANAK BERLARI PUN OK", top=880, size=52),
+        glow_title("t-takgerak", ("b04-berlari", "dia", 1, -0.05), ("end", "b04-berlari"), "TAK <b>BERGERAK</b>", top=800, size=96, scrim=True),
+        box_label("b-corak", ("beat", "b07-saiz", 0.0), ("b07-saiz", "saiz", 1, -0.05), "BANYAK PILIHAN CORAK", top=880, size=50),
+        glow_title("t-6xxl", ("b07-saiz", "saiz", 1, -0.05), ("_shift", ("end", "b07-saiz"), 0.1), "SAIZ SAMPAI <b>6XXL</b>", top=800, size=70, scrim=True),
+        flash("f2", ("beat", "b08-cta", 0.0), dur=0.35),
+        glow_title("t-promo", ("beat", "b08-cta", 0.0), ("b08-cta", "pergi", 1, -0.05), "PAYDAY <b>PROMO</b>", top=800, size=82, scrim=True),
+        promo("p-card", ("b08-cta", "pergi", 1, -0.05), ("end", "b08-cta"), 150, 760, "PAYDAY SALE", "KARPET KASHMIRI", "ANTI-SLIP", "HARGA MURAH", "PILIH DESIGN & SAIZ"),
+        check_label("c-stok", ("beat", "b09-end", 0.0), ("_shift", ("end", "b09-end"), 1.4), "GRAB CEPAT!", 140, 760, 540, 1120, 330, 280),
+    ],
+})
+KV2["sfx"] = [
+    {"file": "impact", "at": 0.0, "dur": 0.9, "vol": 0.3}, *ticks(0.05, 5),
+    whoosh(("b01-hook", "cantik", 1, -0.05), 0), {"file": "impact", "at": ("b01-hook", "bergerak-gerak", 1, -0.05), "dur": 0.9, "vol": 0.42, "track": 6},
+    *ticks(("b02-belakang", "benda", 1, -0.05), 4), whoosh(("b02-belakang", "jangan", 1, -0.05), 1), whoosh(("b02-belakang", "belakang", 1, -0.05), 2),
+    {"file": "pop-a", "at": ("b03a-silikon", "silikon", 1, 0.0), "dur": 0.12, "vol": 0.4}, whoosh(("b03a-silikon", "nampak", 1, -0.05), 0),
+    {"file": "pop-b", "at": ("beat", "b03b-antislip", 0.2), "dur": 0.1, "vol": 0.4}, *ticks(("b03b-antislip", "lantai", 1, -0.05), 4),
+    {"file": "impact", "at": ("b03b-antislip", "grip", 1, -0.05), "dur": 0.9, "vol": 0.32, "track": 7},
+    whoosh(("b04-berlari", "anak-anak", 1, -0.05), 1), whoosh(("b04-berlari", "dia", 1, -0.05), 2),
+    *ticks(("beat", "b07-saiz", 0.0), 5), whoosh(("b07-saiz", "saiz", 1, -0.05), 0),
+    {"file": "impact", "at": ("beat", "b08-cta", 0.0), "dur": 0.9, "vol": 0.38, "track": 6}, {"file": "pop-a", "at": ("b08-cta", "pergi", 1, -0.05), "dur": 0.12, "vol": 0.45},
+    whoosh(("beat", "b09-end", 0.0), 1),
+]
+bright_room(KV2, "#FF8A1F", "#FF7A00", "255,138,31")
+
+SPECS = {"deal": DEAL, "pain": PAIN, "tuala": TUALA, "rak": RAK, "karpet-v1": KV1, "karpet-v2": KV2}
