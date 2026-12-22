@@ -1,0 +1,10 @@
+_footage/
+
+*/assets/footage/
+*/assets/bgm/
+*/renders/
+*/.hyperframes/
+**/snap*/
+*/renders*.log
+__pycache__/
+*/assets/vo/
