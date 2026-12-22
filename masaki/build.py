@@ -64,7 +64,7 @@ PILLS = {
     "masaki":    [(0, 13.88, "<b>ceramic non-stick</b> cookware", HAT)],
     "5pcs":      [(0, 21.88, "<b>5 pieces</b> satu set", LOW)],
     "tanggal":   [(0, 28.58, "pemegang <b>boleh tanggal</b>", HAT)],
-    "pindah":    [(1, 0.00, "nak <b>upgrade</b> barang dapur?", 1460), (1, 3.58, "atau <b>cukupkan</b> kelengkapan dapur", 1460)],
+    "pindah":    [(1, 0.00, "nak <b>upgrade</b> barang dapur?", 1460), (2, 5.72, "atau <b>cukupkan</b> kelengkapan dapur", 1460)],
     "praktis":   [(0, 0.00, "cari yang <b>praktikal</b>", 860), (1, 7.00, "<b>senang guna</b> · senang nak simpan", 860)],
     "cantik":    [(1, 9.54, "untuk yang cari <b>set periuk baru</b>", HAT)],
     "upgrade":   [(0, 0.00, "nak <b>upgrade</b> barang dapur?", 1460), (0, 3.58, "atau <b>cukupkan</b> kelengkapan dapur", 1460),
