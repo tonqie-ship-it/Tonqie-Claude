@@ -3,7 +3,7 @@
 No voice: the story is carried by the hook, the pills, music and the clip's own sound (spray, wipe).
 Writes rust/<video>/ as a HyperFrames project, then re-applies the colour grade.
 
-Usage: python3 build.py
+Usage: python3 build.py [video ...]   (no argument: all videos)
 VO: the creator's ElevenLabs read of SKRIP-VO.md (_vo/elevenlabs-full.mp3), split at its pauses into
 _vo/<line>.wav by VO_LINES below, each placed at its scene.
 Needs: _footage/<seg>_<j>.mp4 (cut.py from cuts.json), _vo/elevenlabs-full.mp3 and _music/music_rust.wav.
@@ -16,22 +16,36 @@ M = os.path.dirname(os.path.abspath(__file__))
 BEG = os.path.join(os.path.dirname(M), "beg-sling")
 MUSIC = os.path.join(M, "_music", "music_rust.wav")
 CLIP_VOL, BGM_VOL, VO_VOL = 0.4, 0.28, 1.0
-# VO lines: (name, in, out in the ElevenLabs file, scene, offset after the scene starts).
+# VO lines per video: (name, source file in _vo/, in, out, scene, offset after the scene starts).
 # A line never starts before the previous one ends + GAP. Split points are the quietest 30 ms between words.
-VO_LINES = [("v1_hook", 0.0, 3.465, "hook", 0.1), ("v2_produk", 3.465, 8.365, "produk", 0.05),
-            ("v3_pasang", 8.365, 13.985, "pasang", 0.1), ("v4_spray", 13.985, 17.305, "spray_a", 0.1),
-            ("v5_lap", 17.305, 19.145, "lap_a", 0.1), ("v6_kilat", 19.145, 22.355, "after_a", -0.9),
-            ("v7_ekzos", 22.355, 24.115, "ekzos", 0.1), ("v8_sprayb", 24.115, 25.935, "spray_b", 0.2),
-            ("v9_lapb", 25.935, 28.755, "lap_b", 0.6), ("v10_cta", 28.755, 32.37, "hero", 0.3)]
+EL1 = "elevenlabs-full.mp3"
+VO_LINES = {
+    "rust-1-karat-degil": [
+        ("v1_hook", EL1, 0.0, 3.465, "hook", 0.1), ("v2_produk", EL1, 3.465, 8.365, "produk", 0.05),
+        ("v3_pasang", EL1, 8.365, 13.985, "pasang", 0.1), ("v4_spray", EL1, 13.985, 17.305, "spray_a", 0.1),
+        ("v5_lap", EL1, 17.305, 19.145, "lap_a", 0.1), ("v6_kilat", EL1, 19.145, 22.355, "after_a", -0.9),
+        ("v7_ekzos", EL1, 22.355, 24.115, "ekzos", 0.1), ("v8_sprayb", EL1, 24.115, 25.935, "spray_b", 0.2),
+        ("v9_lapb", EL1, 25.935, 28.755, "lap_b", 0.6), ("v10_cta", EL1, 28.755, 32.37, "hero", 0.3)],
+    # V2: temporary Malay TTS guide (one file per line, tts_mms.py) until the ElevenLabs read of SKRIP-VO-V2.md arrives
+    "rust-2-sebelum-selepas": [(n, f"v2_tts/{n}.wav", 0.0, None, seg, off) for n, seg, off in [
+        ("l1_hook", "v2_hook", 0.1), ("l2_before", "v2_before", 0.1), ("l3_flat", "v2_flat", 0.1),
+        ("l4_label", "v2_label", 0.1), ("l5_buka", "v2_buka", 0.2), ("l6_glove", "v2_glove", 0.1),
+        ("l7_spray", "v2_spray", 0.1), ("l8_lap", "v2_lap", 0.1), ("l9_kilat", "v2_kilat", 0.2),
+        ("l10_cta", "v2_cta", -0.5)]],
+}
 GAP = 0.15
 W, H = 1080, 1920
 CUTS = json.load(open(f"{M}/cuts.json"))  # seg -> [[file, in, out], ...]
 VIDEOS = {"rust-1-karat-degil": ["hook", "produk", "pasang", "glove", "spray_a", "tunggu", "lap_a", "after_a",
-                                 "ekzos", "spray_b", "lap_b", "after_b", "hero"]}
+                                 "ekzos", "spray_b", "lap_b", "after_b", "hero"],
+          # V2: result first (shiny exhaust), then the rust before, the bottle, the swingarm demo, CTA
+          "rust-2-sebelum-selepas": ["v2_hook", "v2_before", "v2_flat", "v2_label", "v2_buka", "v2_glove", "v2_spray",
+                                     "v2_tunggu", "v2_lap", "v2_kilat", "v2_cta"]}
 
 WHEEL = 1150
-HOOKS = {"rust-1-karat-degil": ("KARAT DEGIL?", "spray, lap, siap!", 1080, ("hook", 0, 50.6))}
-HOOK_END = {"rust-1-karat-degil": ("hook", 0, None)}
+HOOKS = {"rust-1-karat-degil": ("KARAT DEGIL?", "spray, lap, siap!", 1080, ("hook", 0, 50.6)),
+         "rust-2-sebelum-selepas": ("TADI BERKARAT", "sekarang berkilat!", 1250, ("v2_hook", 0, 113.0))}
+HOOK_END = {"rust-1-karat-degil": ("hook", 0, None), "rust-2-sebelum-selepas": ("v2_hook", 0, None)}
 # pills: (piece, src time, html, top[, centre x]). A pill holds until the next one (or the end of its segment).
 PILLS = {
     "produk":  [(0, 4.0, "<b>rust remover</b>", 470, 180)],
@@ -43,9 +57,20 @@ PILLS = {
     "ekzos":   [(0, 84.5, "ekzos berkarat pun <b>boleh</b>", 1250)],
     "after_b": [(0, 112.5, "kilat <b>macam baru</b>", WHEEL)],
     "hero":    [(0, 116.0, "<b>tengok harga</b> sekarang", 250, 360)],
+    # V2
+    "v2_before": [(0, 84.3, "<b>sebelum</b> · karat penuh", 1250)],
+    "v2_flat":   [(0, 0.2, "<b>rust remover</b>", 560, 280)],
+    "v2_label":  [(0, 12.4, "<b>tanpa rosak</b> permukaan", 250, 830)],
+    "v2_buka":   [(1, 28.4, "pasang <b>picu</b>", 600, 170)],
+    "v2_glove":  [(0, 33.4, "pakai <b>sarung tangan</b>", 250, 230), (0, 35.8, "elak <b>kaca & cat</b>", 250, 230)],
+    "v2_spray":  [(0, 38.8, "<b>spray</b> terus kat karat", WHEEL, 720)],
+    "v2_tunggu": [(0, 44.4, "biar <b>sekejap</b>", WHEEL)],
+    "v2_lap":    [(0, 59.0, "lap guna <b>kain lembut</b>", WHEEL)],
+    "v2_kilat":  [(0, 70.0, "<b>selepas</b> · berkilat!", WHEEL)],
+    "v2_cta":    [(0, 116.0, "<b>tengok harga</b> sekarang", 250, 360)],
 }
-CLOSE = set(VIDEOS["rust-1-karat-degil"])
-SNAPS = [("hook", 0, 50.6), ("after_a", 0, 73.0), ("after_b", 0, 113.3)]
+CLOSE = {seg for v in VIDEOS.values() for seg in v}
+SNAPS = [("hook", 0, 50.6), ("after_a", 0, 73.0), ("after_b", 0, 113.3), ("v2_hook", 0, 113.0), ("v2_kilat", 0, 72.0)]
 PROMO = {}
 CLICK = []
 PING = []
@@ -125,10 +150,13 @@ def build(name):
     os.makedirs(f"{M}/_vo", exist_ok=True)
     os.makedirs(f"{P}/assets/vo", exist_ok=True)
     vo_at, prev = [], 0.0
-    for nm, a, b, seg, off in VO_LINES:
+    for nm, src, a, b, seg, off in VO_LINES[name]:
         f = f"{M}/_vo/{nm}.wav"
+        if b is None:
+            b = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                      f"{M}/_vo/{src}"], capture_output=True, text=True).stdout)
         d = round(b - a, 3)
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(a), "-i", f"{M}/_vo/elevenlabs-full.mp3", "-t", str(d),
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(a), "-i", f"{M}/_vo/{src}", "-t", str(d),
                         "-af", f"afade=t=in:d=0.01,afade=t=out:st={d - 0.02}:d=0.02", "-ar", "48000", "-ac", "1", f], check=True)
         st = round(max(seg_start[seg] + off, prev + GAP if prev else 0), 3)
         vo_at.append((nm, st, d))
