@@ -23,3 +23,12 @@ beg-organizer/thumbnail/snap/
 beg-organizer/thumbnail/.hyperframes/
 beg-organizer/.transcode-cache/
 beg-organizer/*-preview.mp4
+bidai/assets/footage/
+bidai/assets/bgm/
+bidai/renders/
+bidai/.hyperframes/
+bidai/.transcode-cache/
+bidai/snap/
+bidai/thumbnail/snap/
+bidai/thumbnail/.hyperframes/
+bidai/*-preview.mp4
