@@ -4,7 +4,9 @@ No voice: the story is carried by the hook, the pills, music and the clip's own 
 Writes rust/<video>/ as a HyperFrames project, then re-applies the colour grade.
 
 Usage: python3 build.py
-Needs: _footage/<seg>_<j>.mp4 (cut.py from cuts.json) and _music/music_rust.wav.
+VO: the creator's ElevenLabs read of SKRIP-VO.md (_vo/elevenlabs-full.mp3), split at its pauses into
+_vo/<line>.wav by VO_LINES below, each placed at its scene.
+Needs: _footage/<seg>_<j>.mp4 (cut.py from cuts.json), _vo/elevenlabs-full.mp3 and _music/music_rust.wav.
 The bottle, the rusty chrome and the shine fill most frames; text sits on the yellow wheel, the floor
 or the sofa beside the bottle, never on the bottle or on the part being cleaned.
 """
@@ -13,7 +15,15 @@ import json, os, shutil, subprocess, sys
 M = os.path.dirname(os.path.abspath(__file__))
 BEG = os.path.join(os.path.dirname(M), "beg-sling")
 MUSIC = os.path.join(M, "_music", "music_rust.wav")
-CLIP_VOL, BGM_VOL = 0.6, 0.45
+CLIP_VOL, BGM_VOL, VO_VOL = 0.4, 0.28, 1.0
+# VO lines: (name, in, out in the ElevenLabs file, scene, offset after the scene starts).
+# A line never starts before the previous one ends + GAP. Split points are the quietest 30 ms between words.
+VO_LINES = [("v1_hook", 0.0, 3.465, "hook", 0.1), ("v2_produk", 3.465, 8.365, "produk", 0.05),
+            ("v3_pasang", 8.365, 13.985, "pasang", 0.1), ("v4_spray", 13.985, 17.305, "spray_a", 0.1),
+            ("v5_lap", 17.305, 19.145, "lap_a", 0.1), ("v6_kilat", 19.145, 22.355, "after_a", -0.9),
+            ("v7_ekzos", 22.355, 24.115, "ekzos", 0.1), ("v8_sprayb", 24.115, 25.935, "spray_b", 0.2),
+            ("v9_lapb", 25.935, 28.755, "lap_b", 0.6), ("v10_cta", 28.755, 32.37, "hero", 0.3)]
+GAP = 0.15
 W, H = 1080, 1920
 CUTS = json.load(open(f"{M}/cuts.json"))  # seg -> [[file, in, out], ...]
 VIDEOS = {"rust-1-karat-degil": ["hook", "produk", "pasang", "glove", "spray_a", "tunggu", "lap_a", "after_a",
@@ -111,6 +121,30 @@ def build(name):
     fc.append(f"{prev}atrim=0:{total + 0.3},afade=t=out:st={total - 1.5}:d=1.5,loudnorm=I=-15:TP=-1.5,aresample=48000[o]")
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[o]", "-ac", "2", bgm], check=True)
 
+    # ---- voiceover: cut each line from the ElevenLabs read, lay them out on one wav
+    os.makedirs(f"{M}/_vo", exist_ok=True)
+    os.makedirs(f"{P}/assets/vo", exist_ok=True)
+    vo_at, prev = [], 0.0
+    for nm, a, b, seg, off in VO_LINES:
+        f = f"{M}/_vo/{nm}.wav"
+        d = round(b - a, 3)
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(a), "-i", f"{M}/_vo/elevenlabs-full.mp3", "-t", str(d),
+                        "-af", f"afade=t=in:d=0.01,afade=t=out:st={d - 0.02}:d=0.02", "-ar", "48000", "-ac", "1", f], check=True)
+        st = round(max(seg_start[seg] + off, prev + GAP if prev else 0), 3)
+        vo_at.append((nm, st, d))
+        prev = st + d
+    ins, fc = [], []
+    for k, (nm, st, d) in enumerate(vo_at):
+        ins += ["-i", f"{M}/_vo/{nm}.wav"]
+        fc.append(f"[{k}:a]aresample=48000,adelay={int(st * 1000)}:all=1[a{k}]")
+    fc.append("".join(f"[a{k}]" for k in range(len(vo_at))) + f"amix=inputs={len(vo_at)}:normalize=0,"
+              "highpass=f=75,acompressor=threshold=-22dB:ratio=2.5:attack=5:release=90,"
+              f"apad,atrim=0:{total},loudnorm=I=-14:TP=-1.5,aresample=48000[o]")
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fc), "-map", "[o]", "-ac", "2",
+                    f"{P}/assets/vo/vo.wav"], check=True)
+    for nm, st, d in vo_at:
+        print(f"  vo {nm:10s} {st:6.2f} -> {st + d:6.2f}")
+
     # ---- index.html
     vids, js = [], []
     snapmeta = {}  # cid -> (output time, punch scale)
@@ -173,6 +207,7 @@ def build(name):
             L += 1
         lanes.setdefault(L, []).append((st, st + du))
         auds.append(f'      <audio id="{sid}" class="clip" src="assets/sfx/{f}.mp3" data-start="{r(st)}" data-duration="{r(du)}" data-volume="{vol}" data-fade-out="0.12" data-track-index="{L}"></audio>')
+    auds.append(f'      <audio id="vo" class="clip" src="assets/vo/vo.wav" data-start="0" data-duration="{r(total)}" data-volume="{VO_VOL}" data-track-index="8"></audio>')
     auds.append(f'      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0" data-duration="{r(total)}" data-volume="{BGM_VOL}" data-fade-in="0.2" data-fade-out="1.2" data-track-index="9"></audio>')
 
     index = f'''<!doctype html>
