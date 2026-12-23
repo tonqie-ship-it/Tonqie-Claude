@@ -83,6 +83,8 @@ def build(name):
     for d in ("fonts", "sfx"):
         if not os.path.isdir(f"{P}/assets/{d}"):
             shutil.copytree(f"{BEG}/assets/{d}", f"{P}/assets/{d}")
+    for fn in os.listdir(f"{M}/_sfx"):  # extra Pixabay SFX from the HyperFrames library (chime)
+        shutil.copy(f"{M}/_sfx/{fn}", f"{P}/assets/sfx/{fn}")
     for fn in ("hyperframes.json", "CLAUDE.md", "AGENTS.md"):
         shutil.copy(f"{BEG}/{fn}", f"{P}/{fn}")
     pkg = json.load(open(f"{BEG}/package.json"))
@@ -148,15 +150,16 @@ def build(name):
         js.append(f'      tl.fromTo("#fl{k}", {{ opacity: 0 }}, {{ opacity: {op}, duration: 0.06 }}, {r(max(0, ft - 0.06))});')
         js.append(f'      tl.to("#fl{k}", {{ opacity: 0, duration: 0.35, ease: "power2.in" }}, {r(ft)});')
 
-    sfx = [("sx-spk", "sparkle", punch - 0.02, 1.6, 0.3)]
+    # softer set (asked for other, quieter sounds): chime on the hook, a soft pop per cut, a low ping
+    sfx = [("sx-spk", "chime", punch - 0.02, 2.0, 0.55)]
     for i, seg in enumerate(order[1:], 1):
-        sfx.append((f"sx-w{i}", "whoosh-short", seg_start[seg] - 0.04, 0.55, 0.14))
+        sfx.append((f"sx-w{i}", "pop", seg_start[seg] - 0.02, 0.5, 0.14))
     for k, (seg, j, s) in enumerate(CLICK):
         if seg in order:
             sfx.append((f"sx-k{k}", "click-soft", o(seg, j, s), 0.35, 0.32))
     for k, (seg, j, s) in enumerate(PING):
         if seg in order:
-            sfx.append((f"sx-p{k}", "ping", o(seg, j, s), 0.8, 0.28))
+            sfx.append((f"sx-p{k}", "ping", o(seg, j, s), 0.8, 0.18))
     for seg, (j, s) in PROMO.items():
         if seg in order:
             pt = o(seg, j, s)
