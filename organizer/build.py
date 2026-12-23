@@ -15,8 +15,8 @@ W, H = 1080, 1920
 CUTS = json.load(open(f"{M}/cuts.json"))  # seg -> [[file, in, out], ...]
 VIDEOS = {"organizer-1-selongkar": ["hook", "asing", "patut", "kompatmen", "cabut", "cta"]}
 
-TOP, LAP, CLOSE_LOW = 150, 1450, 1570
-HOOKS = {"organizer-1-selongkar": ("BARANG BERCAMPUR?", "selongkar satu beg", 150, ("hook", 0, 10.32))}
+TOP, LAP, CLOSE_LOW = 250, 1450, 1570
+HOOKS = {"organizer-1-selongkar": ("BARANG BERCAMPUR?", "selongkar satu beg", 1300, ("hook", 0, 10.32))}
 HOOK_END = {"organizer-1-selongkar": ("hook", 0, None)}
 # pills: (piece, src time, html, top[, centre x]). A pill holds until the next one (or the next segment).
 PILLS = {
