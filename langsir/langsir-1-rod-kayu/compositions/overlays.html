@@ -1,0 +1,78 @@
+<template>
+  <style>
+    @font-face { font-family: "Great Vibes"; src: url("assets/fonts/GreatVibes.woff2") format("woff2"); font-weight: 400; }
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    #root .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #root .hk { position: absolute; left: 40px; top: 250px; width: 800px; text-align: center; }
+    #root .hk-s { display: block; font-weight: 800; font-size: 42px; letter-spacing: 0.32em; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.65); }
+    #root .hk-b { display: block; font-family: "Great Vibes", cursive; font-size: 104px; line-height: 1.1; color: #fff;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.6), 0 0 30px rgba(255,236,214,0.45); }
+    #root .sp { position: absolute; left: 40px; width: 800px; text-align: center; }
+    #root .sp span { display: inline-block; font-weight: 700; font-size: 34px; color: #fff; padding: 11px 26px; border-radius: 40px;
+      background: rgba(20,16,14,0.55); border: 1.5px solid rgba(255,236,214,0.55); text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+    #root .sp b { font-weight: 900; color: #ffe7a8; }
+    #root .scrim { position: absolute; left: 0; width: 1080px; height: 400px;
+      background: radial-gradient(70% 50% at 42% 50%, rgba(10,8,6,0.42) 0%, rgba(10,8,6,0.22) 55%, rgba(10,8,6,0) 100%); }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="o-hook" class="ov clip" data-start="0" data-duration="4.32" data-track-index="0">
+      <div id="hsc" class="scrim" style="top:140px"></div>
+      <div class="hk"><span id="hk-s" class="hk-s">CARI ROD LANGSIR?</span><span id="hk-b" class="hk-b">untuk hias rumah</span></div>
+    </div>
+    <div id="o-s1" class="ov clip" data-start="4.42" data-duration="3.78" data-track-index="2"><div id="sc1" class="scrim" style="top:80px"></div><div class="sp" style="top:250px;left:280px"><span id="s1"><b>rod batang langsir</b> kayu</span></div></div>
+    <div id="o-s2" class="ov clip" data-start="10.48" data-duration="2.14" data-track-index="2"><div id="sc2" class="scrim" style="top:1330px"></div><div class="sp" style="top:1500px;left:-130px"><span id="s2">bukan <b>finger joint</b></span></div></div>
+    <div id="o-s3" class="ov clip" data-start="12.62" data-duration="4.53" data-track-index="2"><div id="sc3" class="scrim" style="top:1330px"></div><div class="sp" style="top:1500px;left:-100px"><span id="s3"><b>solid wood</b> · sangat kukuh</span></div></div>
+    <div id="o-s4" class="ov clip" data-start="18.22" data-duration="5.12" data-track-index="2"><div id="sc4" class="scrim" style="top:80px"></div><div class="sp" style="top:250px;left:-70px"><span id="s4">saiz <b>2.5 kaki</b> hingga <b>12 kaki</b></span></div></div>
+    <div id="o-s5" class="ov clip" data-start="23.34" data-duration="5.26" data-track-index="2"><div id="sc5" class="scrim" style="top:80px"></div><div class="sp" style="top:250px;left:320px"><span id="s5"><b>5 warna</b> · ikut tema rumah</span></div></div>
+    <div id="o-s6" class="ov clip" data-start="28.6" data-duration="6.46" data-track-index="2"><div id="sc6" class="scrim" style="top:1280px"></div><div class="sp" style="top:1450px;left:-100px"><span id="s6"><b>satu set</b> lengkap</span></div></div>
+    <div id="o-s7" class="ov clip" data-start="35.06" data-duration="2.64" data-track-index="2"><div id="sc7" class="scrim" style="top:1280px"></div><div class="sp" style="top:1450px;left:-70px"><span id="s7"><b>short C bracket</b> · end cap</span></div></div>
+    <div id="o-s8" class="ov clip" data-start="37.7" data-duration="2.31" data-track-index="2"><div id="sc8" class="scrim" style="top:1280px"></div><div class="sp" style="top:1450px;left:-100px"><span id="s8"><b>skru</b> & <b>wall plug</b></span></div></div>
+    <div id="o-s9" class="ov clip" data-start="40.01" data-duration="7.18" data-track-index="2"><div id="sc9" class="scrim" style="top:80px"></div><div class="sp" style="top:250px;left:340px"><span id="s9">tengah <b>promo</b></span></div></div>
+    <div id="o-s10" class="ov clip" data-start="47.19" data-duration="2.32" data-track-index="2"><div id="sc10" class="scrim" style="top:80px"></div><div class="sp" style="top:250px;left:340px"><span id="s10">pilih <b>saiz</b> & <b>warna</b></span></div></div>
+    <div id="o-s11" class="ov clip" data-start="49.51" data-duration="2.34" data-track-index="2"><div id="sc11" class="scrim" style="top:80px"></div><div class="sp" style="top:250px;left:360px"><span id="s11"><b>tengok harga</b> sekarang</span></div></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hsc", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0);
+    tl.fromTo("#hk-s", { opacity: 0, scale: 1.25, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.08);
+    tl.fromTo("#hk-b", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.3);
+    tl.to("#hk-b", { scale: 1.1, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 1.28);
+    tl.to(["#hk-s", "#hk-b", "#hsc"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 4.14);
+    tl.fromTo("#sc1", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 4.42);
+    tl.fromTo("#s1", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 4.45);
+    tl.to(["#s1", "#sc1"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 8.04);
+    tl.fromTo("#sc2", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 10.48);
+    tl.fromTo("#s2", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 10.51);
+    tl.to(["#s2", "#sc2"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 12.46);
+    tl.fromTo("#sc3", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 12.62);
+    tl.fromTo("#s3", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 12.65);
+    tl.to(["#s3", "#sc3"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 16.99);
+    tl.fromTo("#sc4", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 18.22);
+    tl.fromTo("#s4", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 18.25);
+    tl.to(["#s4", "#sc4"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 23.18);
+    tl.fromTo("#sc5", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 23.34);
+    tl.fromTo("#s5", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 23.37);
+    tl.to(["#s5", "#sc5"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 28.44);
+    tl.fromTo("#sc6", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 28.6);
+    tl.fromTo("#s6", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 28.63);
+    tl.to(["#s6", "#sc6"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 34.9);
+    tl.fromTo("#sc7", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 35.06);
+    tl.fromTo("#s7", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 35.09);
+    tl.to(["#s7", "#sc7"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 37.54);
+    tl.fromTo("#sc8", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 37.7);
+    tl.fromTo("#s8", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 37.73);
+    tl.to(["#s8", "#sc8"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 39.85);
+    tl.fromTo("#sc9", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 40.01);
+    tl.fromTo("#s9", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 40.04);
+    tl.to(["#s9", "#sc9"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 47.03);
+    tl.fromTo("#sc10", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 47.19);
+    tl.fromTo("#s10", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 47.22);
+    tl.to(["#s10", "#sc10"], { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 49.35);
+    tl.fromTo("#sc11", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 49.51);
+    tl.fromTo("#s11", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 49.54);
+
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
