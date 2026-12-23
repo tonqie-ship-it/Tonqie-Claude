@@ -1,0 +1,158 @@
+{
+ "total": 63.61,
+ "clips": [
+  [
+   "hook_0",
+   "hook",
+   0,
+   0.0,
+   11.62,
+   1.0,
+   1.06,
+   538,
+   10.32,
+   1.12
+  ],
+  [
+   "asing_0",
+   "asing",
+   0,
+   11.62,
+   10.49,
+   1.0,
+   1.06,
+   538,
+   null,
+   null
+  ],
+  [
+   "patut_0",
+   "patut",
+   0,
+   22.11,
+   4.45,
+   1.14,
+   1.08,
+   538,
+   null,
+   null
+  ],
+  [
+   "kompatmen_0",
+   "kompatmen",
+   0,
+   26.56,
+   12.66,
+   1.0,
+   1.06,
+   1056,
+   29.3,
+   1.12
+  ],
+  [
+   "cabut_0",
+   "cabut",
+   0,
+   39.22,
+   13.3,
+   1.14,
+   1.08,
+   1056,
+   null,
+   null
+  ],
+  [
+   "cta_0",
+   "cta",
+   0,
+   52.52,
+   11.09,
+   1.0,
+   1.06,
+   538,
+   56.12,
+   1.12
+  ]
+ ],
+ "pills": [
+  [
+   11.62,
+   15.69,
+   "<b>asingkan</b> barang kecil",
+   150
+  ],
+  [
+   15.69,
+   20.31,
+   "beg <b>lebih tersusun</b>",
+   150
+  ],
+  [
+   20.31,
+   22.11,
+   "<b>senang</b> nak cari",
+   150
+  ],
+  [
+   22.11,
+   26.56,
+   "korang patut ada <b>travel organizer bag</b>",
+   150
+  ],
+  [
+   28.62,
+   30.9,
+   "banyak <b>kompartmen khas</b>",
+   1570
+  ],
+  [
+   30.9,
+   34.8,
+   "bahagian atas \u00b7 <b>underwear</b>",
+   1570
+  ],
+  [
+   34.8,
+   39.22,
+   "bahagian bawah \u00b7 <b>bra</b> \u00b7 ruang besar",
+   150
+  ],
+  [
+   41.08,
+   42.22,
+   "pouch <b>boleh cabut</b>",
+   1570
+  ],
+  [
+   42.22,
+   46.36,
+   "ada <b>zip</b> \u00b7 letak toiletries",
+   150
+  ],
+  [
+   46.36,
+   48.6,
+   "kain <b>waterproof</b>",
+   1560
+  ],
+  [
+   48.6,
+   52.52,
+   "<b>oxford fabric</b> \u00b7 tahan koyak",
+   1560
+  ],
+  [
+   52.52,
+   59.12,
+   "harga <b>sangat murah</b>",
+   1450
+  ],
+  [
+   59.12,
+   63.61,
+   "<b>pilih warna</b> \u00b7 tengok harga",
+   1450
+  ]
+ ],
+ "hook_end": 11.62
+}
