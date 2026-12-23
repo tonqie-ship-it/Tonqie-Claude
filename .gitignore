@@ -32,3 +32,12 @@ bidai/snap/
 bidai/thumbnail/snap/
 bidai/thumbnail/.hyperframes/
 bidai/*-preview.mp4
+spoon-rest/assets/footage/
+spoon-rest/assets/bgm/
+spoon-rest/renders/
+spoon-rest/.hyperframes/
+spoon-rest/.transcode-cache/
+spoon-rest/snap/
+spoon-rest/thumbnail/snap/
+spoon-rest/thumbnail/.hyperframes/
+spoon-rest/*-preview.mp4
