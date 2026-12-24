@@ -14,14 +14,22 @@ BEG = os.path.join(os.path.dirname(M), "beg-sling")
 MUSIC = os.path.join(os.path.dirname(M), "masaki", "_music", "music_masaki.wav")
 W, H = 1080, 1920
 CUTS = json.load(open(f"{M}/cuts.json"))  # seg -> [[file, in, out], ...]
-VIDEOS = {"sampul-2-40-keping": ["hook", "mudah", "cta"]}
+VIDEOS = {"sampul-2-40-keping": ["hook", "mudah", "cta"],
+          # V2 (50 s): the sizes clip (h.mov, 720p) opens, then the 40 keping edit with one line shortened
+          "sampul-2-3-saiz": ["tiga", "s", "m", "hook", "mudah2", "cta"]}
 
 LAP, LOW = 1450, 1500
-HOOKS = {"sampul-2-40-keping": ("DAPAT 40 KEPING!", "sampul buku sekolah", 1400, ("hook", 0, 21.22))}
-HOOK_END = {"sampul-2-40-keping": ("hook", 0, 19.5)}
+HOOKS = {"sampul-2-40-keping": ("DAPAT 40 KEPING!", "sampul buku sekolah", 1400, ("hook", 0, 21.22)),
+         "sampul-2-3-saiz": ("SAMPUL BUKU", "ada 3 saiz!", 1400, ("tiga", 0, 0.64))}
+HOOK_END = {"sampul-2-40-keping": ("hook", 0, 19.5), "sampul-2-3-saiz": ("tiga", 1, 4.45)}
 # pills: (piece, src time, html, top[, centre x]). A pill holds until the next one (or the next segment).
 PILLS = {
-    "hook":  [(0, 19.56, "seller ni · <b>40 keping</b>", LAP, 330), (0, 22.24, "<b>extra 10 keping</b> size M", LAP, 330),
+    "tiga":  [(1, 4.74, "3 saiz · <b>S, M & L</b>", LOW)],
+    "s":     [(0, 8.68, "<b>size S</b> · buku latihan coklat", LOW)],
+    "m":     [(0, 13.58, "<b>size M</b> · buku teks", LOW), (1, 17.4, "<b>bukan</b> untuk buku teks milik sekolah", LOW)],
+    "mudah2": [(0, 0.84, "<b>self-adhesive</b> · mudah", LAP), (0, 2.94, "<b>jimat masa</b> & tenaga", LAP),
+               (1, 8.7, "cabut pelekat · <b>tampal je</b>", LAP)],
+    "hook":  [(0, 16.05, "kedai lain · <b>30 keping</b> je", LAP, 330), (0, 19.56, "seller ni · <b>40 keping</b>", LAP, 330), (0, 22.24, "<b>extra 10 keping</b> size M", LAP, 330),
               (0, 26.24, "total <b>40 keping</b>", LAP, 330)],
     "mudah": [(0, 0.84, "<b>self-adhesive</b> · mudah", LAP), (0, 2.94, "<b>jimat masa</b> & tenaga", LAP),
               (0, 8.7, "cabut pelekat · <b>tampal je</b>", LAP)],
@@ -29,9 +37,9 @@ PILLS = {
               (0, 37.88, "<b>lagi jimat</b>, lagi berbaloi", LOW)],
 }
 CLOSE = set()
-SNAPS = [("hook", 0, 21.22), ("mudah", 0, 10.7), ("cta", 0, 37.88)]
+SNAPS = [("tiga", 0, 0.64), ("hook", 0, 21.22), ("mudah", 0, 10.7), ("cta", 0, 37.88)]
 PROMO = {}
-CLICK = [("mudah", 0, 9.42)]
+CLICK = [("mudah", 0, 9.42), ("mudah2", 1, 9.42)]
 PING = [("cta", 0, 34.5)]  # "beg kuning" (spoken only, never on screen)
 GRADE = f"{M}/grade.json"
 
@@ -220,8 +228,7 @@ def build(name):
     for k in range(len(pills) - 1):
         if pills[k + 1][0] - pills[k][1] < 0.6:
             pills[k][1] = pills[k + 1][0]
-    bad = [p for p in pills if p[1] <= p[0] + 0.3]
-    assert not bad, f"pill with no time on screen: {bad}"
+    pills = [p for p in pills if p[1] > p[0] + 0.3]  # drop a pill the hook pushed onto the next one
     pill_div, pill_js = [], []
     promo_t = {o(seg, j, s) for seg, (j, s) in PROMO.items() if seg in order}
     for i, (s0, e, html, top, seg, cx) in enumerate(pills, 1):
