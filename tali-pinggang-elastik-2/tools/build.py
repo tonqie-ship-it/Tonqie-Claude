@@ -29,7 +29,7 @@ SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low u
     ("sx-notif", "notif-soft", 40.4, 2.4, 0.1),
 ]
 FLASH = [("fl1", 4.0333, 0.12), ("fl2", 11.3333, 0.12), ("fl3", 14.5, 0.12), ("fl4", 24.6333, 0.09)]
-SWEEP = [("sw1", 16.9333, 0.5), ("sw2", 33.9333, 0.5)]  # talking <-> close-up: a warm light leak passes over the cut
+SWEEP = [("sw1", 16.9333, 0.5), ("sw2", 33.9333, 0.5)]  # talking <-> close-up: a neutral light leak passes over the cut
 MUSIC = os.path.exists(f"{P}/assets/bgm/track.wav")
 
 
@@ -92,9 +92,9 @@ index = f'''<!doctype html>
       .cam {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; overflow: hidden; }}
       .cam video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
       .flash {{ position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 40; mix-blend-mode: screen;
-        background: radial-gradient(110% 70% at 50% 35%, rgba(255,246,232,1) 0%, rgba(255,240,225,0.5) 50%, rgba(255,240,225,0) 85%); }}
+        background: radial-gradient(110% 70% at 50% 35%, rgba(246,249,255,1) 0%, rgba(238,244,255,0.5) 50%, rgba(238,244,255,0) 85%); }}
       .sweep {{ position: absolute; left: -200px; top: -100px; width: 1480px; height: 2120px; opacity: 0; pointer-events: none; z-index: 41; mix-blend-mode: screen;
-        background: linear-gradient(100deg, rgba(255,214,160,0) 8%, rgba(255,214,160,0.55) 34%, rgba(255,244,226,1) 50%, rgba(255,205,150,0.55) 66%, rgba(255,205,150,0) 92%); }}
+        background: linear-gradient(100deg, rgba(214,228,250,0) 8%, rgba(214,228,250,0.55) 34%, rgba(248,251,255,1) 50%, rgba(214,228,250,0.55) 66%, rgba(214,228,250,0) 92%); }}
     </style>
   </head>
   <body>

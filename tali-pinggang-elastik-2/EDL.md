@@ -14,5 +14,5 @@ the voice is one continuous track (high-pass 70 Hz, close-up voice-over lifted ~
 | c06_saiz | 739–1018 | 24.63–33.93 | lelaki, perempuan; 3 pilihan saiz; design simple (close-up) | 3 pills |
 | c07_cta | 1018–1288 | 33.93–42.93 | tengah promo, dapat bawah RM15, grab sementara ada stok | 3 pills |
 
-Text in the lower band, as in the first elastic-belt edit. Transitions: warm light sweep at 16.93 and 33.93 (talking <-> close-up), soft flash with a
+Text in the lower band, as in the first elastic-belt edit. Transitions: neutral light sweep at 16.93 and 33.93 (talking <-> close-up), soft flash with a
 zoom change on the other cuts. Music under the voice at 0.22, lifted in the silent pauses.
