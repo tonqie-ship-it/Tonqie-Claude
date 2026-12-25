@@ -20,4 +20,4 @@ the voice is one continuous track (`assets/voice/voice.wav`: high-pass 70 Hz, ni
 
 Text in one compact stack at the top, above her face, so the bulb stays clear. Transitions: a warm light sweep where the scene changes
 (9.67, 23.4, 34.2) and a soft flash with a zoom change on the other cuts. SFX: the soft set (`tools/sfx.py`) plus a quiet switch click when the lamp
-goes off / on. Music under the voice at 0.2.
+goes off / on. Music under the voice at 0.22, lifted in the three silent pauses.

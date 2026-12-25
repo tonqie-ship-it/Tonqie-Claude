@@ -12,7 +12,9 @@ FR = [  # id, first frame, end frame, origin   (= source frames: nothing is remo
     ("c05_7meter", 702, 910, PROD), ("c06_suis", 910, 1000, PROD), ("c07_nyala", 1000, 1026, PROD), ("c08_consider", 1026, 1210, FACE),
     ("c09_siap", 1210, 1295, FACE), ("c10_watt", 1295, 1581, FACE), ("c11_murah", 1581, 1776, FACE),
 ]
-CLIPS = [(c, round(a / 30, 4), round((b - a) / 30, 4), o) for c, a, b, o in FR]
+# starts sit 1-2 ms before the frame time: a start rounded up (9.667 > 290/30) leaves one black frame on the cut
+T0 = lambda f: 0 if f == 0 else int(f / 30 * 1000 - 1) / 1000
+CLIPS = [(c, T0(a), round((59.2 if b == 1776 else T0(b)) - T0(a), 3), o) for c, a, b, o in FR]
 TOTAL = 59.2
 BROLL = []
 SNAPS = [("c01_hook", 2.66, 1.1), ("c05_7meter", 26.3, 1.1), ("c09_siap", 42.1, 1.1), ("c10_watt", 47.6, 1.1), ("c11_murah", 54.18, 1.1)]  # "tak perlu", "7 meter", "suis", "sangat terang", "murah"
@@ -74,7 +76,7 @@ for sid, f, st, du, vol in SFX:
     auds.append(f'      <audio id="{sid}" class="clip" src="assets/sfx/{f}.mp3" data-start="{r(st)}" data-duration="{r(du)}" data-volume="{vol}" data-fade-out="0.12" data-track-index="{L}"></audio>')
 auds.append(f'      <audio id="voice" class="clip" src="assets/voice/voice.wav" data-start="0" data-duration="{r(TOTAL)}" data-volume="1" data-track-index="8"></audio>')
 if MUSIC:
-    auds.append(f'      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0" data-duration="{r(TOTAL)}" data-volume="0.2" data-fade-in="0.3" data-fade-out="1.2" data-track-index="9"></audio>')
+    auds.append(f'      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0" data-duration="{r(TOTAL)}" data-volume="0.22" data-fade-in="0.3" data-fade-out="1.2" data-track-index="9"></audio>')
 
 flashes = "\n".join(f'      <div id="{f}" class="flash"></div>' for f, *_ in FLASH)
 flashes += "\n" + "\n".join(f'      <div id="{w}" class="sweep"></div>' for w, *_ in SWEEP)

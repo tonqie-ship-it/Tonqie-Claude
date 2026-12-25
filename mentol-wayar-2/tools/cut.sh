@@ -13,4 +13,4 @@ cut() { n=$1; a=$2; b=$3   # frame numbers at 30 fps
 cut c01_hook 0 145 & cut c02_kos 145 290 & cut c03_gelap 290 662 & wait
 cut c04_kandang 662 702 & cut c05_7meter 702 910 & cut c06_suis 910 1000 & cut c07_nyala 1000 1026 & wait
 cut c08_consider 1026 1210 & cut c09_siap 1210 1295 & cut c10_watt 1295 1581 & cut c11_murah 1581 1776 & wait
-ffmpeg -nostdin -v error -y -i "$S" -vn -t 59.2 -af "highpass=f=70,volume='if(between(t,9.8,33.3),1.2,0.85)':eval=frame,alimiter=limit=0.84:level=false,aresample=48000" -ac 2 "$D/voice/voice.wav" && echo voice ok
+ffmpeg -nostdin -v error -y -i "$S" -vn -t 59.2 -af "highpass=f=70,volume='if(between(t,9.8,33.3),1.45,1.03)':eval=frame,alimiter=limit=0.8:level=false,aresample=48000" -ac 2 "$D/voice/voice.wav" && echo voice ok
