@@ -1,6 +1,6 @@
 #!/bin/bash
-# The user already cut this video. Nothing is removed: the picture is split only at her own cuts (muted, frame-exact),
-# and her voice is kept as one continuous track (light high-pass, 1.5 dB down and a peak limiter, so music and SFX have headroom).
+# The user already cut this video. Nothing is removed: the picture is split only at the user's cuts (muted, frame-exact),
+# and the voice is kept as one continuous track (light high-pass, 1.5 dB down and a peak limiter, so music and SFX have headroom).
 S=/tmp/claude-0/s/374207696616/scratchpad/f11/src/src.mp4
 D="$(cd "$(dirname "$0")/.." && pwd)/assets"
 cut() { n=$1; a=$2; b=$3   # frame numbers at 30 fps

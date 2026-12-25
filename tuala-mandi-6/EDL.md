@@ -1,8 +1,8 @@
 # Tuala Mandi 6 — EDL (style telekung, user's own cut)
 
 Source: Drive file `12PEFxAABDYFpV_mMw4gU93uxsLuEf277` (2160x3840 30p, SDR BT.709, 47.47 s, 1424 frames), already cut by the user.
-Nothing is removed or re-ordered. The picture is split only at her own cuts (frame-exact) so each can get a transition;
-her voice is one continuous track (`assets/voice/voice.wav`: high-pass 70 Hz, -1.5 dB, peak limiter).
+Nothing is removed or re-ordered. The picture is split only at the user's cuts (frame-exact) so each can get a transition;
+the voice is one continuous track (`assets/voice/voice.wav`: high-pass 70 Hz, -1.5 dB, peak limiter).
 Added: motion text, soft SFX, music, a light flash + zoom change at each cut, and the grade.
 
 | Clip | Frames | Time | She says | Pill |

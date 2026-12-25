@@ -1,6 +1,6 @@
 # Tuala Mandi 6 (style telekung)
 
-TikTok affiliate edit, 47 s, cut by the user herself: her cuts and voice are kept; only motion text, transitions at her cuts, the grade, soft music and the quiet soft SFX set are added. Every line on screen is something she says.
+TikTok affiliate edit, 47 s, cut by the user: the cuts and voice are kept; only motion text, transitions at the cuts, the grade, soft music and the quiet soft SFX set are added. Every line on screen is something she says.
 
 Rebuild:
 ```
