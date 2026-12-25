@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tuala Mandi 6 (style telekung) index.html generator. The user cut this video: the cuts and the voice are kept as they are;
-only motion text, SFX, music, transitions at her cuts and the grade are added. Picture clips are muted; the voice is one continuous track.
+only motion text, SFX, music, transitions at the cuts and the grade are added. Picture clips are muted; the voice is one continuous track.
 Usage: python3 -I tools/build.py <project_dir>, then tools/grade.sh (regenerating wipes the grade)."""
 import os, sys
 
