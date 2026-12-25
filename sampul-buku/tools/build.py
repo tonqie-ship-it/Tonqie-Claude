@@ -16,19 +16,25 @@ FR = [  # id, first frame, end frame, origin   (= source frames: nothing is remo
 T0 = lambda f: 0 if f == 0 else int(f / 30 * 1000 - 1) / 1000
 TOTAL = 54.133
 CLIPS = [(c, T0(a), round((TOTAL if b == 1624 else T0(b)) - T0(a), 3), o) for c, a, b, o in FR]
-BROLL = []
-SNAPS = [("c01_hook", 4.14, 1.11), ("c05_saiz", 28.69, 1.12), ("c06_guna", 37.17, 1.12), ("c07_grab", 49.63, 1.12)]  # "10 keping lagi", "40 keping", "tampal", "berbaloi"
+BF = [  # b-roll over the talking shots: id, first frame, end frame, origin (tools/broll.py)
+    ("b1_buku", 388, 452, "50% 60%"), ("b2_kecil", 452, 482, "50% 30%"), ("b3_sederhana", 482, 516, "50% 30%"), ("b4_besar", 516, 556, "50% 30%"),
+    ("b5_cabut", 1029, 1084, "50% 60%"), ("b6_tekan", 1084, 1115, "50% 60%"), ("b7_tampal", 1115, 1190, "60% 50%"), ("b8_siap", 1190, 1258, "50% 40%"),
+    ("b9_sampul", 1326, 1392, "60% 40%"),
+]
+BROLL = [(c, T0(a), round(T0(b) - T0(a), 3), o) for c, a, b, o in BF]
+SNAPS = [("c01_hook", 4.14, 1.11), ("c05_saiz", 28.69, 1.12), ("c06_guna", 33.33, 1.11), ("c07_grab", 49.63, 1.12)]  # "10 keping lagi", "40 keping", "jenis stiker", "berbaloi"
 SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
     ("sx-chime", "chime-soft", 0.15, 2.5, 0.15), ("sx-blp1", "bloop", 4.12, 0.24, 0.15), ("sx-sw1", "swish", 6.1, 0.5, 0.12),
     ("sx-spk", "chime-soft", 7.1, 2.5, 0.1), ("sx-sw2", "swish", 8.2, 0.5, 0.14), ("sx-tok1", "tok", 10.34, 0.26, 0.13),
     ("sx-tok2", "tok", 14.0, 0.26, 0.13), ("sx-tok3", "tok", 17.54, 0.26, 0.13), ("sx-sw3", "swish", 20.93, 0.5, 0.1),
     ("sx-tok4", "tok", 21.59, 0.26, 0.15), ("sx-tok5", "tok", 24.07, 0.26, 0.15), ("sx-tok6", "tok", 26.73, 0.26, 0.15),
     ("sx-chime2", "chime-soft", 28.67, 2.5, 0.13), ("sx-sw4", "swish", 31.27, 0.5, 0.11), ("sx-tok7", "tok", 33.31, 0.26, 0.13),
-    ("sx-sw5", "swish", 34.5, 0.5, 0.09), ("sx-clk1", "click-soft", 37.15, 0.39, 0.14), ("sx-tok8", "tok", 40.65, 0.26, 0.13),
+    ("sx-swb1", "swish", 12.83, 0.5, 0.1), ("sx-tok10", "tok", 15.5, 0.26, 0.13), ("sx-tok11", "tok", 16.58, 0.26, 0.13), ("sx-swb2", "swish", 44.1, 0.5, 0.08), ("sx-sw5", "swish", 34.2, 0.5, 0.12), ("sx-clk1", "click-soft", 37.15, 0.39, 0.14), ("sx-tok8", "tok", 40.65, 0.26, 0.13),
     ("sx-sw6", "swish", 41.77, 0.5, 0.14), ("sx-blp2", "bloop", 43.13, 0.24, 0.14), ("sx-tok9", "tok", 45.67, 0.26, 0.12),
     ("sx-blp3", "bloop", 49.61, 0.24, 0.15), ("sx-sw7", "swish", 50.63, 0.5, 0.11), ("sx-notif", "notif-soft", 51.7, 2.4, 0.09),
 ]
-FLASH = [("fl1", 6.2, 0.12), ("fl2", 20.3667, 0.06), ("fl3", 21.0333, 0.08), ("fl4", 31.3667, 0.11), ("fl5", 50.7333, 0.11)]
+FLASH = [("fl1", 6.2, 0.12), ("fl2", 20.3667, 0.06), ("fl3", 21.0333, 0.08), ("fl4", 31.3667, 0.11), ("fl5", 50.7333, 0.11),
+         ("fl6", 12.9333, 0.09), ("fl7", 34.3, 0.1), ("fl8", 44.2, 0.07)]  # fl6-8: into the b-roll
 SWEEP = [("sw1", 8.3667, 0.42), ("sw2", 41.9333, 0.42)]  # new topic / call to action: a neutral light leak passes over the cut
 MUSIC = os.path.exists(f"{P}/assets/bgm/track.wav")
 

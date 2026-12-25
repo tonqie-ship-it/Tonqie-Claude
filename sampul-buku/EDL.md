@@ -14,4 +14,16 @@ Nothing is removed or re-ordered. The picture is split only at the user's cuts (
 | c07_grab | 1258–1522 | 41.93–50.73 | mana nak grab; sampul buku sekolah anak; berbaloi | 3 pills |
 | c08_cta | 1522–1624 | 50.73–54.13 | cepat buat pilihan saiz; tengok sendiri harga | 2 pills |
 
+B-roll (user's second upload, 32.7 s wrapping demo) laid over the talking shots; the voice runs on underneath, the b-roll's own sound is not used.
+Name, class and school on the covers are blurred in tools/broll.py.
+
+| B-roll | Frames | Time | Over the words |
+|---|---|---|---|
+| b1 book laid on the sheets | 388–452 | 12.93–15.07 | buku sekolah berlainan saiz |
+| b2, b3, b4 small, medium, large book | 452–482–516–556 | 15.07–18.53 | saiz S, sederhana, besar |
+| b5 backing peeled off | 1029–1084 | 34.30–36.13 | cabut saja stiker dia |
+| b6, b7 pressed on | 1084–1115–1190 | 36.13–39.67 | tampal pada buku sekolah |
+| b8 finished book | 1190–1258 | 39.67–41.93 | jimat tenaga, jimat masa |
+| b9 backing on the second cover | 1326–1392 | 44.20–46.40 | sampul buku untuk buku sekolah anak |
+
 Text sits low on her skirt, inside the area TikTok leaves clear. Transitions: neutral light sweep at 8.37 and 41.93, soft flash with a zoom change on the other cuts.

@@ -7,6 +7,7 @@ Rebuild:
 ```
 python3 -I tools/sfx.py . <hyperframes>/dist/skills/media-use/audio/assets/sfx
 tools/cut.sh <source clip>
+python3 -I tools/broll.py <b-roll clip> .
 tools/music.sh <raw MusicGen wav>
 python3 -I tools/build.py .
 python3 -I tools/overlays.py . ../.claude/skills/tiktok-affiliate-edit/templates/overlays_aesthetic.html
