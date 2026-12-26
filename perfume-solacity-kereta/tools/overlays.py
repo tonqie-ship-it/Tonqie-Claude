@@ -1,6 +1,6 @@
 import sys
 P = sys.argv[1]  # usage: python3 -I tools/overlays.py <project> <skill>/templates/overlays_aesthetic.html
-TOTAL = 55.467
+TOTAL = 65.767
 TITLE_START = 6.1
 # id, start, end(out tween time or None = hold), html, pulse time   (only what she says on camera)
 PILLS = [
@@ -20,7 +20,11 @@ PILLS = [
     ("s14", 42.36, 46.5, "boleh tahan <b>8 sehingga 10 jam</b>", 44.68),
     ("s15", 47.15, 51.3, "kalau beli yang <b>100ml</b> macam ni", 48.98),
     ("s16", 51.6, 53.25, "dapat <b>free 2 botol</b> lagi", 52.62),
-    ("s17", 53.42, None, "free <b>2 botol</b> · saiz <b>3ml</b>", 53.84),
+    ("s17", 53.42, 55.3, "free <b>2 botol</b> · saiz <b>3ml</b>", 53.84),
+    ("c1", 55.72, 58.9, "nak cuba <b>bau mewah</b> macam ni?", 57.68),
+    ("c2", 59.14, 61.3, "<b>klik</b> je kat bawah ni", 59.5),
+    ("c3", 61.6, 62.72, "buat <b>pilihan saiz</b>", 62.36),
+    ("c4", 62.92, None, "tengok dapat <b>harga berapa</b>", 63.62),
 ]
 def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
 divs, js = [], []

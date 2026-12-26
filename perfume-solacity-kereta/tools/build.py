@@ -3,7 +3,7 @@
 tools/render.sh renders only the text (transparent) and lays it over that picture. Usage: python3 -I tools/build.py <project_dir>"""
 import os, sys
 P = sys.argv[1]
-TOTAL = 55.467
+TOTAL = 65.767
 SFX = [  # id, file, start, vol: swishes at the bigger transitions, taps on key words
     ("sw266", "swish", 8.702, 0.13),
     ("sw325", "swish", 10.668, 0.09),
@@ -37,8 +37,14 @@ SFX = [  # id, file, start, vol: swishes at the bigger transitions, taps on key 
     ("tok10", "tok", 48.96, 0.12),
     ("chime3", "chime-soft", 52.6, 0.12),
     ("tok11", "tok", 53.8, 0.11),
+    ("sw1664", "swish", 55.302, 0.12),
+    ("blp8", "bloop", 57.66, 0.12),
+    ("tok12", "tok", 59.5, 0.13),
+    ("tok13", "tok", 62.34, 0.12),
+    ("blp9", "bloop", 63.6, 0.13),
+    ("notif", "notif-soft", 64.3, 0.07),
 ]
-DUR = {"chime-soft": 2.5, "bloop": 0.24, "tok": 0.26, "notif-soft": 2.4, "swish": 0.50}
+DUR = {"chime-soft": 2.5, "bloop": 0.24, "tok": 0.26, "notif-soft": 1.45, "swish": 0.50}
 r = lambda x: f"{x:.3f}".rstrip("0").rstrip(".")
 auds, lanes = [], {}
 for sid, f, st, vol in SFX:

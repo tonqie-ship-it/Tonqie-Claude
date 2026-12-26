@@ -1,4 +1,4 @@
-# Perfume Solacity Dusk Anchor, in the car (55.5 s, style telekung)
+# Perfume Solacity Dusk Anchor, in the car (65.8 s, style telekung)
 
 The user cut the talking video (720x1280, 30 fps) and sent five product clips (60 fps) for b-roll. Her cuts, length and words are unchanged; her voice keeps
 running under the b-roll, the clips' own sound is not used.
@@ -13,8 +13,10 @@ running under the b-roll, the clips' own sound is not used.
 | 48.50-50.77 | "beli yang 100ml" | b5: from the sachets to the bottle |
 | 52.33-54.00 | "2 botol lagi" | b2: the two 3 ml vials |
 
+From 55.47 the video closes with the user's call-to-action clip (own voice, 0.65-10.95 s of it, brought in 14-19 % to match the main framing).
+
 ```
-tools/compose.sh <main clip> <folder with b1..b5.mp4>     # picture: b-roll, transitions, slow push, light cool grade
+tools/compose.sh <main clip> <folder with b1..b5.mp4 and cta.mp4>     # picture: b-roll, transitions, slow push, light cool grade
 tools/music.sh <raw MusicGen wav>
 python3 -I tools/build.py .
 python3 -I tools/overlays.py . ../.claude/skills/tiktok-affiliate-edit/templates/overlays_aesthetic.html
