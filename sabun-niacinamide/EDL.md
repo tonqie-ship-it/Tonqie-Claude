@@ -23,7 +23,7 @@ Zoom anchored near the top of frame so her face moves down, away from the text, 
 Music under the voice at 0.2. SFX: the soft set (`tools/sfx.py`), kept low.
 
 ## Listing screenshots (from the user)
-Shown as cards over a soft cream background while she talks about checking the seller (her voice runs on):
+Shown as small pop-up cards in the upper-left corner (she stays on screen) while she talks about checking the seller:
 
 | Card | Timeline | Image | Mark |
 |---|---|---|---|

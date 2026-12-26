@@ -34,8 +34,9 @@ SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
 ]
 FLASH = [("fl1", 4.2, 0.14), ("fl2", 20.33, 0.16), ("fl3", 41.883, 0.14), ("fl4", 59.273, 0.14)]
 # Listing screenshots from the user: four listings the user says are fake, then the original shop (the user's own call).
+# Small pop-up cards in the upper-left corner, over the background beside her face (user: "pop screen kecil je").
 # id, image, start, dur, kind, row (0-1 of image height the arrow points at), image w, h
-CW, CTOP = 620, 480
+CW, CLEFT, CTOP = 280, 36, 540
 CARDS = [
     ("f1", "fake1.jpg", 11.0, 2.27, "fake", 0.815, 1290, 1693),
     ("f2", "fake2.jpg", 13.27, 2.27, "fake", 0.823, 1290, 1707),
@@ -43,7 +44,7 @@ CARDS = [
     ("f4", "fake4.jpg", 17.81, 2.27, "fake", 0.735, 1290, 1810),
     ("o1", "original.jpg", 55.0, 4.1, "ori", 0.145, 1223, 1240),
 ]
-CARD_BG = [("bgF", 11.0, 9.08), ("bgO", 55.0, 4.1)]
+CARD_BG = []  # no full-screen background: she stays on screen
 for cid, img, st, du, kind, row, iw, ih in CARDS:  # each card: bloop in, soft tok on the stamp
     SFX.append((f"sx-{cid}a", "bloop", st + 0.02, 0.24, 0.14))
     SFX.append((f"sx-{cid}b", "tok", st + 0.5, 0.26, 0.17))
@@ -83,18 +84,18 @@ for cid, img, st, du, kind, row, iw, ih in CARDS:
     h = round(CW * ih / iw)
     ay = round(CTOP + row * h)
     label, col = ("FAKE", "#e0393e") if kind == "fake" else ("ORIGINAL", "#2e9e5b")
-    sy = CTOP + 40 if kind == "fake" else CTOP + h + 30  # ORIGINAL sits under the card, clear of the listing
-    sx = 560 if kind == "fake" else 375
+    sy = CTOP + 14 if kind == "fake" else CTOP + h + 16  # FAKE on the card banner; ORIGINAL under the card, clear of the listing
+    sx = 150 if kind == "fake" else 120
     vids.append(f'''      <div id="{cid}" class="clip ov" data-start="{r(st)}" data-duration="{r(du)}" data-track-index="11" style="z-index:35">
-        <div id="{cid}-c" class="card" style="top:{CTOP}px; height:{h}px"><img src="assets/img/{img}" alt="" /></div>
-        <svg id="{cid}-a" class="arrow" style="top:{ay - 42}px" width="160" height="84" viewBox="0 0 160 84"><path d="M6 28 H96 V8 L154 42 L96 76 V56 H6 Z" fill="{col}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
+        <div id="{cid}-c" class="card" style="left:{CLEFT}px; top:{CTOP}px; height:{h}px"><img src="assets/img/{img}" alt="" /></div>
+        <svg id="{cid}-a" class="arrow" style="top:{ay - 21}px" width="80" height="42" viewBox="0 0 160 84"><path d="M6 28 H96 V8 L154 42 L96 76 V56 H6 Z" fill="{col}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>
         <div id="{cid}-s" class="stamp" style="left:{sx}px; top:{sy}px; background:{col}">{label}</div>
       </div>''')
-    js.append(f'      tl.fromTo("#{cid}-c", {{ opacity: 0, scale: 0.9, y: 30 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(1.6)" }}, {r(st)});')
-    js.append(f'      tl.fromTo("#{cid}-a", {{ opacity: 0, x: -40 }}, {{ opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }}, {r(st + 0.35)});')
-    js.append(f'      tl.to("#{cid}-a", {{ x: 12, duration: 0.3, repeat: 3, yoyo: true, ease: "sine.inOut" }}, {r(st + 0.66)});')
+    js.append(f'      tl.fromTo("#{cid}-c", {{ opacity: 0, scale: 0.5, transformOrigin: "0% 0%" }}, {{ opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }}, {r(st)});')
+    js.append(f'      tl.fromTo("#{cid}-a", {{ opacity: 0, x: -24 }}, {{ opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }}, {r(st + 0.35)});')
+    js.append(f'      tl.to("#{cid}-a", {{ x: 8, duration: 0.3, repeat: 3, yoyo: true, ease: "sine.inOut" }}, {r(st + 0.66)});')
     js.append(f'      tl.fromTo("#{cid}-s", {{ opacity: 0, scale: 1.6, rotation: -14 }}, {{ opacity: 1, scale: 1, rotation: -8, duration: 0.22, ease: "power3.out" }}, {r(st + 0.5)});')
-    js.append(f'      tl.to(["#{cid}-c", "#{cid}-a", "#{cid}-s"], {{ opacity: 0, duration: 0.15 }}, {r(st + du - 0.18)});')
+    js.append(f'      tl.to(["#{cid}-c", "#{cid}-a", "#{cid}-s"], {{ opacity: 0, scale: 0.85, duration: 0.15 }}, {r(st + du - 0.18)});')
 for fid, t, o in FLASH:
     js.append(f'      tl.fromTo("#{fid}", {{ opacity: 0 }}, {{ opacity: {o}, duration: 0.06 }}, {r(max(0, t - 0.06))});')
     js.append(f'      tl.to("#{fid}", {{ opacity: 0, duration: 0.35, ease: "power2.in" }}, {r(t)});')
@@ -124,12 +125,12 @@ index = f'''<!doctype html>
       .cam video {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
       .ov {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; }}
       .cardbg {{ background: radial-gradient(90% 60% at 50% 45%, #f6f0e9 0%, #e8ddd1 70%, #dccfc0 100%); }}
-      .card {{ position: absolute; left: 230px; width: 620px; border-radius: 26px; overflow: hidden; border: 6px solid #fff;
-        box-shadow: 0 24px 60px rgba(60,40,25,0.28); background: #fff; }}
+      .card {{ position: absolute; width: 280px; border-radius: 16px; overflow: hidden; border: 4px solid #fff;
+        box-shadow: 0 14px 34px rgba(30,20,10,0.35); background: #fff; }}
       .card img {{ display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }}
-      .arrow {{ position: absolute; left: 118px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25)); }}
-      .stamp {{ position: absolute; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 44px; letter-spacing: 0.08em;
-        color: #fff; padding: 8px 24px; border: 5px solid #fff; border-radius: 14px; box-shadow: 0 10px 24px rgba(0,0,0,0.25); transform: rotate(-8deg); }}
+      .arrow {{ position: absolute; left: 0px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.25)); }}
+      .stamp {{ position: absolute; font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 28px; letter-spacing: 0.08em;
+        color: #fff; padding: 4px 14px; border: 3px solid #fff; border-radius: 10px; box-shadow: 0 10px 24px rgba(0,0,0,0.25); transform: rotate(-8deg); }}
       .flash {{ position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 40; mix-blend-mode: screen;
         background: radial-gradient(110% 70% at 50% 35%, rgba(255,246,232,1) 0%, rgba(255,240,225,0.5) 50%, rgba(255,240,225,0) 85%); }}
     </style>
