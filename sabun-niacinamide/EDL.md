@@ -21,3 +21,13 @@ Total 67.02 s. Text in the top band (above her face): she holds the soap at ches
 Zoom anchored near the top of frame so her face moves down, away from the text, when a shot zooms in.
 "rawat masalah kulit" stays in her voice but is not put on screen (treatment claim).
 Music under the voice at 0.2. SFX: the soft set (`tools/sfx.py`), kept low.
+
+## Listing screenshots (from the user)
+Shown as cards over a soft cream background while she talks about checking the seller (her voice runs on):
+
+| Card | Timeline | Image | Mark |
+|---|---|---|---|
+| f1–f4 | 11.00–20.08 (2.27 s each) | `assets/img/fake1–4.jpg`: four listings the user says are fake | red arrow at the price row + "FAKE" stamp |
+| o1 | 55.00–59.10 | `assets/img/original.jpg` (top of the shop page) | green arrow at the shop name + "ORIGINAL" stamp, while she says "pergi dekat official shop" |
+
+Which listing is fake or original is the user's call; the video only marks what the user said.
