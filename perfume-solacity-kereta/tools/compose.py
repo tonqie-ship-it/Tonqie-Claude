@@ -12,7 +12,7 @@ BROLL = [  # first frame, end frame, clip, start in the clip (s), speed (the cli
     (453, 504, "b4", 2.45, 0.5, 0.04),   # "mewah"
     (504, 555, "b3", 2.0, 0.5, 0.04),    # "matang"
     (722, 808, "b1", 11.6, 0.5, 0.04),   # "untuk Solacity Dusk Anchor ni"
-    (1215, 1268, "b5", 8.2, 0.5, "up"),   # "jenis EDP": EAU DE PARFUM on the bottle, moved up so the title does not cover it
+    (1215, 1268, "b5", 7.4, 0.5, "up"),   # "jenis EDP": EAU DE PARFUM on the bottle, moved up so the title does not cover it
     (1455, 1523, "b5", 0.15, 1.0, 0),    # "beli yang 100ml"
     (1570, 1620, "b2", 3.95, 1.0, 0),    # "2 botol lagi": the two vials
 ]

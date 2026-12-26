@@ -9,7 +9,7 @@ running under the b-roll, the clips' own sound is not used.
 | 15.10-16.80 | "mewah" | b4: gold logo, slow motion |
 | 16.80-18.50 | "matang" | b3: bottle, box and sachets, slow motion |
 | 24.07-26.93 | "untuk Solacity Dusk Anchor ni" | b1: box and bottle, slow motion |
-| 40.50-42.27 | "jenis EDP" | b5: EAU DE PARFUM 100ml on the bottle |
+| 40.50-42.27 | "jenis EDP" | b5: EAU DE PARFUM 100ml comes into focus, moved up clear of the title |
 | 48.50-50.77 | "beli yang 100ml" | b5: from the sachets to the bottle |
 | 52.33-54.00 | "2 botol lagi" | b2: the two 3 ml vials |
 
