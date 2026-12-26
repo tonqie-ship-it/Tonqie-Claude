@@ -26,4 +26,5 @@ python3 -I tools/build.py .
 python3 -I tools/overlays.py . ../.claude/skills/tiktok-affiliate-edit/templates/overlays_aesthetic.html
 tools/music.sh <raw MusicGen wav>
 tools/render.sh
+python3 -I tools/mix.py index.html mix.wav   # then mux with renders/video.mp4
 ```
