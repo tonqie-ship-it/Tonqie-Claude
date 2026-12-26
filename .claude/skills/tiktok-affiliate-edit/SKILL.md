@@ -83,6 +83,7 @@ Soft, premium look; works music-only (product hands) or with the creator's voice
 ## 6. Thumbnail
 Separate tiny HyperFrames page (`templates/thumbnail_example.html`, `data-no-timeline`): pick a full-res frame from the source (face smiling + product held up), apply the same grade with media-treatment on the `<img>`, top/bottom dark gradient, yellow call-out pill on top, big rotated two-tone title near the bottom, neon ring round the product, one spec chip. Keep text in the centre 3:4 (y 300-1600). Export with `npx hyperframes snapshot --at 0.5 --no-end -o snap` (gives 1080x1920 PNG).
 - Aesthetic thumbnail: `templates/thumbnail_aesthetic.html` (caps line + big script line + one chip with star; copy it, swap `assets/frame.png`, strip old `data-color-grading` with a regex, edit texts by regex - spans carry `data-hf-id`). Text in the lower band when a face is in frame. Two videos of the same product get different frames + script lines.
+- Pick a frame with the mouth closed or a gentle smile and the eyes open, never mid-word with an open mouth (user: "jangan ternganga"). Scan a face-crop contact sheet at 5 fps to find one.
 - Pick frames not in direct sun: clipped highlights cannot be graded back (user said "terlalu terang"). Recover with ffmpeg before the page instead: `curves=all='0/0 0.25/0.2 0.5/0.42 0.75/0.64 1/0.84',colortemperature=temperature=6000`, and then no extra grade.
 
 ## 7. Hashtags / caption
