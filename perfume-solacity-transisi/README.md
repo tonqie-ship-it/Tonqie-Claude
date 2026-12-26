@@ -17,3 +17,13 @@ the bigger moves. Output is 1080x1920.
 | 66.23 | → call to action | neutral light sweep |
 
 `python3 -I tools/transitions.py <source clip> . renders/perfume-solacity-transisi.mp4` (renders are gitignored)
+
+## Text layer (style telekung)
+Added after the user asked for the usual text: hook "KESIAN ABANG-ABANG / selalu tertipu!", title "Solacity Dusk Anchor", 21 lines that follow what she says,
+soft SFX and music. Colour stays as filmed.
+```
+python3 -I tools/build.py .
+python3 -I tools/overlays.py . ../.claude/skills/tiktok-affiliate-edit/templates/overlays_aesthetic.html
+tools/music.sh <raw MusicGen wav>
+tools/render.sh
+```

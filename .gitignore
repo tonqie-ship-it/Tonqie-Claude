@@ -42,3 +42,11 @@ sampul-buku/thumbnail/.hyperframes/
 sampul-buku/*-preview.mp4
 perfume-solacity-transisi/renders/
 perfume-solacity-transisi/*-preview.mp4
+perfume-solacity-transisi/assets/footage/
+perfume-solacity-transisi/assets/voice/
+perfume-solacity-transisi/assets/bgm/
+perfume-solacity-transisi/.hyperframes/
+perfume-solacity-transisi/.transcode-cache/
+perfume-solacity-transisi/snap/
+perfume-solacity-transisi/thumbnail/snap/
+perfume-solacity-transisi/thumbnail/.hyperframes/

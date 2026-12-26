@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #main { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="77.767" data-width="1080" data-height="1920">
+      <video id="main" class="clip" src="assets/footage/main.mp4" data-start="0" data-duration="77.767" data-track-index="0" muted playsinline></video>
+      <div id="overlays" data-composition-id="overlays" data-composition-src="compositions/overlays.html" data-start="0" data-duration="77.767" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <audio id="sx-chime" class="clip" src="assets/sfx/chime-soft.mp3" data-start="0.15" data-duration="2.5" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-blp1" class="clip" src="assets/sfx/bloop.mp3" data-start="2.7" data-duration="0.24" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok1" class="clip" src="assets/sfx/tok.mp3" data-start="6.92" data-duration="0.26" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok2" class="clip" src="assets/sfx/tok.mp3" data-start="9.2" data-duration="0.26" data-volume="0.11" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok3" class="clip" src="assets/sfx/tok.mp3" data-start="12.88" data-duration="0.26" data-volume="0.11" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok4" class="clip" src="assets/sfx/tok.mp3" data-start="16.5" data-duration="0.26" data-volume="0.11" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok5" class="clip" src="assets/sfx/tok.mp3" data-start="18.52" data-duration="0.26" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok6" class="clip" src="assets/sfx/tok.mp3" data-start="23.5" data-duration="0.26" data-volume="0.11" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-chime2" class="clip" src="assets/sfx/chime-soft.mp3" data-start="27.4" data-duration="2.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok7" class="clip" src="assets/sfx/tok.mp3" data-start="30.66" data-duration="0.26" data-volume="0.11" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-blp2" class="clip" src="assets/sfx/bloop.mp3" data-start="34.62" data-duration="0.24" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-blp3" class="clip" src="assets/sfx/bloop.mp3" data-start="36.96" data-duration="0.24" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-blp4" class="clip" src="assets/sfx/bloop.mp3" data-start="38.86" data-duration="0.24" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok8" class="clip" src="assets/sfx/tok.mp3" data-start="44.74" data-duration="0.26" data-volume="0.12" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok9" class="clip" src="assets/sfx/tok.mp3" data-start="49.26" data-duration="0.26" data-volume="0.12" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok10" class="clip" src="assets/sfx/tok.mp3" data-start="51.52" data-duration="0.26" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-blp5" class="clip" src="assets/sfx/bloop.mp3" data-start="56.08" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok11" class="clip" src="assets/sfx/tok.mp3" data-start="59.96" data-duration="0.26" data-volume="0.12" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-chime3" class="clip" src="assets/sfx/chime-soft.mp3" data-start="62.38" data-duration="2.5" data-volume="0.12" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok12" class="clip" src="assets/sfx/tok.mp3" data-start="67.52" data-duration="0.26" data-volume="0.11" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-blp6" class="clip" src="assets/sfx/bloop.mp3" data-start="70.84" data-duration="0.24" data-volume="0.13" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-tok13" class="clip" src="assets/sfx/tok.mp3" data-start="73.86" data-duration="0.26" data-volume="0.12" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-notif" class="clip" src="assets/sfx/notif-soft.mp3" data-start="75.3" data-duration="2.4" data-volume="0.08" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="voice" class="clip" src="assets/voice/voice.wav" data-start="0" data-duration="77.767" data-volume="1" data-track-index="8"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
