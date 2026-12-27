@@ -14,7 +14,7 @@ SFX = [  # id, file, start, vol: swishes at the bigger transitions, taps on key 
     ("sw736", "swish", 24.368, 0.08),
     ("sw958", "swish", 31.768, 0.12),
     ("sw1062", "swish", 35.235, 0.11),
-    ("sw1276", "swish", 42.368, 0.1),
+    ("sw1294", "swish", 42.968, 0.1),
     ("sw1343", "swish", 44.602, 0.08),
     ("sw1541", "swish", 51.202, 0.12),
     ("sw1670", "swish", 55.502, 0.06),

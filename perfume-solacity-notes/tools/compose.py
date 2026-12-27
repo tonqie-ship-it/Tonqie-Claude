@@ -15,7 +15,7 @@ BROLL = [  # first frame, end frame, clip, start in the clip (s), speed (the cli
     (609, 667, "b2350", 0.3, 1.0, 1.0, 1.05, 0.6),      # "segar macam citrus"
     (868, 958, "b2336", 8.0, 1.0, 1.0, 1.04, 0.6),      # "bau tengah, yang ini lebih menyerlah"
     (1062, 1145, "b2419", 0.0, 0.5, 1.0, 1.04, 0.5),    # "segar dan sedikit floral"
-    (1276, 1343, "b2419", 9.25, 0.5, 1.2, 1.23, 0.0),   # "lepas perfume tu dah berkembang": anchored at the top so SOLACITY stays below the text
+    (1294, 1343, "b2419", 9.25, 0.5, 1.2, 1.24, 0.0),   # "perfume tu dah berkembang": anchored at the top so SOLACITY stays below the text; follows the bottle to the right
     (1440, 1541, "b2336", 11.6, 0.5, 1.0, 1.05, 0.6),   # "bau kayu ... yang lebih warm"
     (1790, 1876, "b2350", 2.5, 0.5, 1.05, 1.0, 0.6),    # "grab Solacity Dusk Anchor ni"
 ]
@@ -25,7 +25,7 @@ SHOTS = [  # talking shots: first frame, zoom at the start and end (anchored at 
 ]
 CUTS = [  # first frame of the new shot, kind, half length
     (148, "whip_left", 6), (218, "zoom_in", 6), (293, "whip_up", 6), (562, "whip_left", 6), (609, "zoom_in_s", 5), (667, "whip_left", 6), (736, "zoom_out", 6),
-    (868, "mist", 6), (958, "whip_left", 6), (1062, "whip_up", 6), (1145, "mist", 7), (1276, "zoom_in", 6), (1343, "zoom_out", 6), (1440, "mist", 6),
+    (868, "mist", 6), (958, "whip_left", 6), (1062, "whip_up", 6), (1145, "mist", 7), (1294, "zoom_in", 6), (1343, "zoom_out", 6), (1440, "mist", 6),
     (1541, "whip_left", 7), (1670, "zoom_in_s", 5), (1790, "zoom_in", 6), (1876, "whip_up", 6),
 ]
 
@@ -121,7 +121,7 @@ def shot(j):  # graded frame, zoom, anchor
 
 
 def draw(j, w, h):  # numpy picture, w x h
-    a, z, cy = shot(j); h0, w0 = a.shape[:2]; x, y = w0 / 2 * (1 - 1 / z), h0 * cy * (1 - 1 / z)
+    a, z, cy = shot(j); h0, w0 = a.shape[:2]; x, y = w0 * (0.5 + 0.5 * (j - 1294) / 49 if 1294 <= j < 1343 else 0.5) * (1 - 1 / z), h0 * cy * (1 - 1 / z)
     if w < w0: a = cv2.resize(a, (w0 // 2, h0 // 2), interpolation=cv2.INTER_AREA) if w0 >= 2 * w else a; k = a.shape[1] / w0; x, y, w0, h0 = x * k, y * k, w0 * k, h0 * k
     sx, sy = w0 / z / w, h0 / z / h  # source pixels per output pixel
     return cv2.warpAffine(a, np.array([[sx, 0, x + sx / 2 - 0.5], [0, sy, y + sy / 2 - 0.5]]), (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
