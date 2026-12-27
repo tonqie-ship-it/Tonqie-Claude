@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Picture: the user's cut with a slow push per shot, transitions on the cuts and a light, clean grade.
-Usage: python3 -I tools/compose.py <main clip> <out.mp4> [first last]"""
+Usage: python3 -I tools/compose.py <main clip> <out.mp4> [first last]
+Works at the size of the clip: a 720x1280 clip gives 1080x1920, a 2160x3840 clip stays 2160x3840 (blurred transition frames are made at half size)."""
 import subprocess, sys
 import numpy as np
 from PIL import Image
 S, OUT = sys.argv[1:3]
-W, H, OW, OH, TOTAL = 720, 1280, 1080, 1920, 1713
+SW, SH = map(int, subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height", "-of", "csv=p=0:s=x", S], capture_output=True, text=True, check=True).stdout.strip().strip("x").split("x"))
+UHD = SW >= 2160
+W, H, OW, OH, TOTAL = (1080, 1920, 2160, 3840, 1713) if UHD else (720, 1280, 1080, 1920, 1713)  # W, H: size the transitions are made at
+PX = W / 720  # blur sizes below are for 720 px
 A, Z = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, TOTAL)
 SHOTS = [  # first frame, zoom at the start, zoom at the end, anchor height, grade
     (0, 1.0, 1.04, 0.5, "room"), (135, 1.06, 1.02, 0.0, "room"), (328, 1.1, 1.14, 0.0, "room"),   # anchored at the top: her head stays below the text
@@ -60,14 +64,14 @@ def trans(kind, half, i, get, c):
     a = get(c + i)
     if kind.startswith("whip"):
         ax, sign = {"whip_left": (1, 1), "whip_right": (1, -1), "whip_up": (0, 1)}[kind]
-        return slide(a, 0.55 * (W if ax else H * 0.6) * e * sign * (-1 if side else 1), 240 * v, ax)
+        return slide(a, 0.55 * (W if ax else H * 0.6) * e * sign * (-1 if side else 1), 240 * PX * v, ax)
     if kind.startswith("zoom_in"):
         k = 0.55 if kind.endswith("_s") else 1.0
         return zoom(a, 1 - 0.16 * k * e if side else 1 + 0.42 * k * e, 0.22 * k * v)
     if kind == "zoom_out": return zoom(a, 1 + 0.38 * e if side else 1 - 0.14 * e, 0.2 * v)
     m = np.clip((i + 0.5) / 7 + 0.5, 0, 1); m = m * m * (3 - 2 * m)
     b = get(max(c, c + i)) * m + get(min(c - 1, c + i)) * (1 - m) if 0 < m < 1 else a
-    return screen(soft(b.astype(np.float32), int(round(15 * p ** 1.5))), 0.12 * p ** 1.5)
+    return screen(soft(b.astype(np.float32), int(round(15 * PX * p ** 1.5))), 0.12 * p ** 1.5)
 
 
 def curve(gain, pts):
@@ -89,25 +93,28 @@ buf, nread = {}, lo
 def src(j):
     global nread
     while j >= nread:
-        b = raw.stdout.read(W * H * 3); assert len(b) == W * H * 3, nread
-        buf[nread] = np.frombuffer(b, np.uint8).reshape(H, W, 3); nread += 1
+        b = raw.stdout.read(SW * SH * 3); assert len(b) == SW * SH * 3, nread
+        buf[nread] = np.frombuffer(b, np.uint8).reshape(SH, SW, 3); nread += 1
     return buf[j]
 
 
+from functools import lru_cache
+@lru_cache(4)
 def shot(j):  # graded frame, zoom, anchor
     k = max(i for i, c in enumerate(SHOTS) if c[0] <= j); s, z0, z1, cy, g = SHOTS[k]; t = SHOTS[k + 1][0] if k + 1 < len(SHOTS) else TOTAL
-    return lut(src(j), GRADE[g]), z0 + (z1 - z0) * (j - s) / (t - s), H * cy
+    return lut(src(j), GRADE[g]), z0 + (z1 - z0) * (j - s) / (t - s), SH * cy
 
 
 def draw(j, w, h):
-    a, z, cy = shot(j); im = Image.fromarray(a); cx = W / 2
-    return im.transform((w, h), Image.AFFINE, (W / w / z, 0, cx - cx / z, 0, H / h / z, cy - cy / z), Image.BICUBIC)
+    a, z, cy = shot(j); im = Image.fromarray(a); cx = SW / 2
+    if w < SW: return im.resize((w, h), Image.BOX if SW % w == 0 else Image.LANCZOS, (cx - cx / z, cy - cy / z, cx - cx / z + SW / z, cy - cy / z + SH / z))
+    return im.transform((w, h), Image.AFFINE, (SW / w / z, 0, cx - cx / z, 0, SH / h / z, cy - cy / z), Image.BICUBIC)
 
 
 get = lambda j: np.asarray(draw(j, W, H)).astype(np.float32)
-win = {c + i: (k, h, i, c) for c, k, h in CUTS for i in range(-h, h)}
+win = {c + i: (k, h, i, c) for c, k, h in CUTS for i in range(-h + 1, h - 1)}  # the first and last frame of a transition are untouched pictures
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", "30", "-i", "-", "-vf",
-    "scale=out_color_matrix=bt709:out_range=tv,unsharp=5:5:0.45:5:5:0,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-g", "30",
+    "scale=out_color_matrix=bt709:out_range=tv," + ("unsharp=5:5:0.2:5:5:0" if UHD else "unsharp=5:5:0.45:5:5:0") + ",format=yuv420p", "-c:v", "libx264", "-preset", "veryfast" if UHD else "fast", "-crf", "14" if UHD else "16", "-g", "30",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", OUT], stdin=subprocess.PIPE)
 for n in range(A, Z):
     if n in win:

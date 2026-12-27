@@ -22,6 +22,7 @@ Talk to the user in Bahasa Melayu (casual, "korang/awak"). All on-screen copy, c
 - Output name for the footage/final file.
 
 ## 1. Get the footage
+- Check the size with ffprobe first. Videos attached in chat arrive shrunk to 720x1280 at about 2.5 Mbps, while the same clip from a Drive link is 2160x3840 at 26 Mbps. If it is 720p, say so before editing and ask for a Drive link; upscaling does not bring detail back (user: "Kenapa video tak sharp").
 - Drive connector downloads only files under 10 MB. For bigger files (DJI .MOV are 40-800 MB) download directly:
   `curl -sL -o out.MOV "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`
   Needs hosts `drive.usercontent.google.com`, `drive.google.com` allowed (environment "Tonqie-Claude (video)" has them, plus Hugging Face hosts below).
