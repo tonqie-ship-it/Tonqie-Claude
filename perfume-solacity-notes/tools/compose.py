@@ -3,7 +3,8 @@
 (blurred transition frames are made at half size). Usage: python3 -I tools/compose.py <main clip> <b-roll folder> <out.mp4> [first last]"""
 import subprocess, sys
 import numpy as np
-from PIL import Image
+import cv2
+cv2.setNumThreads(1)
 S, B, OUT = sys.argv[1:4]
 SW, SH = 2160, 3840
 W, H, OW, OH, TOTAL = 1080, 1920, 2160, 3840, 2059  # W, H: size the transitions are made at
@@ -89,7 +90,7 @@ GRADE = {
 }
 
 
-def lut(a, L): return np.stack([L[c][a[..., c]] for c in range(3)], -1)
+def lut(a, L): return cv2.LUT(a, np.stack(L, -1)[None])
 
 
 class Clip:  # frames read in order, the last ones kept
@@ -101,7 +102,7 @@ class Clip:  # frames read in order, the last ones kept
         while j >= self.n:
             b = self.p.stdout.read(self.w * self.h * 3); assert len(b) == self.w * self.h * 3, self.n
             self.buf[self.n] = np.frombuffer(b, np.uint8).reshape(self.h, self.w, 3); self.n += 1
-            for q in [q for q in self.buf if q < self.n - 24]: del self.buf[q]
+            for q in [q for q in self.buf if q < self.n - 17]: del self.buf[q]
         return self.buf[j]
 
 
@@ -119,22 +120,23 @@ def shot(j):  # graded frame, zoom, anchor
     return lut(src[j], GRADE["room"]), z0 + (z1 - z0) * (j - s) / (t - s), 0
 
 
-def draw(j, w, h):
-    a, z, cy = shot(j); im = Image.fromarray(a); w0, h0 = im.size; x, y = w0 / 2 * (1 - 1 / z), h0 * cy * (1 - 1 / z)
-    if w < w0: return im.resize((w, h), Image.LANCZOS, (x, y, x + w0 / z, y + h0 / z))
-    return im.transform((w, h), Image.AFFINE, (w0 / w / z, 0, x, 0, h0 / h / z, y), Image.BICUBIC)
+def draw(j, w, h):  # numpy picture, w x h
+    a, z, cy = shot(j); h0, w0 = a.shape[:2]; x, y = w0 / 2 * (1 - 1 / z), h0 * cy * (1 - 1 / z)
+    if w < w0: a = cv2.resize(a, (w0 // 2, h0 // 2), interpolation=cv2.INTER_AREA) if w0 >= 2 * w else a; k = a.shape[1] / w0; x, y, w0, h0 = x * k, y * k, w0 * k, h0 * k
+    sx, sy = w0 / z / w, h0 / z / h  # source pixels per output pixel
+    return cv2.warpAffine(a, np.array([[sx, 0, x + sx / 2 - 0.5], [0, sy, y + sy / 2 - 0.5]]), (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
 
 
-get = lambda j: np.asarray(draw(j, W, H)).astype(np.float32)
+get = lambda j: draw(j, W, H).astype(np.float32)
 win = {c + i: (k, h, i, c) for c, k, h in CUTS for i in range(-h + 1, h - 1)}  # the first and last frame of a transition are untouched pictures
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", "30", "-i", "-", "-vf",
-    "scale=out_color_matrix=bt709:out_range=tv,unsharp=5:5:0.2:5:5:0,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-g", "30",
+    "scale=out_color_matrix=bt709:out_range=tv,unsharp=5:5:0.2:5:5:0,format=yuv420p", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "14", "-g", "30",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", OUT], stdin=subprocess.PIPE)
 for n in range(A, Z):
     if n in win:
         k, h, i, c = win[n]
-        im = Image.fromarray(np.clip(trans(k, h, i, get, c) + 0.5, 0, 255).astype(np.uint8)).resize((OW, OH), Image.BICUBIC)
+        im = cv2.resize(np.clip(trans(k, h, i, get, c) + 0.5, 0, 255).astype(np.uint8), (OW, OH), interpolation=cv2.INTER_CUBIC)
     else: im = draw(n, OW, OH)
     enc.stdin.write(im.tobytes())
-    for q in [q for q in br if q < n - 200]: br.pop(q).p.kill()
+    for q in [q for q in br if q < n - 120]: br.pop(q).p.kill()
 enc.stdin.close(); enc.wait(); src.p.kill(); print(A, Z, "done")
