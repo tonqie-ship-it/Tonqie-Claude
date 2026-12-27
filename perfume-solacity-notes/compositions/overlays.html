@@ -1,0 +1,151 @@
+<template>
+  <style>
+    @font-face { font-family: "Great Vibes"; src: url("assets/fonts/GreatVibes.woff2") format("woff2"); font-weight: 400; }
+    #root { position: absolute; inset: 0; font-family: "Montserrat", sans-serif; }
+    #root .ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+
+    /* hook */
+    #root .hk { position: absolute; left: 40px; top: 1108px; width: 800px; text-align: center; }
+    #root .hk-s { display: block; font-weight: 800; font-size: 34px; letter-spacing: 0.16em; color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,0.65); }
+    #root .hk-b { display: block; font-family: "Great Vibes", cursive; font-size: 86px; line-height: 1.1; color: #fff;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.6), 0 0 30px rgba(255,236,214,0.45); }
+
+    /* persistent title, like the reference's "Ceramic / mug warmer" */
+    #root .ttl { position: absolute; left: 40px; top: 1118px; width: 800px; text-align: center; }
+    #root .ttl-b { display: block; font-family: "Great Vibes", cursive; font-size: 68px; line-height: 1; color: #fff;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.55), 0 3px 18px rgba(0,0,0,0.65); }
+    #root .ttl-s { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 28px; color: #fff; letter-spacing: 0.04em;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.75), 0 0 3px rgba(0,0,0,0.5); margin-top: 2px; }
+    #root .ttl-s svg { width: 24px; height: 24px; }
+
+    /* spec line low in frame: her face sits right under the title */
+    #root .sp { position: absolute; left: 40px; top: 1200px; width: 800px; text-align: center; }
+    #root .sp span { display: inline-block; font-weight: 700; font-size: 28px; color: #fff; padding: 7px 20px; border-radius: 40px;
+      background: rgba(20,16,14,0.55); border: 1.5px solid rgba(255,236,214,0.55); text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+    #root .sp b { font-weight: 900; color: #ffe7a8; }
+    #root .scrim { position: absolute; left: 0; top: 972px; width: 1080px; height: 420px;
+      background: radial-gradient(42% 44% at 41% 48%, rgba(10,8,6,0.62) 0%, rgba(10,8,6,0.46) 35%, rgba(10,8,6,0.1) 72%, rgba(10,8,6,0) 100%); }
+      #root .hk, #root .ttl, #root .sp { left: 40px; width: 1000px; text-align: center; }
+    #root .hk { top: 132px; } #root .hk-s { font-size: 34px; } #root .hk-b { font-size: 88px; }
+    #root .ttl { top: 136px; } #root .ttl-b { font-size: 68px; }
+    #root .sp { top: 218px; } #root .sp span { font-size: 32px; padding: 7px 22px; }
+    #root .scrim { top: 0; left: 0; width: 1080px; height: 460px; background: linear-gradient(180deg, rgba(10,12,16,0.5) 0%, rgba(10,12,16,0.42) 50%, rgba(10,12,16,0.16) 78%, rgba(10,12,16,0) 100%); }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="o-scrim" class="ov clip" data-start="0" data-duration="68.633" data-track-index="3"><div id="scrim" class="scrim"></div></div>
+    <!-- HOOK: "abang-abang tahu tak, perfume ni sebenarnya kan dia ada beberapa tahap bau" -->
+    <div id="o-hook" class="ov clip" data-start="0.05" data-duration="4.82" data-track-index="0">
+      <div class="hk"><span id="hk-s" class="hk-s">ABANG-ABANG TAHU TAK?</span><span id="hk-b" class="hk-b">perfume ada tahap bau</span></div>
+    </div>
+
+    <!-- TITLE (stays on) -->
+    <div id="o-title" class="ov clip" data-start="4.93" data-duration="63.703" data-track-index="1">
+      <div class="ttl">
+        <span id="tt-b" class="ttl-b">Solacity Dusk Anchor</span>
+      </div>
+    </div>
+
+    <!-- SPEC LINES (one at a time, only what she says) -->
+    <div id="o-s1" class="ov clip" data-start="5.31" data-duration="4.49" data-track-index="2"><div class="sp"><span id="s1">bau dia <b>bukan sama je</b> sampai habis</span></div></div>
+    <div id="o-s2" class="ov clip" data-start="9.99" data-duration="2.51" data-track-index="2"><div class="sp"><span id="s2">yang pertama · <b>top note</b></span></div></div>
+    <div id="o-s3" class="ov clip" data-start="12.7" data-duration="3.3" data-track-index="2"><div class="sp"><span id="s3"><b>first time</b> bila korang spray</span></div></div>
+    <div id="o-s4" class="ov clip" data-start="19.9" data-duration="2.4" data-track-index="2"><div class="sp"><span id="s4">bau dia <b>segar</b> macam <b>citrus</b></span></div></div>
+    <div id="o-s5" class="ov clip" data-start="22.51" data-duration="2.49" data-track-index="2"><div class="sp"><span id="s5">yang kedua · <b>middle note</b></span></div></div>
+    <div id="o-s6" class="ov clip" data-start="25.09" data-duration="2.75" data-track-index="2"><div class="sp"><span id="s6">bau first tadi <b>dah berkurang</b></span></div></div>
+    <div id="o-s7" class="ov clip" data-start="27.81" data-duration="2.39" data-track-index="2"><div class="sp"><span id="s7">naik pula <b>bau tengah</b></span></div></div>
+    <div id="o-s8" class="ov clip" data-start="30.17" data-duration="1.83" data-track-index="2"><div class="sp"><span id="s8">yang ini lebih <b>menyerlah</b></span></div></div>
+    <div id="o-s9" class="ov clip" data-start="34.33" data-duration="1.93" data-track-index="2"><div class="sp"><span id="s9">korang akan bau <b>segar</b></span></div></div>
+    <div id="o-s10" class="ov clip" data-start="36.23" data-duration="1.97" data-track-index="2"><div class="sp"><span id="s10">dan sedikit <b>floral</b></span></div></div>
+    <div id="o-s11" class="ov clip" data-start="38.71" data-duration="2.24" data-track-index="2"><div class="sp"><span id="s11">yang last · <b>base note</b></span></div></div>
+    <div id="o-s12" class="ov clip" data-start="40.95" data-duration="1.59" data-track-index="2"><div class="sp"><span id="s12">ini bau yang <b>tinggal</b></span></div></div>
+    <div id="o-s13" class="ov clip" data-start="42.51" data-duration="2.34" data-track-index="2"><div class="sp"><span id="s13">lepas perfume dah <b>berkembang</b></span></div></div>
+    <div id="o-s14" class="ov clip" data-start="45.41" data-duration="1.89" data-track-index="2"><div class="sp"><span id="s14">untuk <b>Dusk Anchor</b> ni</span></div></div>
+    <div id="o-s15" class="ov clip" data-start="47.27" data-duration="2.33" data-track-index="2"><div class="sp"><span id="s15">ada karakter <b>bau kayu</b></span></div></div>
+    <div id="o-s16" class="ov clip" data-start="49.93" data-duration="1.52" data-track-index="2"><div class="sp"><span id="s16">yang lebih <b>warm</b></span></div></div>
+    <div id="o-s17" class="ov clip" data-start="51.57" data-duration="3.83" data-track-index="2"><div class="sp"><span id="s17">suka bau yang <b>berubah-ubah</b>?</span></div></div>
+    <div id="o-s18" class="ov clip" data-start="55.75" data-duration="2.53" data-track-index="2"><div class="sp"><span id="s18"><b>tak menyengat</b> sangat</span></div></div>
+    <div id="o-s19" class="ov clip" data-start="58.25" data-duration="1.25" data-track-index="2"><div class="sp"><span id="s19">boleh <b>consider</b> tau</span></div></div>
+    <div id="o-s20" class="ov clip" data-start="59.47" data-duration="3.13" data-track-index="2"><div class="sp"><span id="s20">grab <b>Dusk Anchor</b> ni</span></div></div>
+    <div id="o-s21" class="ov clip" data-start="64.45" data-duration="1.7" data-track-index="2"><div class="sp"><span id="s21">buat <b>pilihan saiz</b></span></div></div>
+    <div id="o-s22" class="ov clip" data-start="66.17" data-duration="2.463" data-track-index="2"><div class="sp"><span id="s22">tengok dapat <b>harga berapa</b></span></div></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#scrim", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 0);
+    tl.fromTo("#hk-s", { opacity: 0, scale: 1.25, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.08);
+    tl.fromTo("#hk-b", { opacity: 0, y: 18, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }, 0.3);
+    tl.to("#hk-b", { scale: 1.1, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 3.66);
+    tl.to(["#hk-s", "#hk-b"], { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, 4.7);
+    tl.fromTo("#tt-b", { opacity: 0, y: 14, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 4.95);
+    tl.to("#tt-b", { scale: 1.08, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 45.8);
+    tl.fromTo("#s1", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 5.36);
+    tl.to("#s1", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 9.6);
+    tl.to("#s1", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 8.02);
+    tl.fromTo("#s2", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 10.04);
+    tl.to("#s2", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 12.3);
+    tl.to("#s2", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 11.24);
+    tl.fromTo("#s3", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 12.75);
+    tl.to("#s3", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 15.8);
+    tl.to("#s3", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 14.58);
+    tl.fromTo("#s4", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 19.95);
+    tl.to("#s4", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 22.1);
+    tl.to("#s4", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 21.58);
+    tl.fromTo("#s5", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 22.56);
+    tl.to("#s5", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 24.8);
+    tl.to("#s5", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 23.9);
+    tl.fromTo("#s6", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 25.14);
+    tl.to("#s6", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 27.65);
+    tl.to("#s6", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 26.94);
+    tl.fromTo("#s7", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 27.86);
+    tl.to("#s7", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 30.05);
+    tl.to("#s7", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 29.3);
+    tl.fromTo("#s8", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 30.22);
+    tl.to("#s8", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 31.8);
+    tl.to("#s8", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 31.08);
+    tl.fromTo("#s9", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 34.38);
+    tl.to("#s9", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 36.1);
+    tl.to("#s9", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 35.56);
+    tl.fromTo("#s10", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 36.28);
+    tl.to("#s10", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 38);
+    tl.to("#s10", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 36.88);
+    tl.fromTo("#s11", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 38.76);
+    tl.to("#s11", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 40.75);
+    tl.to("#s11", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 40.02);
+    tl.fromTo("#s12", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 41);
+    tl.to("#s12", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 42.4);
+    tl.to("#s12", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 41.74);
+    tl.fromTo("#s13", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 42.56);
+    tl.to("#s13", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 44.65);
+    tl.to("#s13", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 43.54);
+    tl.fromTo("#s14", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 45.46);
+    tl.to("#s14", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 47.1);
+    tl.to("#s14", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 45.8);
+    tl.fromTo("#s15", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 47.32);
+    tl.to("#s15", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 49.4);
+    tl.to("#s15", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 48.38);
+    tl.fromTo("#s16", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 49.98);
+    tl.to("#s16", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 51.25);
+    tl.to("#s16", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 50.78);
+    tl.fromTo("#s17", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 51.62);
+    tl.to("#s17", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 55.2);
+    tl.to("#s17", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 54);
+    tl.fromTo("#s18", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 55.8);
+    tl.to("#s18", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 58.1);
+    tl.to("#s18", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 56.5);
+    tl.fromTo("#s19", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 58.3);
+    tl.to("#s19", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 59.35);
+    tl.to("#s19", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 58.76);
+    tl.fromTo("#s20", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 59.52);
+    tl.to("#s20", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 62.4);
+    tl.to("#s20", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 60.72);
+    tl.fromTo("#s21", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 64.5);
+    tl.to("#s21", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 65.95);
+    tl.to("#s21", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 64.82);
+    tl.fromTo("#s22", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 66.22);
+    tl.to("#s22", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 67.72);
+
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
