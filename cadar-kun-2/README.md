@@ -1,6 +1,6 @@
 # Cadar KUN 2: "Jangan tersalah pilih set cadar KUN!" (57 s)
 
-Soft aesthetic ("telekung") edit of a clip she had already cut. Her cuts, length and voice are unchanged.
+Soft aesthetic ("telekung") edit of a clip that was already cut. The cuts, length and voice are unchanged.
 
 - `tools/compose.sh <clip>`: zooms, transitions and grade -> `assets/footage/main.mp4`
 - `tools/build.py`, `tools/overlays.py`: `index.html` (audio and picture) and the text layer
