@@ -23,6 +23,7 @@ Talk to the user in Bahasa Melayu (casual, "korang/awak"). All on-screen copy, c
 
 ## 1. Get the footage
 - 4K footage: `perfume-solacity-notes/tools/compose.py` (needs `pip install opencv-python-headless`) composes at 2160x3840 with b-roll. Four parts at once nearly fill 15 GB of memory, so run nothing heavy beside it and check the frame count.
+- User said a 4K edit still looked blurry ("nampak kabur"): the grade had lifted bright skin until the face went flat, and zooms up to 1.16 softened it. Hold highlights down, keep zooms on 4K under about 1.05, and use `crisp()` in `perfume-solacity-notes/tools/compose.py` (local contrast + fine detail, gentle on lips). Compare source and result at 100% before sending. Send previews at 1080p.
 - Check the size with ffprobe first. Videos attached in chat arrive shrunk to 720x1280 at about 2.5 Mbps, while the same clip from a Drive link is 2160x3840 at 26 Mbps. If it is 720p, say so before editing and ask for a Drive link; upscaling does not bring detail back (user: "Kenapa video tak sharp").
 - Drive connector downloads only files under 10 MB. For bigger files (DJI .MOV are 40-800 MB) download directly:
   `curl -sL -o out.MOV "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`

@@ -20,8 +20,8 @@ BROLL = [  # first frame, end frame, clip, start in the clip (s), speed (the cli
     (1790, 1876, "b2350", 2.5, 0.5, 1.05, 1.0, 0.6),    # "grab Solacity Dusk Anchor ni"
 ]
 SHOTS = [  # talking shots: first frame, zoom at the start and end (anchored at the top: the head stays below the text)
-    (0, 1.0, 1.04), (148, 1.08, 1.05), (293, 1.02, 1.07), (562, 1.03, 1.06), (667, 1.03, 1.06), (736, 1.07, 1.1), (958, 1.09, 1.06),
-    (1145, 1.07, 1.1), (1343, 1.09, 1.07), (1541, 1.08, 1.1), (1670, 1.13, 1.16), (1876, 1.02, 1.06),  # 1670 is not a cut in the clip: closer on "yang tak menyengat"
+    (0, 1.0, 1.02), (148, 1.04, 1.02), (293, 1.0, 1.03), (562, 1.02, 1.03), (667, 1.02, 1.03), (736, 1.03, 1.05), (958, 1.04, 1.02),
+    (1145, 1.03, 1.05), (1343, 1.04, 1.02), (1541, 1.03, 1.05), (1670, 1.07, 1.09), (1876, 1.0, 1.03),  # 1670 is not a cut in the clip: closer on "yang tak menyengat"
 ]
 CUTS = [  # first frame of the new shot, kind, half length
     (148, "whip_left", 6), (218, "zoom_in", 6), (293, "whip_up", 6), (562, "whip_left", 6), (609, "zoom_in_s", 5), (667, "whip_left", 6), (736, "zoom_out", 6),
@@ -85,8 +85,8 @@ def trans(kind, half, i, get, c):
 def curve(gain, pts):
     x = np.arange(256) / 255; y = np.interp(x, *zip(*pts)); return [np.clip(y * 255 * g + 0.5, 0, 255).astype(np.uint8) for g in gain]
 GRADE = {
-    "room": curve((0.985, 1.0, 1.035), [(0, 0), (0.1, 0.085), (0.3, 0.31), (0.6, 0.63), (0.85, 0.86), (1, 0.985)]),   # a touch cooler, clean skin, highlights held
-    "prod": curve((1.0, 0.985, 1.025), [(0, 0), (0.08, 0.075), (0.25, 0.28), (0.5, 0.56), (0.8, 0.84), (1, 0.99)]),    # black bottle lifted so it reads
+    "room": curve((0.985, 1.0, 1.03), [(0, 0), (0.08, 0.066), (0.2, 0.195), (0.45, 0.475), (0.65, 0.665), (0.85, 0.835), (1, 0.98)]),  # a touch cooler; bright skin held down so the face keeps its shape
+    "prod": curve((1.0, 0.985, 1.025), [(0, 0), (0.08, 0.06), (0.25, 0.26), (0.5, 0.55), (0.8, 0.84), (1, 0.99)]),  # black bottle lifted so it reads
 }
 
 
@@ -127,16 +127,29 @@ def draw(j, w, h):  # numpy picture, w x h
     return cv2.warpAffine(a, np.array([[sx, 0, x + sx / 2 - 0.5], [0, sy, y + sy / 2 - 0.5]]), (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
 
 
+def crisp(im, prod):  # local contrast (takes the haze off) + fine detail, on brightness only; both limited so edges get no halo
+    y = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY).astype(np.float32); h, w = y.shape
+    s = cv2.resize(y, (w // 8, h // 8), interpolation=cv2.INTER_AREA); big = cv2.resize(cv2.GaussianBlur(s, (0, 0), 9), (w, h), interpolation=cv2.INTER_LINEAR)
+    d1, d2 = y - cv2.GaussianBlur(y, (0, 0), 1.6), y - cv2.GaussianBlur(y, (0, 0), 4)
+    c = CL * (y - big); np.clip(c, -16, 14, c); d = FINE[prod] * d1 + MID * d2; np.clip(d, -26, 20, d)
+    red = cv2.subtract(im[..., 0], im[..., 1]); d *= 1 - 0.65 * np.clip((red.astype(np.float32) - 32) / 24, 0, 1)  # gentle on lips and warm skin
+    d *= np.clip(y / 60, 0.35, 1)  # do not lift noise in the dark ceiling
+    g = (c + d)[..., None] / np.maximum(y, 24)[..., None]; f = im.astype(np.float32); f += f * g * 0.6 + (c + d)[..., None] * 0.4
+    m = f.mean(2, keepdims=True); f = m + (f - m) * SAT
+    return np.clip(f + 0.5, 0, 255).astype(np.uint8)
+
+
+CL, FINE, MID, SAT = 0.22, (1.3, 1.5), 0.45, 1.05
 get = lambda j: draw(j, W, H).astype(np.float32)
 win = {c + i: (k, h, i, c) for c, k, h in CUTS for i in range(-h + 1, h - 1)}  # the first and last frame of a transition are untouched pictures
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", "30", "-i", "-", "-vf",
-    "scale=out_color_matrix=bt709:out_range=tv,unsharp=5:5:0.2:5:5:0,format=yuv420p", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "14", "-g", "30",
+    "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast", "-crf", "14", "-g", "30",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", OUT], stdin=subprocess.PIPE)
 for n in range(A, Z):
     if n in win:
         k, h, i, c = win[n]
         im = cv2.resize(np.clip(trans(k, h, i, get, c) + 0.5, 0, 255).astype(np.uint8), (OW, OH), interpolation=cv2.INTER_CUBIC)
     else: im = draw(n, OW, OH)
-    enc.stdin.write(im.tobytes())
+    enc.stdin.write(crisp(im, any(b[0] <= n < b[1] for b in BROLL)).tobytes())
     for q in [q for q in br if q < n - 120]: br.pop(q).p.kill()
 enc.stdin.close(); enc.wait(); src.p.kill(); print(A, Z, "done")

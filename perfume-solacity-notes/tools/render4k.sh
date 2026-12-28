@@ -8,4 +8,4 @@ ffmpeg -nostdin -v error -stats -y -i "$V" -i $R/text4k.mov -filter_complex "[0:
  -frames:v 2059 -an -c:v libx264 -preset fast -crf 18 -maxrate 30M -bufsize 60M -g 30 -r 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 $R/v4k.mp4 &&
 for p in "$2|muzik" "$3|tanpa-muzik"; do ffmpeg -nostdin -v error -y -i $R/v4k.mp4 -i "${p%|*}" -map 0:v -map 1:a -c:v copy -af "alimiter=limit=0.84:level=false" -c:a aac -b:a 320k -movflags +faststart $R/perfume-solacity-notes-4k-${p#*|}.mp4; done &&
 rm $R/text4k.mov $R/v4k.mp4 &&
-ffmpeg -nostdin -v error -y -i $R/perfume-solacity-notes-4k-muzik.mp4 -vf scale=720:1280 -c:v libx264 -preset fast -crf 22 -c:a aac -b:a 160k -movflags +faststart perfume-solacity-notes-preview.mp4
+ffmpeg -nostdin -v error -y -i $R/perfume-solacity-notes-4k-muzik.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -preset fast -crf 20 -maxrate 10M -bufsize 20M -c:a aac -b:a 160k -movflags +faststart perfume-solacity-notes-preview.mp4
