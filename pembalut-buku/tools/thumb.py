@@ -11,3 +11,4 @@ a = lut(read(sys.argv[1]), GRADE["room"]); z = 1.2; w, h = int(2160 / z), int(38
 save("thumbnail/assets/frame.png", crisp(cv2.resize(a[y:y + h, x:x + w], (2160, 3840), interpolation=cv2.INTER_CUBIC), False))
 p = read(sys.argv[2])  # a finished frame of the book from the video (already graded, name wiped)
 save("thumbnail/assets/demo.png", p[190:190 + 2688, 480:480 + 1680])
+# then: for f in frame demo: ffmpeg -vf lut3d=tools/cool.cube on thumbnail/assets/$f.png (same colour as the video)
