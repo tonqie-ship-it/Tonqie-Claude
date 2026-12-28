@@ -61,8 +61,8 @@ for a, b in [
 top = """
     #root .hk, #root .ttl, #root .sp { left: 40px; width: 1000px; text-align: center; }
     #root .hk { top: 162px; } #root .hk-s { font-size: 34px; } #root .hk-b { font-size: 88px; }
-    #root .ttl { top: 166px; } #root .ttl-b { font-size: 68px; }
-    #root .sp { top: 242px; } #root .sp span { font-size: 32px; padding: 7px 22px; }
+    #root .ttl { top: 148px; } #root .ttl-b { font-size: 68px; }
+    #root .sp { top: 221px; } #root .sp span { font-size: 32px; padding: 7px 22px; }
     #root .scrim { top: 0; left: 0; width: 1080px; height: 490px; background: linear-gradient(180deg, rgba(10,12,16,0.5) 0%, rgba(10,12,16,0.42) 50%, rgba(10,12,16,0.16) 78%, rgba(10,12,16,0) 100%); }
   </style>"""  # the text sits on the dark car ceiling above the head: the products are held where the lower band would be
 assert head.count("</style>") == 1; head = head.replace("</style>", top.lstrip("\n"))
