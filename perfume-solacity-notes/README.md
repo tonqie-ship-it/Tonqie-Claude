@@ -6,4 +6,4 @@ Soft aesthetic ("telekung") edit of a 4K clip that was already cut, with product
 - `tools/build.py`, `tools/overlays.py`: `index.html` (audio) and the text layer
 - `tools/music.sh <raw wav>`: music bed (MusicGen: non-commercial licence); `tools/mix.py index.html <mix.wav>`
 - `tools/render4k.sh <main4k.mp4> <mix.wav> <no-music mix.wav>`: both 4K versions and a small preview
-- `thumbnail/`: cover (closed mouth)
+- `tools/thumb.py`, `thumbnail/`: cover at 2160x3840, closed mouth, same light and sharpness as the video
