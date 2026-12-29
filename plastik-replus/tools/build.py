@@ -50,7 +50,7 @@ for sid, f, st, vol in SFX:
     auds.append(f'      <audio id="sx-{sid}" class="clip" src="assets/sfx/{f}.mp3" data-start="{r(st)}" data-duration="{DUR[f]}" data-volume="{vol}" data-fade-out="0.12" data-track-index="{L}"></audio>')
 auds.append(f'      <audio id="voice" class="clip" src="assets/voice/voice.wav" data-start="0" data-duration="{TOTAL}" data-volume="1" data-track-index="8"></audio>')
 if os.path.exists(f"{P}/assets/bgm/track.wav"):
-    auds.append(f'      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0" data-duration="{TOTAL}" data-volume="0.22" data-fade-in="0.3" data-fade-out="1.2" data-track-index="9"></audio>')
+    auds.append(f'      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0" data-duration="{TOTAL}" data-volume="0.24" data-fade-in="0.3" data-fade-out="1.2" data-track-index="9"></audio>')
 open(f"{P}/index.html", "w").write(f'''<!doctype html>
 <html lang="ms">
   <head>
