@@ -34,7 +34,7 @@ def hide(i, t): js.append(f'    tl.to("{i}", {{ opacity: 0, filter: "blur(5px)",
 def pulse(i, t, s=1.07): js.append(f'    tl.to("{i}", {{ scale: {s}, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }}, {r(t)});')
 
 for n, (num, a, b, word, end) in enumerate(HEADS):
-    divs.append(clip(f"o-h{n}", (a or b) - 0.05, end + 0.18 if end else TOTAL, 1, "R", f'<div class="hd" id="h{n}">' + (f'<i id="n{n}">{num}</i>' if num else "") + f'<span id="w{n}">{word}</span></div>'))
+    divs.append(clip(f"o-h{n}", (a or b) - 0.05, end + 0.18 if end else TOTAL, 1, "R", f'<div class="hd" id="h{n}">' + (f'<i id="n{n}">{num}</i>' if num else "") + f'<span id="w{n}"{' style="font-size:84px"' if len(word) > 14 else ''}>{word}</span></div>'))
     if num: show(f"#n{n}", a, "pop")
     show(f"#w{n}", b, "script")
     if end: hide(f"#h{n}", end)
@@ -51,7 +51,7 @@ divs.append(clip("o-size", SIZES[0][1] - 0.05, SIZES_OUT + 0.18, 4, "R", '<div c
 for a, t, _ in SIZES: show(f"#{a}", t, "pop")
 hide("#szw", SIZES_OUT)
 # "ada tiga perkara yang korang kena tengok dulu"
-divs.append(clip("o-three", 2.72, 5.5, 2, "R", '<div class="th" id="th"><b id="th1">3</b><span id="th2">PERKARA</span><small id="th3">kena tengok dulu</small></div>'))
+divs.append(clip("o-three", 2.72, 5.5, 2, "R", '<div class="th" id="th"><b id="th1">3</b><span id="th2">PERKARA</span><small id="th3">kena tengok<br>dulu</small></div>'))
 show("#th1", 2.86, "pop"); show("#th2", 3.22); show("#th3", 4.32); hide("#th", 5.3)
 # table: "untuk RePlus ni dia gunakan HDPE"; closer: "tak mudah koyak"; outdoors: "strong dan sturdy"
 divs.append(clip("o-hdpe", 22.85, 25.85, 2, "L", '<div class="hp" id="hp"><small id="hp1">RePlus guna</small><b id="hp2">HDPE</b></div>'))
@@ -74,8 +74,8 @@ css = f"""
     #root .ch, #root .sz {{ position: absolute; right: 36px; top: 342px; display: flex; gap: 12px; }}
     #root .ch span {{ display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 33px; color: #ffe7a8; padding: 9px 20px 9px 15px; border-radius: 40px; background: rgba(18,20,26,0.72); border: 1.5px solid rgba(255,236,214,0.55); }} #root .ch svg {{ width: 28px; height: 28px; }}
     #root .sz {{ gap: 16px; top: 346px; }} #root .sz span {{ width: 88px; height: 88px; line-height: 88px; border-radius: 50%; text-align: center; font-weight: 900; font-size: 46px; background: #ffe7a8; color: #1d4f8f; box-shadow: 0 4px 16px rgba(0,0,0,0.35); }}
-    #root .th {{ position: absolute; right: 36px; top: 132px; width: 350px; white-space: nowrap; text-align: center; color: #fff; {SH} }} #root .th b {{ display: block; font-size: 220px; line-height: 0.95; font-weight: 900; color: #ffe7a8; }}
-    #root .th span {{ display: block; font-size: 50px; font-weight: 900; letter-spacing: 0.06em; }} #root .th small {{ display: block; font-size: 34px; font-weight: 700; margin-top: 6px; }}
+    #root .th {{ position: absolute; right: 18px; top: 132px; width: 290px; text-align: center; color: #fff; {SH} }} #root .th b {{ display: block; font-size: 220px; line-height: 0.95; font-weight: 900; color: #ffe7a8; }}
+    #root .th span {{ display: block; font-size: 46px; font-weight: 900; letter-spacing: 0.06em; }} #root .th small {{ display: block; font-size: 34px; font-weight: 700; margin-top: 6px; }}
     #root .hp {{ position: absolute; left: 36px; top: 150px; width: 330px; color: #fff; {SH} }} #root .hp small {{ display: block; font-size: 38px; font-weight: 800; }} #root .hp b {{ display: block; font-size: 104px; line-height: 1; font-weight: 900; color: #ffe7a8; transform-origin: 0 50%; }}
     #root .ss {{ position: absolute; left: 0; width: 1080px; top: 150px; text-align: center; }} #root .ss span {{ display: inline-block; font-family: "Great Vibes", cursive; font-size: 128px; line-height: 1.1; color: #fff; {SH} }}
     #root .L .sp {{ left: 36px; right: auto; top: 160px; text-align: left; }} #root .L .sp span {{ font-size: 42px; transform-origin: 20% 50%; }}
