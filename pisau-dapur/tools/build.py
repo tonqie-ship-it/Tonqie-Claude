@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pisau dapur serbaguna (style telekung) index.html generator. The footage arrives already cut (talking head, knife close-ups, chicken cutting):
-the cuts and the voice are kept; only a 1.87 s silent stretch in the chicken shot is removed. Motion text, SFX, music, transitions at the cuts and the grade are added.
+the cuts and the voice are kept; only a 0.73 s silent stretch in the chicken shot is removed. Motion text, SFX, music, transitions at the cuts and the grade are added.
 Picture clips are muted; the voice is one continuous track.
 Usage: python3 -I tools/build.py <project_dir>, then tools/grade.sh (regenerating wipes the grade)."""
 import os, sys
@@ -13,27 +13,27 @@ CLIPS = [  # id, out start, dur, origin   (source frames in EDL.md)
     ("c02_masak", 3.1333, 7.4333, FACE),
     ("c03_mata", 10.5667, 6.4667, CLOSE),
     ("c04_ayam", 17.0333, 4.0667, BOARD),
-    ("c05_ayam2", 21.1, 3.0333, BOARD),
-    ("c06_dapur", 24.1333, 4.1667, BOARD),
-    ("c07_pisau", 28.3, 1.7667, CLOSE),
-    ("c08_pesan", 30.0667, 14.2333, FACE),
-    ("c09_cta", 44.3, 11.7, FACE),
+    ("c05_ayam2", 21.1, 4.1667, BOARD),
+    ("c06_dapur", 25.2667, 4.1667, BOARD),
+    ("c07_pisau", 29.4333, 1.7667, CLOSE),
+    ("c08_pesan", 31.2, 14.2333, FACE),
+    ("c09_cta", 45.4333, 11.7, FACE),
 ]
-TOTAL = 56.0
+TOTAL = 57.1333
 BROLL = []
-SNAPS = [("c01_hook", 1.76, 1.1), ("c03_mata", 12.74, 1.1), ("c08_pesan", 33.45, 1.1), ("c09_cta", 51.93, 1.1)]  # "masakan", "stainless", "jangan", "RM25"
+SNAPS = [("c01_hook", 1.76, 1.1), ("c03_mata", 12.74, 1.1), ("c08_pesan", 34.5833, 1.1), ("c09_cta", 53.0633, 1.1)]  # "masakan", "stainless", "jangan", "RM25"
 SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
     ("sx-chime", "chime-soft", 0.15, 2.5, 0.2), ("sx-blp1", "bloop", 1.74, 0.24, 0.15),
     ("sx-sw1", "swish", 3.03, 0.5, 0.15), ("sx-tok1", "tok", 9.04, 0.26, 0.18),
     ("sx-sw2", "swish", 10.47, 0.5, 0.14), ("sx-blp2", "bloop", 12.72, 0.24, 0.16),
     ("sx-tok2", "tok", 16.28, 0.26, 0.18), ("sx-sw3", "swish", 16.93, 0.5, 0.14),
-    ("sx-tok3", "tok", 23.63, 0.26, 0.17), ("sx-sw4", "swish", 28.2, 0.5, 0.14),
-    ("sx-sw5", "swish", 29.97, 0.5, 0.14), ("sx-blp3", "bloop", 33.43, 0.24, 0.16),
-    ("sx-tok4", "tok", 39.95, 0.26, 0.17), ("sx-sw6", "swish", 44.2, 0.5, 0.15),
-    ("sx-blp4", "bloop", 51.91, 0.24, 0.16), ("sx-notif", "notif-soft", 54.2, 1.8, 0.12),
+    ("sx-tok3", "tok", 24.7633, 0.26, 0.17), ("sx-sw4", "swish", 29.3333, 0.5, 0.14),
+    ("sx-sw5", "swish", 31.1033, 0.5, 0.14), ("sx-blp3", "bloop", 34.5633, 0.24, 0.16),
+    ("sx-tok4", "tok", 41.0833, 0.26, 0.17), ("sx-sw6", "swish", 45.3333, 0.5, 0.15),
+    ("sx-blp4", "bloop", 53.0433, 0.24, 0.16), ("sx-notif", "notif-soft", 55.3333, 1.8, 0.12),
 ]
-FLASH = [("fl1", 3.1333, 0.14), ("fl2", 10.5667, 0.16), ("fl3", 17.0333, 0.14), ("fl4", 21.1, 0.1), ("fl5", 24.1333, 0.1),
-         ("fl6", 28.3, 0.14), ("fl7", 30.0667, 0.14), ("fl8", 44.3, 0.14)]
+FLASH = [("fl1", 3.1333, 0.14), ("fl2", 10.5667, 0.16), ("fl3", 17.0333, 0.14), ("fl4", 21.1, 0.1), ("fl5", 25.2666, 0.1),
+         ("fl6", 29.4333, 0.14), ("fl7", 31.2, 0.14), ("fl8", 45.4333, 0.14)]
 MUSIC = os.path.exists(f"{P}/assets/bgm/track.wav")
 
 

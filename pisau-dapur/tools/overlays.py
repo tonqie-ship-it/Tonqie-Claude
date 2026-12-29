@@ -1,22 +1,22 @@
 import sys
 P = sys.argv[1]  # usage: python3 -I tools/overlays.py <project> <skill>/templates/overlays_aesthetic.html
-TOTAL = 56.0
+TOTAL = 57.1333
 TITLE_START = 3.1333
 # id, start, end(out tween time or None = hold), html, pulse time   (only what she says on camera)
 PILLS = [
     ("s1", 3.35, 5.85, "potong <b>daging</b> · potong <b>ayam</b>", None),
     ("s2", 6.25, 10.25, "buah · sayur · <b>satu pisau je</b>", 9.06),
-    ("s3", 10.7, 15.0, "<b>stainless steel</b> jenis martensitik", 12.74),
+    ("s3", 10.7, 15, "<b>stainless steel</b> jenis martensitik", 12.74),
     ("s4", 15.35, 17.6, "sudut mata pisau <b>15 darjah</b>", 16.3),
     ("s5", 17.95, 20.9, "memang kena <b>hati-hati</b>", 18.9),
-    ("s6", 21.35, 24.2, "boleh guna <b>pisau ni je</b>", 23.65),
-    ("s7", 24.55, 29.9, "kerja potong di dapur · <b>satu pisau</b>", 28.47),
-    ("s8", 30.3, 34.9, "<b>jangan</b> sampai anak-anak pegang", 33.45),
-    ("s9", 35.25, 38.3, "siap basuh · <b>lap sampai kering</b>", 37.43),
-    ("s10", 38.65, 44.15, "simpan di <b>tempat selamat</b>", 39.97),
-    ("s11", 44.55, 49.65, "cari <b>pisau serbaguna</b> untuk dapur?", 46.07),
-    ("s12", 50.0, 53.55, "<b>bawah RM25</b> · memang jackpot", 51.93),
-    ("s13", 53.9, None, "cepat <b>grab</b> · sementara ada stok", 54.21),
+    ("s6", 21.25, 25.3333, "<b>daging</b> · <b>ayam</b> · guna pisau ni je", 24.7833),
+    ("s7", 25.6833, 31.0333, "kerja potong di dapur · <b>satu pisau</b>", 29.6033),
+    ("s8", 31.4333, 36.0333, "<b>jangan</b> sampai anak-anak pegang", 34.5833),
+    ("s9", 36.3833, 39.4333, "siap basuh · <b>lap sampai kering</b>", 38.5633),
+    ("s10", 39.7833, 45.2833, "simpan di <b>tempat selamat</b>", 41.1033),
+    ("s11", 45.6833, 50.7833, "cari <b>pisau serbaguna</b> untuk dapur?", 47.2033),
+    ("s12", 51.1333, 54.6833, "<b>bawah RM25</b> · memang jackpot", 53.0633),
+    ("s13", 55.0333, None, "cepat <b>grab</b> · sementara ada stok", 55.3433),
 ]
 def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
 divs, js = [], []
@@ -73,8 +73,8 @@ html = head + f'''<div id="root" data-composition-id="overlays" data-width="1080
     tl.fromTo("#hk-b", {{ opacity: 0, y: 18, filter: "blur(10px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "expo.out" }}, 0.3);
     tl.to("#hk-b", {{ scale: 1.1, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }}, 1.76);
     tl.to(["#hk-s", "#hk-b"], {{ opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }}, 2.93);
-    // CTA (44.3 s on): she holds the box up at chest height, so the title + pill stack moves up onto its top edge, clear of the knife picture.
-    tl.set(["#root .ttl", "#root .sp", "#scrim"], {{ y: -300 }}, 44.3);
+    // CTA (45.43 s on): she holds the box up at chest height, so the title + pill stack moves up onto its top edge, clear of the knife picture.
+    tl.set(["#root .ttl", "#root .sp", "#scrim"], {{ y: -300 }}, 45.4333);
     tl.fromTo("#tt-b", {{ opacity: 0, y: 14, filter: "blur(10px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }}, {r(TITLE_START + 0.02)});
     tl.fromTo("#tt-s", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }}, {r(TITLE_START + 0.26)});
 {chr(10).join(js)}
