@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <style>
+      @font-face { font-family: "Great Vibes"; src: url("assets/fonts/GreatVibes.woff2") format("woff2"); font-weight: 400; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; left: 540px; top: 0; width: 540px; height: 860px; background: linear-gradient(90deg, rgba(10,9,8,0) 0%, rgba(10,9,8,0.4) 34%, rgba(10,9,8,0.55) 100%);
+        -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
+      #hook { position: absolute; left: 640px; top: 262px; width: 430px; text-align: center; }
+      #caps { display: block; font-weight: 900; font-size: 70px; line-height: 1.08; letter-spacing: 0.02em; color: #fff; text-shadow: 0 3px 16px rgba(0,0,0,0.7); }
+      #caps em { font-style: normal; color: #ffe7a8; font-size: 96px; line-height: 1; display: block; }
+      #script { display: block; font-family: "Great Vibes", cursive; font-size: 138px; line-height: 0.88; color: #fff; margin-top: 26px; text-shadow: 0 4px 20px rgba(0,0,0,0.75); }
+      .v { position: absolute; transform: translateX(-50%); font-weight: 800; font-size: 42px; color: #ffe7a8; background: rgba(28,18,16,0.82); border: 2px solid rgba(255,236,214,0.7); padding: 8px 22px; border-radius: 40px; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="thumb" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline="" data-layout-allow-overlap="">
+      <img id="photo" src="assets/frame.png" alt="">
+      <div id="shade"></div>
+      <div id="hook"><span id="caps">BLENDER<em>3-IN-1</em></span><span id="script">tengah<br>murah!</span></div>
+      <div class="v" style="left:300px;top:1105px">0.3 liter</div>
+      <div class="v" style="left:830px;top:1125px">0.7 liter</div>
+      <div class="v" style="left:560px;top:1240px">1.6 liter</div>
+    </div>
+  </body>
+</html>

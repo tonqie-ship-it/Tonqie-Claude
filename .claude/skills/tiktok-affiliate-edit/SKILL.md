@@ -27,6 +27,7 @@ Talk to the user in Bahasa Melayu (casual, "korang/awak"). All on-screen copy, c
 - Thumbnails at 4K too: `perfume-solacity-notes/tools/thumb.py`, then snapshot with `--zoom 0,0,1080,1920 --zoom-scale 2`.
 - Look for private details at 100% size (a child's name, class, school, address, phone): at 4K they become readable. `pembalut-buku/tools/compose.py` (`wipe()`) blanks handwriting that was tracked frame by frame; tell the user.
 - User said indoor footage with beige clothes was too yellow ("kuning sangat") although the grade was only slightly cool: measure a wall and the clothes, bring them to neutral, and keep skin separate so it does not go lilac. `pembalut-buku/tools/grade.py` makes such a LUT; `render4k.sh` applies it.
+- When the product fills the lower half (blender on a table), put title and pills in a ~370 px column beside the head instead (`blender-simmo/tools/overlays.py`, `R`/`L`/`Z` places). Look at what demo shots really show before labelling them (chilli, not juice), and read the brand off the product, not the transcript.
 - Check the size with ffprobe first. Videos attached in chat arrive shrunk to 720x1280 at about 2.5 Mbps, while the same clip from a Drive link is 2160x3840 at 26 Mbps. If it is 720p, say so before editing and ask for a Drive link; upscaling does not bring detail back (user: "Kenapa video tak sharp").
 - Drive connector downloads only files under 10 MB. For bigger files (DJI .MOV are 40-800 MB) download directly:
   `curl -sL -o out.MOV "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t"`
