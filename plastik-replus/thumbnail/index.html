@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <style>
+      @font-face { font-family: "Great Vibes"; src: url("assets/fonts/GreatVibes.woff2") format("woff2"); font-weight: 400; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px; background: radial-gradient(52% 62% at 88% 46%, rgba(10,12,16,0.6) 0%, rgba(10,12,16,0.36) 55%, rgba(10,12,16,0) 100%); }
+      #hook { position: absolute; left: 752px; top: 240px; width: 304px; text-align: center; color: #fff; text-shadow: 0 3px 8px rgba(0,0,0,0.55), 0 4px 20px rgba(0,0,0,0.7); }
+      #three { display: block; font-weight: 900; font-size: 250px; line-height: 0.86; color: #ffe7a8; }
+      #caps { display: block; font-weight: 900; font-size: 54px; letter-spacing: 0; line-height: 1.15; margin-top: 10px; }
+      #script { display: block; font-family: "Great Vibes", cursive; font-size: 104px; line-height: 0.82; margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="thumb" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline="" data-layout-allow-overlap="">
+      <img id="photo" src="assets/frame.png" alt="">
+      <div id="shade"></div>
+      <div id="hook"><span id="three">3</span><span id="caps">PERKARA</span><span id="script">sebelum<br>beli!</span></div>
+    </div>
+  </body>
+</html>
