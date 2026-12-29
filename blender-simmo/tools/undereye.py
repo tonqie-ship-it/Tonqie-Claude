@@ -10,14 +10,17 @@ EYES = [([25, 110, 24, 23, 22, 26, 112, 243], [31, 228, 229, 230, 231, 232, 233,
         ([255, 339, 254, 253, 252, 256, 341, 463], [261, 448, 449, 450, 451, 452, 453, 464], [340, 346, 347, 348, 349, 350, 357, 465], (263, 362))]
 
 
-def track(P, runs, sigma=1.0):  # landmarks smoothed inside each run of frames, and a strength that fades in and out
+def track(P, runs, sigma=1.0):  # points smoothed inside each run of frames; strength fades only where the run says so
     Q, S = {}, {}
-    for a, b in runs:
-        X = P[a:b].astype(float); i = np.arange(b - a); ok = ~np.isnan(X[:, 0, 0])
-        X = np.stack([np.interp(i, i[ok], X[ok, k, c]) for k in range(478) for c in (0, 1)], 1).reshape(-1, 478, 2)
+    for a, b, fin, fout in runs:
+        X = P[a:b].astype(float); i = np.arange(b - a); ok = ~np.isnan(X[:, 0, 0]); j = np.flatnonzero(ok)
+        X = np.stack([np.interp(i, j, X[ok, k, c]) for k in range(478) for c in (0, 1)], 1).reshape(-1, 478, 2)
+        if j[-1] < i[-1]:  # points lost while the face leaves the picture: carried on at the last speed
+            v = (X[j[-1]] - X[j[-1] - 5]).mean(0) / 5
+            for k in range(j[-1] + 1, b - a): X[k] = X[j[-1]] + v * (k - j[-1])
         w = np.exp(-(i[:, None] - i[None]) ** 2 / (2 * sigma ** 2)); w /= w.sum(1, keepdims=True)
         X = (w @ X.reshape(len(i), -1)).reshape(X.shape)
-        for k in i: Q[a + k], S[a + k] = X[k], min(1, (k + 1) / 4, (b - a - k) / 4)
+        for k in i: Q[a + k], S[a + k] = X[k], min(1, (k + 1) / 4 if fin else 1, (b - a - k) / 4 if fout else 1)
     return Q, S
 
 
@@ -27,7 +30,7 @@ def retouch(im, p, strength):  # im: RGB uint8, changed in place; p: landmarks i
         top = p[up] + (p[lo] - p[up]) * 0.12; bot = p[lo] + v * DEEP; far = bot + v * np.array([1.0, 1.1, 1.2, 1.2, 1.1, 0.8, 0.4, 0.1])[:, None]
         x0, y0 = np.floor(np.r_[top, far].min(0) - 0.35 * e).astype(int); x1, y1 = np.ceil(np.r_[top, far].max(0) + 0.35 * e).astype(int)
         x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, im.shape[1]), min(y1, im.shape[0])
-        if e < 40 or x1 - x0 < 40 or y1 - y0 < 40: continue
+        if e < 40 or y1 < 60 or x1 - x0 < 40 or y1 - y0 < 40: continue
         a = im[y0:y1, x0:x1].astype(np.float32); poly = lambda u, d: cv2.fillPoly(np.zeros(a.shape[:2], np.float32), [np.r_[u, d[::-1]].astype(np.float32).round().astype(np.int32) - (x0, y0)], 1)
         g = lambda z, s: cv2.GaussianBlur(z, (0, 0), s)
         t = np.median(a[poly(bot, far) > 0], 0); lum = a.mean(2) - t.mean()  # cheek tone; anything unlike skin (jar, glasses, lashes, hijab) is left out
@@ -41,7 +44,7 @@ def retouch(im, p, strength):  # im: RGB uint8, changed in place; p: landmarks i
     return im
 
 
-RUNS = [(0, 172), (179, 279), (328, 529), (536, 554), (602, 800), (1500, 1728)]  # face in clear view (not behind the jar, not behind glasses)
+RUNS = [(0, 172, 0, 0), (179, 281, 0, 1), (328, 529, 1, 0), (536, 554, 0, 1), (602, 636, 1, 0), (639, 840, 0, 0), (1500, 1729, 0, 1)]  # first, last + 1, fade in, fade out: face in clear view (not behind the jar, not behind glasses)
 if __name__ == "__main__":
     src, lm, out, A, Z = *sys.argv[1:4], int(sys.argv[4]), int(sys.argv[5])
     Q, S = track(np.load(lm), RUNS); N = 2160 * 3840 * 3
