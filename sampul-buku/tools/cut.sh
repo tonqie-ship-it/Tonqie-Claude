@@ -1,7 +1,7 @@
 #!/bin/bash
 # The footage arrives already cut (talking in the car, then hands covering books on a table, then talking again), her voice running over every shot.
 # The picture is split at those cuts (muted, frame-exact). Removed: 0.6 s of silence after "saiz L" (source 15.33-15.97) and the silent tail after 56.3 s.
-# The voice is one continuous track with the same gap taken out.
+# The voice is one continuous track with the same gap taken out (timestamps reset before the fades, so the fade times are output times).
 S=/tmp/claude-0/s/374207696616/scratchpad/f16/src/src.mp4
 D="$(cd "$(dirname "$0")/.." && pwd)/assets"
 cut() { n=$1; a=$2; b=$3   # frame numbers at 30 fps
@@ -23,4 +23,4 @@ cut c11_kemas     1300 1382
 cut c12_tebal     1382 1403
 cut c13_nama      1403 1477
 cut c14_cta       1477 1689
-ffmpeg -nostdin -v error -y -i $S -vn -filter_complex "[0:a]atrim=0:15.333333,afade=t=out:st=15.313333:d=0.02,asetpts=N/SR/TB[a];[0:a]atrim=15.966667:56.3,afade=t=in:d=0.02,afade=t=out:st=40.2:d=0.13,asetpts=N/SR/TB[b];[a][b]concat=n=2:v=0:a=1,highpass=f=70,volume=-1.5dB,alimiter=limit=0.84,aresample=48000" -ac 2 $D/voice/voice.wav && echo "voice $(ffprobe -v error -show_entries format=duration -of csv=p=0 $D/voice/voice.wav)"
+ffmpeg -nostdin -v error -y -i $S -vn -filter_complex "[0:a]atrim=0:15.333333,asetpts=N/SR/TB,afade=t=out:st=15.313333:d=0.02[a];[0:a]atrim=15.966667:56.3,asetpts=N/SR/TB,afade=t=in:d=0.02,afade=t=out:st=40.2:d=0.13[b];[a][b]concat=n=2:v=0:a=1,highpass=f=70,volume=-1.5dB,alimiter=limit=0.84,aresample=48000" -ac 2 $D/voice/voice.wav && echo "voice $(ffprobe -v error -show_entries format=duration -of csv=p=0 $D/voice/voice.wav)"
