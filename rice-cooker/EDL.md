@@ -61,3 +61,21 @@ Product renamed on screen to "Micro Pressure Cooker" (she says it in b6; user ch
 Removed from a1: 18.57-25.23 ("korang boleh buat pilihan 3 liter dan 4 liter. Dia ada 2 pilihan warna").
 Removed from b6: the silent pot move (17.6-22.1), the pause after "tiga", "1000 watt ... sorry" false start (38.9-43.3), the tail.
 Thumbnail: "PRESSURE COOKER / saiz besar!", chip "4 liter · 1000 watt · 3 tahap panas".
+
+## Revision 2: 65.3 s
+
+User: keep "korang boleh buat pilihan 3 liter dan 4 liter. Dia ada 2 pilihan warna"; delete "korang tengok pemegang dia ..."; shorter CTA,
+drop "promo kau-kau".
+
+| Clip | Source | Seconds | Out |
+|---|---|---|---|
+| c01_hook | a1 | 0.0-6.3 | 0.0 |
+| c02_cari | a1 | 6.6-12.3 | 6.3 |
+| c03_saiz | a1 | 15.7-25.2 | 12.0 |
+| d1-d8 | b6 | as revision 1 | 21.5-54.6333 |
+| c05_grab | a1 | 47.9667-50.6 | 54.6333 |
+| c06_murah | a1 | 56.5333-59.5 | 57.2667 |
+| c07_cta | a1 | 59.9333-65.0 | 60.2333 |
+
+Removed from a1: 25.2-31.6 (handle: "lagi satu kan kalau korang tengok pemegang dia ... senang nak pegang") and 50.6-56.53
+("memang rugi sangat tak grab, sebab sekarang tengah promo kau-kau tau").

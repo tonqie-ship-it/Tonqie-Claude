@@ -11,75 +11,68 @@ FACE, FOOD, POT = "50% 35%", "50% 50%", "50% 45%"
 CLIPS = [  # id, out start, dur, origin   (source times in tools/cut.sh and EDL.md)
     ("c01_hook", 0, 6.3, FACE),
     ("c02_cari", 6.3, 5.7, FACE),
-    ("c03_saiz", 12.0, 2.8667, FACE),
-    ("c04_pegang", 14.8667, 6.3667, FACE),
-    ("d1_tertarik", 21.2334, 4.9333, POT),
-    ("d2_micro", 26.1667, 5.1667, POT),
-    ("d3_penutup", 31.3334, 4.1333, POT),
-    ("d4_kaca", 35.4667, 3.3333, POT),
-    ("d5_tahap", 38.8, 4.0, POT),
-    ("d6_satu", 42.8, 2.6, POT),
-    ("d7_watt", 45.4, 5.2667, POT),
-    ("d8_sesuai", 50.6667, 3.7, POT),
-    ("c05_cta", 54.3667, 17.0333, FACE),
+    ("c03_saiz", 12.0, 9.5, FACE),
+    ("d1_tertarik", 21.5, 4.9333, POT),
+    ("d2_micro", 26.4333, 5.1667, POT),
+    ("d3_penutup", 31.6, 4.1333, POT),
+    ("d4_kaca", 35.7333, 3.3333, POT),
+    ("d5_tahap", 39.0666, 4.0, POT),
+    ("d6_satu", 43.0666, 2.6, POT),
+    ("d7_watt", 45.6666, 5.2667, POT),
+    ("d8_sesuai", 50.9333, 3.7, POT),
+    ("c05_grab", 54.6333, 2.6333, FACE),
+    ("c06_murah", 57.2666, 2.9667, FACE),
+    ("c07_cta", 60.2333, 5.0667, FACE),
 ]
-TOTAL = 71.4
+TOTAL = 65.3
 BROLL = [  # cutaways over her voice, each on what she is saying
     ("x1_masak", 9.75, 2.0, FOOD),  # "yang ni boleh korang consider"
     ("m1_ikan", 13.6, 1.2667, FOOD),  # "saiz dia pun besar juga"
-    ("m3_tutup", 15.8, 1.5, FOOD),  # "tengok pemegang dia"
-    ("x2_pemegang", 19.3501, 1.8833, FOOD),  # "senang nak pegang"
-    ("x4_masak", 51.0667, 2.0, FOOD),  # "sesuai untuk yang selalu memasak dekat rumah"
-    ("m2_daun", 55.9334, 1.5, FOOD),  # "pergilah grab laju-laju korang"
-    ("m4_wap", 57.4334, 1.0, FOOD),  # "memang rugi sangat"
-    ("m5_buka", 58.4334, 2.0, FOOD),  # "tak grab ... sebab sekarang"
-    ("x3_sudu", 63.1334, 2.5, FOOD),  # "harga memang murah, memang jimat sangat"
+    ("x4_masak", 52.0333, 2.0, FOOD),  # "sesuai untuk yang selalu memasak dekat rumah"
+    ("m5_buka", 55.1666, 2.0, FOOD),  # "pergilah grab laju-laju korang"
+    ("x3_sudu", 57.4166, 2.5, FOOD),  # "harga memang murah, memang jimat sangat"
 ]
-SNAPS = [("c01_hook", 4.2, 1.1), ("d2_micro", 26.8134, 1.1), ("d7_watt", 47.4867, 1.1), ("c05_cta", 66.4134, 1.1)]  # "60%", "Micro", "4 liter", "cepat-cepat"
+SNAPS = [("c01_hook", 4.2, 1.1), ("c03_saiz", 17.32, 1.1), ("d7_watt", 47.7533, 1.1), ("c07_cta", 61.6, 1.1)]  # "60%", "3 liter", "4 liter", "beg kuning"
 SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
     ("sx-chime", "chime-soft", 0.15, 2.5, 0.2),
     ("sx-cut0", "swish", 6.2, 0.5, 0.14),
     ("sx-cut1", "swish", 11.9, 0.5, 0.14),
-    ("sx-cut2", "swish", 14.7667, 0.5, 0.1),
-    ("sx-cut3", "swish", 21.1334, 0.5, 0.14),
-    ("sx-cut4", "swish", 26.0667, 0.5, 0.1),
-    ("sx-cut5", "swish", 31.2334, 0.5, 0.1),
-    ("sx-cut6", "swish", 35.3667, 0.5, 0.1),
-    ("sx-cut7", "swish", 38.7, 0.5, 0.1),
-    ("sx-cut8", "swish", 42.7, 0.5, 0.1),
-    ("sx-cut9", "swish", 45.3, 0.5, 0.1),
-    ("sx-cut10", "swish", 50.5667, 0.5, 0.1),
-    ("sx-cut11", "swish", 54.2667, 0.5, 0.14),
+    ("sx-cut2", "swish", 21.4, 0.5, 0.14),
+    ("sx-cut3", "swish", 26.3333, 0.5, 0.1),
+    ("sx-cut4", "swish", 31.5, 0.5, 0.1),
+    ("sx-cut5", "swish", 35.6333, 0.5, 0.1),
+    ("sx-cut6", "swish", 38.9666, 0.5, 0.1),
+    ("sx-cut7", "swish", 42.9666, 0.5, 0.1),
+    ("sx-cut8", "swish", 45.5666, 0.5, 0.1),
+    ("sx-cut9", "swish", 50.8333, 0.5, 0.1),
+    ("sx-cut10", "swish", 54.5333, 0.5, 0.14),
+    ("sx-cut11", "swish", 57.1666, 0.5, 0.1),
+    ("sx-cut12", "swish", 60.1333, 0.5, 0.1),
     ("sx-br0", "swish", 9.65, 0.5, 0.09),
     ("sx-br1", "swish", 13.5, 0.5, 0.09),
-    ("sx-br2", "swish", 15.7, 0.5, 0.09),
-    ("sx-br3", "swish", 19.2501, 0.5, 0.09),
-    ("sx-br4", "swish", 50.9667, 0.5, 0.09),
-    ("sx-br5", "swish", 55.8334, 0.5, 0.09),
-    ("sx-br6", "swish", 57.3334, 0.5, 0.09),
-    ("sx-br7", "swish", 58.3334, 0.5, 0.09),
-    ("sx-br8", "swish", 63.0334, 0.5, 0.09),
+    ("sx-br2", "swish", 51.9333, 0.5, 0.09),
+    ("sx-br3", "swish", 55.0666, 0.5, 0.09),
+    ("sx-br4", "swish", 57.3166, 0.5, 0.09),
     ("sx-p0", "bloop", 4.18, 0.24, 0.14),
     ("sx-p1", "tok", 8.88, 0.26, 0.14),
     ("sx-p2", "bloop", 11.1, 0.24, 0.14),
-    ("sx-p3", "tok", 14.08, 0.26, 0.14),
-    ("sx-p4", "bloop", 18.53, 0.24, 0.14),
-    ("sx-p5", "tok", 22.6601, 0.26, 0.14),
-    ("sx-p6", "bloop", 26.7934, 0.24, 0.14),
-    ("sx-p7", "tok", 29.8734, 0.26, 0.14),
-    ("sx-p8", "bloop", 34.9267, 0.24, 0.14),
-    ("sx-p9", "tok", 37.5534, 0.26, 0.14),
-    ("sx-p10", "bloop", 41.02, 0.24, 0.14),
-    ("sx-p11", "tok", 44.72, 0.26, 0.14),
-    ("sx-p12", "bloop", 47.4667, 0.24, 0.14),
-    ("sx-p13", "tok", 52.7267, 0.26, 0.14),
-    ("sx-p14", "bloop", 55.9534, 0.24, 0.14),
-    ("sx-p15", "tok", 60.4934, 0.26, 0.14),
-    ("sx-p16", "bloop", 64.7934, 0.24, 0.14),
-    ("sx-p17", "tok", 68.5934, 0.26, 0.14),
-    ("sx-notif", "notif-soft", 69.7, 1.6, 0.12),
+    ("sx-p3", "tok", 17.3, 0.26, 0.14),
+    ("sx-p4", "bloop", 20.22, 0.24, 0.14),
+    ("sx-p5", "tok", 22.9267, 0.26, 0.14),
+    ("sx-p6", "bloop", 27.06, 0.24, 0.14),
+    ("sx-p7", "tok", 30.14, 0.26, 0.14),
+    ("sx-p8", "bloop", 35.1933, 0.24, 0.14),
+    ("sx-p9", "tok", 37.82, 0.26, 0.14),
+    ("sx-p10", "bloop", 41.2866, 0.24, 0.14),
+    ("sx-p11", "tok", 44.9866, 0.26, 0.14),
+    ("sx-p12", "bloop", 47.7333, 0.24, 0.14),
+    ("sx-p13", "tok", 52.9933, 0.26, 0.14),
+    ("sx-p14", "bloop", 56.1866, 0.24, 0.14),
+    ("sx-p15", "tok", 59.1333, 0.26, 0.14),
+    ("sx-p16", "bloop", 62.14, 0.24, 0.14),
+    ("sx-notif", "notif-soft", 63.6, 1.6, 0.12),
 ]
-FLASH = [("fl1", 6.3, 0.12), ("fl2", 12.0, 0.1), ("fl3", 14.8667, 0.1), ("fl4", 21.2334, 0.14), ("fl5", 26.1667, 0.06), ("fl6", 31.3334, 0.06), ("fl7", 35.4667, 0.06), ("fl8", 38.8, 0.06), ("fl9", 42.8, 0.06), ("fl10", 45.4, 0.06), ("fl11", 50.6667, 0.06), ("fl12", 54.3667, 0.14)]
+FLASH = [("fl1", 6.3, 0.14), ("fl2", 12.0, 0.14), ("fl3", 21.5, 0.14), ("fl4", 26.4333, 0.06), ("fl5", 31.6, 0.06), ("fl6", 35.7333, 0.06), ("fl7", 39.0666, 0.06), ("fl8", 43.0666, 0.06), ("fl9", 45.6666, 0.06), ("fl10", 50.9333, 0.06), ("fl11", 54.6333, 0.14), ("fl12", 57.2666, 0.1), ("fl13", 60.2333, 0.1)]
 MUSIC = os.path.exists(f"{P}/assets/bgm/track.wav")
 
 

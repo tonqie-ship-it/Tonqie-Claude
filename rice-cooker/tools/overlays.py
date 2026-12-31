@@ -1,27 +1,26 @@
 import sys
 P = sys.argv[1]  # usage: python3 -I tools/overlays.py <project> <skill>/templates/overlays_aesthetic.html
-TOTAL = 71.4
+TOTAL = 65.3
 TITLE_START = 3.2
 # id, start, end(out tween time or None = hold), html, pulse time   (only what she says on camera)
 PILLS = [
     ("s1", 3.4, 6.3, "turun harga sehingga <b>60% off</b>", 4.2),
     ("s2", 6.65, 9.65, "cari pressure cooker <b>murah</b>?", 8.9),
     ("s3", 9.95, 11.9, "yang ni <b>boleh consider</b>", 11.12),
-    ("s4", 12.25, 14.75, "saiz dia pun <b>besar</b>", 14.1),
-    ("s5", 15.1, 21.0, "pemegang · <b>senang angkat</b> tutup periuk", 18.55),
-    ("s6", 21.45, 25.95, "saya <b>tertarik sangat</b> dengan periuk ni", 22.6801),
-    ("s7", 26.35, 28.45, "ini <b>Micro Pressure Cooker</b>", 26.8134),
-    ("s8", 28.8, 31.1, "ada teknologi <b>micro pressure</b>", 29.8934),
-    ("s9", 31.5, 35.2, "penutup dia · <b>jenis lock</b>", 34.9467),
-    ("s10", 35.6, 38.6, "penutup <b>kaca</b>", 37.5734),
-    ("s11", 38.95, 42.6, "boleh pilih <b>3 tahap pemanasan</b>", 41.04),
-    ("s12", 42.95, 45.2, "satu · dua · <b>tiga</b>", 44.74),
-    ("s13", 45.55, 50.45, "saiz <b>4 liter</b> · kuasa <b>1000 watt</b>", 47.4867),
-    ("s14", 50.8, 54.15, "sesuai untuk yang <b>selalu memasak</b>", 52.7467),
-    ("s15", 54.3834, 58.8334, "pergi <b>grab laju-laju</b>", 55.9734),
-    ("s16", 59.1834, 62.9334, "tengah <b>promo</b> kau-kau", 60.5134),
-    ("s17", 63.2834, 66.1334, "harga murah · <b>jimat sangat</b>", 64.8134),
-    ("s18", 66.4834, None, "pilih <b>saiz</b> · pilih <b>warna</b>", 68.6134),
+    ("s4", 12.35, 19.69, "saiz besar · <b>3 liter</b> & <b>4 liter</b>", 17.32),
+    ("s5", 20.04, 21.4, "ada <b>2 pilihan warna</b>", 20.24),
+    ("s6", 21.8, 26.1333, "saya <b>tertarik sangat</b> dengan periuk ni", 22.9467),
+    ("s7", 26.7333, 29.2, "ini <b>Micro Pressure Cooker</b>", 27.08),
+    ("s8", 29.35, 31.4, "ada teknologi <b>micro pressure</b>", 30.16),
+    ("s9", 31.9, 35.5333, "penutup dia · <b>jenis lock</b>", 35.2133),
+    ("s10", 36.0333, 38.8666, "penutup <b>kaca</b>", 37.84),
+    ("s11", 39.3666, 42.8666, "boleh pilih <b>3 tahap pemanasan</b>", 41.3066),
+    ("s12", 43.3666, 45.4666, "satu · dua · <b>tiga</b>", 45.0066),
+    ("s13", 45.9666, 50.7333, "saiz <b>4 liter</b> · kuasa <b>1000 watt</b>", 47.7533),
+    ("s14", 51.2333, 54.4333, "sesuai untuk yang <b>selalu memasak</b>", 53.0133),
+    ("s15", 54.6833, 57.1166, "pergi <b>grab laju-laju</b>", 56.2066),
+    ("s16", 57.3666, 60.0833, "harga murah · <b>jimat sangat</b>", 59.1533),
+    ("s17", 60.3333, None, "pilih <b>saiz</b> · pilih <b>warna</b>", 62.16),
 ]
 def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
 divs, js = [], []
