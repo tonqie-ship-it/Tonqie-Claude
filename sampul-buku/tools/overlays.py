@@ -79,10 +79,10 @@ html = head + f'''<div id="root" data-composition-id="overlays" data-width="1080
     // CTA (45.43 s on): she holds the box up at chest height, so the title + pill stack moves up onto its top edge, clear of the knife picture.
     // demo shots (hands on the table): the stack moves to the top band so the book and the cover being stuck on stay clear; back down for the CTA
     // car shots: the text sits left of centre, over her arm, so the stack of covers she holds on the right stays clear
-    tl.set(["#root .ttl", "#root .sp"], {{ x: -130 }}, 0);
-    tl.set("#root .hk", {{ x: -40 }}, 0);  // the letter-spaced hook is wider: a smaller shift keeps it inside x 120
+    tl.set(["#root .ttl", "#root .sp"], {{ x: -60 }}, 0);
+    tl.set("#root .hk", {{ x: 0 }}, 0);  // the letter-spaced hook is wider: a smaller shift keeps it inside x 120
     tl.set(["#root .ttl", "#root .sp", "#scrim"], {{ x: 0, y: -786 }}, 24.4667);
-    tl.set(["#root .ttl", "#root .sp", "#scrim"], {{ x: -130, y: 0 }}, 48.6);
+    tl.set(["#root .ttl", "#root .sp", "#scrim"], {{ x: -60, y: 0 }}, 48.6);
     tl.set("#scrim", {{ x: 0 }}, 48.6);
     tl.fromTo("#tt-b", {{ opacity: 0, y: 14, filter: "blur(10px)" }}, {{ opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }}, {r(TITLE_START + 0.02)});
     tl.fromTo("#tt-s", {{ opacity: 0, filter: "blur(6px)" }}, {{ opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power2.out" }}, {r(TITLE_START + 0.26)});

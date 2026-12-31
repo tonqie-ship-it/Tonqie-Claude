@@ -23,6 +23,6 @@ The picture is split at the existing cuts (muted, frame-exact) and the voice is 
 
 Total 55.67 s.
 
-Text: lower band in the car shots, shifted 130 px left (hook 40 px) so it sits over her arm and the stack of covers on the right stays clear; her face is above it.
+Text: lower band in the car shots, shifted 60 px left (the stack is already a little left of centre) so it sits over her arm and the stack of covers on the right stays clear; her face is above it.
 In the table shots (24.47–48.6 s) the title and pills move to the top band, over the spare covers and the table edge, so the book being covered stays clear.
 "Beg kuning" is not on screen. "Plastik dia jernih dan tebal" (confirmed on a second listen of the joined voice track).
