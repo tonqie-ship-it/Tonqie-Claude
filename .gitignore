@@ -106,3 +106,13 @@ pisau-dapur/snap/
 pisau-dapur/thumbnail/snap/
 pisau-dapur/thumbnail/.hyperframes/
 pisau-dapur/*-preview.mp4
+sampul-buku/assets/footage/
+sampul-buku/assets/bgm/
+sampul-buku/assets/voice/
+sampul-buku/renders/
+sampul-buku/.hyperframes/
+sampul-buku/.transcode-cache/
+sampul-buku/snap/
+sampul-buku/thumbnail/snap/
+sampul-buku/thumbnail/.hyperframes/
+sampul-buku/*-preview.mp4
