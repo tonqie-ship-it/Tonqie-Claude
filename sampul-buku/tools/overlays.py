@@ -17,7 +17,7 @@ PILLS = [
     ("s11", 37.3, 41.0, "sampul biasa · <b>koyak</b> · tercabut", 38.81),
     ("s12", 41.35, 43.1, "jenis <b>adhesive</b> · tampal je terus", 42.51),
     ("s13", 43.45, 45.6, "<b>tak perlu selotape</b> · lekat kemas", 43.69),
-    ("s14", 45.95, 48.45, "plastik <b>tebal</b> · jelas tulis nama", 46.75),
+    ("s14", 45.95, 48.45, "plastik <b>jernih &amp; tebal</b> · jelas tulis nama", 46.75),
     ("s15", 48.8, 52.75, "nak <b>sampul buku</b> ni?", 49.67),
     ("s16", 53.1, None, "memang <b>berbaloi sangat</b>", 53.83),
 ]
