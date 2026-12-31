@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <style>
+      @font-face { font-family: "Great Vibes"; src: url("assets/fonts/GreatVibes.woff2") format("woff2"); font-weight: 400; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Montserrat", sans-serif; }
+      #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #shade { position: absolute; left: 0; top: 1130px; width: 1080px; height: 790px; background: linear-gradient(180deg, rgba(10,12,16,0) 0%, rgba(10,12,16,0.5) 34%, rgba(10,12,16,0.56) 66%, rgba(10,12,16,0.3) 100%); }
+      #hook { position: absolute; left: 130px; top: 1372px; width: 820px; text-align: center; color: #fff; text-shadow: 0 3px 8px rgba(0,0,0,0.6), 0 4px 22px rgba(0,0,0,0.75); }
+      #caps { display: block; font-weight: 900; font-size: 98px; letter-spacing: 0; line-height: 1; color: #ffe7a8; white-space: nowrap; }
+      #script { display: block; font-family: "Great Vibes", cursive; font-size: 142px; line-height: 1.05; word-spacing: 0.1em; white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="thumb" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-no-timeline="" data-layout-allow-overlap="">
+      <img id="photo" src="assets/frame.png" alt="">
+      <div id="shade"></div>
+      <div id="hook"><span id="caps">SINKI BOCOR?</span><span id="script">baiki sendiri je!</span></div>
+    </div>
+  </body>
+</html>
