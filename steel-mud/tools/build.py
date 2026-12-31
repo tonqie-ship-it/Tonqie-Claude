@@ -3,7 +3,7 @@
 tools/render4k.sh renders only the text (transparent) and lays it over the 4K picture. Usage: python3 -I tools/build.py <project_dir>"""
 import os, sys
 P = sys.argv[1]
-TOTAL = 52.567
+TOTAL = 56.367
 SFX = [  # id, file, start, vol: swishes at the transitions, taps on key words
     ("sw36", "swish", 1.035, 0.1),
     ("sw89", "swish", 2.802, 0.1),
@@ -24,7 +24,7 @@ SFX = [  # id, file, start, vol: swishes at the transitions, taps on key words
     ("sw1165", "swish", 38.668, 0.1),
     ("sw1262", "swish", 41.902, 0.06),
     ("sw1386", "swish", 46.035, 0.1),
-    ("sw1483", "swish", 49.268, 0.06),
+    ("sw1453", "swish", 48.268, 0.06),
     ("x0", "chime-soft", 0.1, 0.13),
     ("x1", "tok", 3.8, 0.09),
     ("x2", "tok", 4.94, 0.11),
@@ -42,10 +42,11 @@ SFX = [  # id, file, start, vol: swishes at the transitions, taps on key words
     ("x14", "bloop", 39.3, 0.11),
     ("x15", "tok", 40.42, 0.1),
     ("x16", "chime-soft", 44.9, 0.11),
-    ("x17", "bloop", 47.84, 0.12),
-    ("x18", "bloop", 48.24, 0.12),
-    ("x19", "bloop", 50.26, 0.12),
-    ("x20", "tok", 51.28, 0.09),
+    ("y0", "tok", 46.95, 0.1),
+    ("y1", "tok", 49.81, 0.11),
+    ("y2", "chime-soft", 52.23, 0.1),
+    ("y3", "bloop", 53.83, 0.12),
+    ("y4", "bloop", 54.45, 0.12),
 ]
 DUR = {"chime-soft": 2.5, "bloop": 0.24, "tok": 0.26, "notif-soft": 1.45, "swish": 0.50}
 r = lambda x: f"{x:.3f}".rstrip("0").rstrip(".")

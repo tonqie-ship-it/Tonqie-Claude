@@ -7,20 +7,20 @@ import cv2
 cv2.setNumThreads(1)
 S, B, OUT = sys.argv[1:4]
 SW, SH = 2160, 3840
-W, H, OW, OH, TOTAL = 1080, 1920, 2160, 3840, 1577  # W, H: size the transitions are made at
+W, H, OW, OH, TOTAL = 1080, 1920, 2160, 3840, 1691  # W, H: size the transitions are made at
 PX = W / 720  # blur sizes below are for 720 px
 A, Z = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (0, TOTAL)
-GAP, DEMO = [(36, 89)], [(758, 878), (964, 1094)]  # kitchen clips (own grade, gentler detail); all the rest is outdoors
+GAP, DEMO = [(36, 89)], [(758, 878), (964, 1094)]  # kitchen clips (own grade, gentler detail); all the rest is outdoors: colour and light stay as in the user's file
 CLOSE = [(496, 697), (1094, 1165)]                 # hands and pack close to the lens: push from the middle
 SHOTS = [  # first frame, zoom at the start and end (talking shots are anchored near the top: the head stays in place)
     (0, 1.0, 1.05), (36, 1.0, 1.05), (89, 1.1, 1.13), (138, 1.02, 1.05), (204, 1.12, 1.16), (314, 1.14, 1.18), (407, 1.24, 1.28), (496, 1.0, 1.03), (592, 1.03, 1.0),
     (697, 1.06, 1.1), (758, 1.0, 1.05), (818, 1.05, 1.0), (878, 1.2, 1.25), (964, 1.0, 1.05), (1004, 1.05, 1.0), (1057, 1.0, 1.05), (1094, 1.0, 1.03),
-    (1165, 1.08, 1.12), (1262, 1.18, 1.23), (1386, 1.06, 1.1), (1483, 1.0, 1.04),
+    (1165, 1.08, 1.12), (1262, 1.18, 1.23), (1386, 1.0, 1.04), (1453, 1.0, 1.02),
 ]
 CUTS = [  # first frame of the new shot, kind, half length
     (36, "whip_left", 6), (89, "whip_right", 6), (138, "zoom_in_s", 5), (204, "whip_up", 6), (314, "whip_left", 6), (407, "zoom_in_s", 5), (496, "zoom_in", 7), (592, "mist", 6),
     (697, "zoom_out", 7), (758, "whip_left", 6), (818, "whip_up", 6), (878, "mist", 6), (964, "zoom_in", 6), (1004, "whip_left", 6), (1057, "whip_up", 6), (1094, "zoom_in", 6),
-    (1165, "whip_right", 6), (1262, "zoom_in_s", 5), (1386, "whip_up", 6), (1483, "zoom_in_s", 5),
+    (1165, "whip_right", 6), (1262, "zoom_in_s", 5), (1386, "whip_up", 6), (1453, "zoom_in_s", 5),
 ]
 
 
@@ -83,7 +83,7 @@ LOOK = lambda f, on: f"lut3d={HERE}/{f}.cube:interp=tetrahedral:enable='{on}'"
 class Clip:  # frames read in order, the last ones kept
     def __init__(self, f, ss, w, h, step, first=0):
         self.w, self.h, self.n, self.buf = w, h, first, {}; on = lambda w: "+".join(f"between(n,{a - first},{b - 1 - first})" for a, b in w); o, q = on(DEMO), on(GAP)
-        self.p = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{max(0, ss):.4f}", "-i", f, "-an", "-vf", f"select='not(mod(n,{step}))',scale=in_color_matrix=bt709:in_range=tv,format=gbrp10le,{LOOK('look', f'not({o}+{q})')},{LOOK('look_demo', o)},{LOOK('look_gap', q)}", "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
+        self.p = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{max(0, ss):.4f}", "-i", f, "-an", "-vf", f"select='not(mod(n,{step}))',scale=in_color_matrix=bt709:in_range=tv,format=gbrp10le,{LOOK('look_demo', o)},{LOOK('look_gap', q)}", "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
 
     def __getitem__(self, j):
         while j >= self.n:
@@ -117,15 +117,15 @@ def crisp(im, prod):  # local contrast (takes the haze off) + fine detail, on br
     y = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY).astype(np.float32); h, w = y.shape
     s = cv2.resize(y, (w // 8, h // 8), interpolation=cv2.INTER_AREA); big = cv2.resize(cv2.GaussianBlur(s, (0, 0), 9), (w, h), interpolation=cv2.INTER_LINEAR)
     d1, d2 = y - cv2.GaussianBlur(y, (0, 0), 1.6), y - cv2.GaussianBlur(y, (0, 0), 4)
-    c = CL * (y - big); np.clip(c, -16, 14, c); d = FINE[prod] * d1 + MID * d2; np.clip(d, -26, 20, d)
+    c = CL[prod] * (y - big); np.clip(c, -16, 14, c); d = FINE[prod] * d1 + MID[prod] * d2; np.clip(d, -26, 20, d)
     red = cv2.subtract(im[..., 0], im[..., 1]); d *= 1 - 0.65 * np.clip((red.astype(np.float32) - 32) / 24, 0, 1)  # gentle on lips and warm skin
     d *= np.clip(y / 60, 0.35, 1)  # do not lift noise in the dark ceiling
     g = (c + d)[..., None] / np.maximum(y, 24)[..., None]; f = im.astype(np.float32); f += f * g * 0.6 + (c + d)[..., None] * 0.4
-    m = f.mean(2, keepdims=True); f = m + (f - m) * SAT
+    m = f.mean(2, keepdims=True); f = m + (f - m) * SAT[prod]
     return np.clip(f + 0.5, 0, 255).astype(np.uint8)
 
 
-CL, FINE, MID, SAT = 0.14, (0.8, 0.5), 0.28, 1.03
+CL, FINE, MID, SAT = (0, 0.14), (0.8, 0.5), (0.12, 0.28), (1, 1.03)  # outdoors, kitchen
 get = lambda j: draw(j, W, H).astype(np.float32)
 win = {c + i: (k, h, i, c) for c, k, h in CUTS for i in range(-h + 1, h - 1)}  # the first and last frame of a transition are untouched pictures
 enc = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}", "-r", "30", "-i", "-", "-vf",
