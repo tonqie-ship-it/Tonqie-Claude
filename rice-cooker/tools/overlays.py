@@ -1,6 +1,6 @@
 import sys
 P = sys.argv[1]  # usage: python3 -I tools/overlays.py <project> <skill>/templates/overlays_aesthetic.html
-TOTAL = 52.8667
+TOTAL = 44.8667
 TITLE_START = 3.2
 # id, start, end(out tween time or None = hold), html, pulse time   (only what she says on camera)
 PILLS = [
@@ -10,11 +10,10 @@ PILLS = [
     ("s4", 12.35, 19.6, "saiz besar · <b>3 liter</b> & <b>4 liter</b>", 17.32),
     ("s5", 19.95, 22.3, "ada <b>2 pilihan warna</b>", 20.18),
     ("s6", 22.65, 27.6, "pemegang · <b>senang angkat</b> tutup periuk", 25.14),
-    ("s7", 28.1, 35.55, "masak <b>ikan</b> bungkus daun pisang", 31.35),
-    ("s8", 35.85, 40.3, "pergi <b>grab laju-laju</b>", 37.44),
-    ("s9", 40.65, 44.4, "tengah <b>promo</b> kau-kau", 41.98),
-    ("s10", 44.75, 47.6, "harga murah · <b>jimat sangat</b>", 46.28),
-    ("s11", 47.95, None, "pilih <b>saiz</b> · pilih <b>warna</b>", 50.08),
+    ("s7", 27.85, 32.3, "pergi <b>grab laju-laju</b>", 29.44),
+    ("s8", 32.65, 36.4, "tengah <b>promo</b> kau-kau", 33.98),
+    ("s9", 36.75, 39.6, "harga murah · <b>jimat sangat</b>", 38.28),
+    ("s10", 39.95, None, "pilih <b>saiz</b> · pilih <b>warna</b>", 42.08),
 ]
 def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
 divs, js = [], []

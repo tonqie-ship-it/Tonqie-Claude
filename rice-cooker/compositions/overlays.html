@@ -28,14 +28,14 @@
   </style>
 
   <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
-    <div id="o-scrim" class="ov clip" data-start="0" data-duration="52.867" data-track-index="3"><div id="scrim" class="scrim"></div></div>
+    <div id="o-scrim" class="ov clip" data-start="0" data-duration="44.867" data-track-index="3"><div id="scrim" class="scrim"></div></div>
     <!-- HOOK: "rice cooker ni sekarang tengah turun harga" -->
     <div id="o-hook" class="ov clip" data-start="0.05" data-duration="3.15" data-track-index="0">
       <div class="hk"><span id="hk-s" class="hk-s">RICE COOKER NI</span><span id="hk-b" class="hk-b">tengah turun harga!</span></div>
     </div>
 
     <!-- TITLE (stays on) -->
-    <div id="o-title" class="ov clip" data-start="3.2" data-duration="49.667" data-track-index="1">
+    <div id="o-title" class="ov clip" data-start="3.2" data-duration="41.667" data-track-index="1">
       <div class="ttl">
         <span id="tt-b" class="ttl-b">Rice Cooker</span>
         <span id="tt-s" class="ttl-s">3 liter · 4 liter <svg viewBox="0 0 30 30"><path d="M15 2 L18 12 L28 15 L18 18 L15 28 L12 18 L2 15 L12 12 Z" fill="#ffe7a8"/></svg></span>
@@ -48,12 +48,11 @@
     <div id="o-s3" class="ov clip" data-start="9.9" data-duration="2.43" data-track-index="2"><div class="sp"><span id="s3">yang ni <b>boleh consider</b></span></div></div>
     <div id="o-s4" class="ov clip" data-start="12.3" data-duration="7.63" data-track-index="2"><div class="sp"><span id="s4">saiz besar · <b>3 liter</b> & <b>4 liter</b></span></div></div>
     <div id="o-s5" class="ov clip" data-start="19.9" data-duration="2.73" data-track-index="2"><div class="sp"><span id="s5">ada <b>2 pilihan warna</b></span></div></div>
-    <div id="o-s6" class="ov clip" data-start="22.6" data-duration="5.48" data-track-index="2"><div class="sp"><span id="s6">pemegang · <b>senang angkat</b> tutup periuk</span></div></div>
-    <div id="o-s7" class="ov clip" data-start="28.05" data-duration="7.78" data-track-index="2"><div class="sp"><span id="s7">masak <b>ikan</b> bungkus daun pisang</span></div></div>
-    <div id="o-s8" class="ov clip" data-start="35.8" data-duration="4.83" data-track-index="2"><div class="sp"><span id="s8">pergi <b>grab laju-laju</b></span></div></div>
-    <div id="o-s9" class="ov clip" data-start="40.6" data-duration="4.13" data-track-index="2"><div class="sp"><span id="s9">tengah <b>promo</b> kau-kau</span></div></div>
-    <div id="o-s10" class="ov clip" data-start="44.7" data-duration="3.23" data-track-index="2"><div class="sp"><span id="s10">harga murah · <b>jimat sangat</b></span></div></div>
-    <div id="o-s11" class="ov clip" data-start="47.9" data-duration="4.967" data-track-index="2"><div class="sp"><span id="s11">pilih <b>saiz</b> · pilih <b>warna</b></span></div></div>
+    <div id="o-s6" class="ov clip" data-start="22.6" data-duration="5.23" data-track-index="2"><div class="sp"><span id="s6">pemegang · <b>senang angkat</b> tutup periuk</span></div></div>
+    <div id="o-s7" class="ov clip" data-start="27.8" data-duration="4.83" data-track-index="2"><div class="sp"><span id="s7">pergi <b>grab laju-laju</b></span></div></div>
+    <div id="o-s8" class="ov clip" data-start="32.6" data-duration="4.13" data-track-index="2"><div class="sp"><span id="s8">tengah <b>promo</b> kau-kau</span></div></div>
+    <div id="o-s9" class="ov clip" data-start="36.7" data-duration="3.23" data-track-index="2"><div class="sp"><span id="s9">harga murah · <b>jimat sangat</b></span></div></div>
+    <div id="o-s10" class="ov clip" data-start="39.9" data-duration="4.967" data-track-index="2"><div class="sp"><span id="s10">pilih <b>saiz</b> · pilih <b>warna</b></span></div></div>
   </div>
 
   <script>
@@ -83,20 +82,17 @@
     tl.fromTo("#s6", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 22.65);
     tl.to("#s6", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 27.6);
     tl.to("#s6", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 25.14);
-    tl.fromTo("#s7", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 28.1);
-    tl.to("#s7", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 35.55);
-    tl.to("#s7", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 31.35);
-    tl.fromTo("#s8", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 35.85);
-    tl.to("#s8", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 40.3);
-    tl.to("#s8", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 37.44);
-    tl.fromTo("#s9", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 40.65);
-    tl.to("#s9", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 44.4);
-    tl.to("#s9", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 41.98);
-    tl.fromTo("#s10", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 44.75);
-    tl.to("#s10", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 47.6);
-    tl.to("#s10", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 46.28);
-    tl.fromTo("#s11", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 47.95);
-    tl.to("#s11", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 50.08);
+    tl.fromTo("#s7", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 27.85);
+    tl.to("#s7", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 32.3);
+    tl.to("#s7", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 29.44);
+    tl.fromTo("#s8", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 32.65);
+    tl.to("#s8", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 36.4);
+    tl.to("#s8", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 33.98);
+    tl.fromTo("#s9", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 36.75);
+    tl.to("#s9", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 39.6);
+    tl.to("#s9", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 38.28);
+    tl.fromTo("#s10", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 39.95);
+    tl.to("#s10", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 42.08);
 
     window.__timelines["overlays"] = tl;
   </script>
