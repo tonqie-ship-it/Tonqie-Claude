@@ -30,3 +30,7 @@ Total 44.87 s (the earlier 8 s silent montage was removed).
 
 Text: top band, over the blinds above her head; her face and the pot she holds stay clear. The brand on the pot is not used on screen (not certain of
 the spelling). "Beg kuning" is not on screen. The product is called "rice cooker" as she says it.
+
+Thumbnail (thumbnail/): frame a1 65.1 s (closing smile, mouth closed, eyes open, holding the pot); card = fish with sambal on banana leaf in the pot
+(b1 19.0 s), label "masak ikan"; hook "RICE COOKER / saiz besar!" over the blinds and wall above her head; chip "3 liter · 4 liter · 2 pilihan warna".
+No price or promo text.
