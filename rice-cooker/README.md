@@ -6,7 +6,7 @@ Rebuild:
 ```
 tools/cut.sh                       # needs the source clip (path in the script)
 python3 -I tools/build.py . && python3 -I tools/overlays.py . ../.claude/skills/tiktok-affiliate-edit/templates/overlays_aesthetic.html
-tools/grade.sh                     # always after build.py
+tools/grade.sh                     # no grade on this video (original colours); kept so the steps match
 npx --yes hyperframes@0.10.43 check
 ```
 See EDL.md for every cut.

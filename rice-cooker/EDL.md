@@ -28,6 +28,8 @@ B-roll, every shot over her voice (user: no silent B-roll; the B-roll takes have
 Removed from a1: the repeated "sebab kalau korang tengok kan" (12.3–15.7), the unfinished "lagi satu dia punya ni" and the off-script stretch (31.6–47.97).
 Total 44.87 s (the earlier 8 s silent montage was removed).
 
+Colour: no grade, the original colours of the files (user: "ikut color original file").
+
 Text: top band, over the blinds above her head; her face and the pot she holds stay clear. The brand on the pot is not used on screen (not certain of
 the spelling). "Beg kuning" is not on screen. The product is called "rice cooker" as she says it.
 
