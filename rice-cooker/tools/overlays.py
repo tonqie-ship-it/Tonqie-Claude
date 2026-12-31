@@ -1,19 +1,27 @@
 import sys
 P = sys.argv[1]  # usage: python3 -I tools/overlays.py <project> <skill>/templates/overlays_aesthetic.html
-TOTAL = 44.8667
+TOTAL = 71.4
 TITLE_START = 3.2
 # id, start, end(out tween time or None = hold), html, pulse time   (only what she says on camera)
 PILLS = [
     ("s1", 3.4, 6.3, "turun harga sehingga <b>60% off</b>", 4.2),
-    ("s2", 6.65, 9.65, "cari rice cooker <b>murah</b>?", 8.9),
-    ("s3", 9.95, 12.0, "yang ni <b>boleh consider</b>", 11.12),
-    ("s4", 12.35, 19.6, "saiz besar · <b>3 liter</b> & <b>4 liter</b>", 17.32),
-    ("s5", 19.95, 22.3, "ada <b>2 pilihan warna</b>", 20.18),
-    ("s6", 22.65, 27.6, "pemegang · <b>senang angkat</b> tutup periuk", 25.14),
-    ("s7", 27.85, 32.3, "pergi <b>grab laju-laju</b>", 29.44),
-    ("s8", 32.65, 36.4, "tengah <b>promo</b> kau-kau", 33.98),
-    ("s9", 36.75, 39.6, "harga murah · <b>jimat sangat</b>", 38.28),
-    ("s10", 39.95, None, "pilih <b>saiz</b> · pilih <b>warna</b>", 42.08),
+    ("s2", 6.65, 9.65, "cari pressure cooker <b>murah</b>?", 8.9),
+    ("s3", 9.95, 11.9, "yang ni <b>boleh consider</b>", 11.12),
+    ("s4", 12.25, 14.75, "saiz dia pun <b>besar</b>", 14.1),
+    ("s5", 15.1, 21.0, "pemegang · <b>senang angkat</b> tutup periuk", 18.55),
+    ("s6", 21.45, 25.95, "saya <b>tertarik sangat</b> dengan periuk ni", 22.6801),
+    ("s7", 26.35, 28.45, "ini <b>Micro Pressure Cooker</b>", 26.8134),
+    ("s8", 28.8, 31.1, "ada teknologi <b>micro pressure</b>", 29.8934),
+    ("s9", 31.5, 35.2, "penutup dia · <b>jenis lock</b>", 34.9467),
+    ("s10", 35.6, 38.6, "penutup <b>kaca</b>", 37.5734),
+    ("s11", 38.95, 42.6, "boleh pilih <b>3 tahap pemanasan</b>", 41.04),
+    ("s12", 42.95, 45.2, "satu · dua · <b>tiga</b>", 44.74),
+    ("s13", 45.55, 50.45, "saiz <b>4 liter</b> · kuasa <b>1000 watt</b>", 47.4867),
+    ("s14", 50.8, 54.15, "sesuai untuk yang <b>selalu memasak</b>", 52.7467),
+    ("s15", 54.3834, 58.8334, "pergi <b>grab laju-laju</b>", 55.9734),
+    ("s16", 59.1834, 62.9334, "tengah <b>promo</b> kau-kau", 60.5134),
+    ("s17", 63.2834, 66.1334, "harga murah · <b>jimat sangat</b>", 64.8134),
+    ("s18", 66.4834, None, "pilih <b>saiz</b> · pilih <b>warna</b>", 68.6134),
 ]
 def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
 divs, js = [], []
@@ -46,16 +54,16 @@ for a, b in [
     head = head.replace(a, b)
 html = head + f'''<div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
     <div id="o-scrim" class="ov clip" data-start="0" data-duration="{r(TOTAL)}" data-track-index="3"><div id="scrim" class="scrim"></div></div>
-    <!-- HOOK: "rice cooker ni sekarang tengah turun harga" -->
+    <!-- HOOK: "pressure cooker ni sekarang tengah turun harga" -->
     <div id="o-hook" class="ov clip" data-start="0.05" data-duration="3.15" data-track-index="0">
-      <div class="hk"><span id="hk-s" class="hk-s">RICE COOKER NI</span><span id="hk-b" class="hk-b">tengah turun harga!</span></div>
+      <div class="hk"><span id="hk-s" class="hk-s">PRESSURE COOKER NI</span><span id="hk-b" class="hk-b">tengah turun harga!</span></div>
     </div>
 
     <!-- TITLE (stays on) -->
     <div id="o-title" class="ov clip" data-start="{r(TITLE_START)}" data-duration="{r(TOTAL - TITLE_START)}" data-track-index="1">
       <div class="ttl">
-        <span id="tt-b" class="ttl-b">Rice Cooker</span>
-        <span id="tt-s" class="ttl-s">3 liter · 4 liter {STAR}</span>
+        <span id="tt-b" class="ttl-b">Micro Pressure Cooker</span>
+        <span id="tt-s" class="ttl-s">4 liter · 1000 watt {STAR}</span>
       </div>
     </div>
 

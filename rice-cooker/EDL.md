@@ -36,3 +36,28 @@ the spelling). "Beg kuning" is not on screen. The product is called "rice cooker
 Thumbnail (thumbnail/): frame a1 65.1 s (closing smile, mouth closed, eyes open, holding the pot); card = fish with sambal on banana leaf in the pot
 (b1 19.0 s), label "masak ikan"; hook "RICE COOKER / saiz besar!" over the blinds and wall above her head; chip "3 liter · 4 liter · 2 pilihan warna".
 No price or promo text.
+
+## Revision: longer cut with b6 (71.4 s)
+
+User: add the new B-roll (b6, her hands on the pot, own voice) to lengthen the video, and delete 0:21-0:26 of the original take.
+Product renamed on screen to "Micro Pressure Cooker" (she says it in b6; user chose it).
+
+| Clip | Source | Seconds | Out |
+|---|---|---|---|
+| c01_hook | a1 | 0.0-6.3 | 0.0 |
+| c02_cari | a1 | 6.6-12.3 | 6.3 |
+| c03_saiz | a1 | 15.7-18.5667 | 12.0 |
+| c04_pegang | a1 | 25.2333-31.6 | 14.8667 |
+| d1_tertarik | b6 | 2.8333-7.7667 | 21.2334 |
+| d2_micro | b6 | 7.8333-13.0 | 26.1667 |
+| d3_penutup | b6 | 13.4667-17.6 | 31.3334 |
+| d4_kaca | b6 | 22.1333-25.4667 | 35.4667 |
+| d5_tahap | b6 | 26.0-30.0 | 38.8 |
+| d6_satu | b6 | 31.0-33.6 | 42.8 |
+| d7_watt | b6 | 43.3333-48.6 | 45.4 |
+| d8_sesuai | b6 | 49.5-53.2 | 50.6667 |
+| c05_cta | a1 | 47.9667-65.0 | 54.3667 |
+
+Removed from a1: 18.57-25.23 ("korang boleh buat pilihan 3 liter dan 4 liter. Dia ada 2 pilihan warna").
+Removed from b6: the silent pot move (17.6-22.1), the pause after "tiga", "1000 watt ... sorry" false start (38.9-43.3), the tail.
+Thumbnail: "PRESSURE COOKER / saiz besar!", chip "4 liter · 1000 watt · 3 tahap panas".
