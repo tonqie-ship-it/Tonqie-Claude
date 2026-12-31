@@ -132,3 +132,13 @@ steel-mud/.transcode-cache/
 steel-mud/snap/
 steel-mud/thumbnail/snap/
 steel-mud/thumbnail/.hyperframes/
+steel-mud-2/assets/footage/
+steel-mud-2/assets/voice/
+steel-mud-2/assets/bgm/
+steel-mud-2/renders/
+steel-mud-2/*-preview.mp4
+steel-mud-2/.hyperframes/
+steel-mud-2/.transcode-cache/
+steel-mud-2/snap/
+steel-mud-2/thumbnail/snap/
+steel-mud-2/thumbnail/.hyperframes/
