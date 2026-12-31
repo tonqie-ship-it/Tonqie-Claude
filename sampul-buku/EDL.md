@@ -26,3 +26,6 @@ Total 55.67 s.
 Text: lower band in the car shots, shifted 60 px left (the stack is already a little left of centre) so it sits over her arm and the stack of covers on the right stays clear; her face is above it.
 In the table shots (24.47–48.6 s) the title and pills move to the top band, over the spare covers and the table edge, so the book being covered stays clear.
 "Beg kuning" is not on screen. "Plastik dia jernih dan tebal" (confirmed on a second listen of the joined voice track).
+
+Thumbnail (thumbnail/): frame source 56.1 s (closing smile, mouth closed, eyes open, holding the covers); card = book laid on the adhesive cover sheet (source 38.8 s), label "jenis adhesive";
+hook "SAMPUL BUKU SEKOLAH / tampal je terus!" in the dark car roof above her head; chip "3 saiz · S M L · jernih & tebal". No price or promo text.
