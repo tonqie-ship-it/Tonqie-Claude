@@ -116,3 +116,13 @@ sampul-buku/snap/
 sampul-buku/thumbnail/snap/
 sampul-buku/thumbnail/.hyperframes/
 sampul-buku/*-preview.mp4
+rice-cooker/assets/footage/
+rice-cooker/assets/bgm/
+rice-cooker/assets/voice/
+rice-cooker/renders/
+rice-cooker/.hyperframes/
+rice-cooker/.transcode-cache/
+rice-cooker/snap/
+rice-cooker/thumbnail/snap/
+rice-cooker/thumbnail/.hyperframes/
+rice-cooker/*-preview.mp4
