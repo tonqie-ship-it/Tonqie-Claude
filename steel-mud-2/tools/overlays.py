@@ -4,31 +4,30 @@ close-ups and the kitchen demo: the same band at the top (y 262-450), so the noz
 Only words that are said, on camera or in the voice-over."""
 import sys
 P = sys.argv[1]
-TOTAL = 82.300
+TOTAL = 68.867
 HEADS = [  # time, end (None = hold), place, words
-    (9.2, 10.62, "L", "Plastic Steel Mud"), (11.36, 18.28, "T", "Dapat satu set"), (42.73, 44.38, "L", "Cara guna"), (79.19, 80.67, "L", "Beli combo pack"),
+    (9.2, 10.62, "L", "Plastic Steel Mud"), (11.36, 18.28, "T", "Dapat satu set"), (40.69, 41.47, "L", "Cara guna"), (65.75, 67.23, "L", "Beli combo pack"),
 ]
 PILLS = [  # id, start, end (None = hold), place, html, pulse time
     ("p0", 5.38, 7.05, "L", "boleh <b>baiki sendiri</b> je", 5.95),
     ("p3", 18.62, 20.36, "L", "cara guna <b>senang sangat</b>", 19.45),
-    ("v1", 22.59, 24.58, "L", "<b>waterproof</b> &amp; <b>mold proof</b>", 23.33),
-    ("v2", 25.99, 27.83, "L", "tahan <b>air</b> dan <b>kulat</b>", 27.17),
-    ("v3", 29.09, 30.93, "T", "<b>sangat kuat</b> selepas mengeras", 29.89),
-    ("v4", 31.61, 33.73, "T", "1 tub <b>125ml</b>", 32.23),
-    ("v5", 34.87, 36.03, "L", "tak perlu <b>bancuh</b>", None),
-    ("v6", 40.69, 42.13, "L", "<b>wajib kering</b> dulu", 41.19),
-    ("v7", 44.65, 46.93, "L", "<u>1</u>cuci dulu", None),
-    ("v8", 47.33, 48.98, "L", "<u>2</u>picit gam", None),
-    ("v9", 49.75, 52.73, "T", "<u>3</u>ratakan dengan <b>scraper</b>", 50.93),
-    ("va", 53.81, 56.33, "T", "comot? <b>boleh cuci</b>", 55.05),
-    ("vb", 58.07, 59.83, "T", "bukan <b>mozek</b> sahaja", 58.99),
-    ("vc", 60.53, 62.55, "L", "boleh juga guna dekat", None),
-    ("vd", 71.19, 74.83, "L", "macam saya, <b>beli combo</b>", 72.29),
-    ("p12", 75.65, 76.61, "L", "yang mana <b>nak grab?</b>", 76.21),
-    ("p13", 76.75, 78.27, "L", "pergi grab <b>laju-laju</b>", 77.27),
+    ("v1", 22.59, 23.8, "L", "<b>waterproof</b> &amp; <b>mold proof</b>", 23.33),
+    ("v2", 25.27, 26.73, "L", "tahan <b>air</b> dan <b>kulat</b>", 26.45),
+    ("v3", 28.27, 30.03, "T", "<b>sangat kuat</b> selepas mengeras", 29.07),
+    ("v4", 30.69, 32.63, "T", "1 tub <b>125ml</b>", 31.31),
+    ("v5", 33.77, 34.77, "L", "tak perlu <b>bancuh</b>", None),
+    ("v6", 39.07, 40.27, "L", "<b>wajib kering</b> dulu", 39.57),
+    ("v7", 41.67, 43.93, "L", "<u>1</u>cuci dulu", None),
+    ("v8", 44.35, 45.37, "L", "<u>2</u>picit gam", None),
+    ("v9", 46.59, 49.33, "T", "<u>3</u>ratakan dengan <b>scraper</b>", 47.77),
+    ("va", 50.33, 52.43, "T", "comot? <b>boleh cuci</b>", 51.57),
+    ("vb", 54.15, 56.03, "T", "bukan <b>mozek</b> sahaja", 55.07),
+    ("vc", 56.55, 58.57, "L", "boleh juga guna dekat", None),
+    ("p12", 62.21, 63.17, "L", "yang mana <b>nak grab?</b>", 62.77),
+    ("p13", 63.31, 64.83, "L", "pergi grab <b>laju-laju</b>", 63.83),
 ]
-CHIPS = [("cs", "T", 18.28, [("c1", 12.6, "1 tub <b>gam</b>"), ("c2", 16.4, "+ <b>scraper</b> sekali")]), ("cm", "L", 65.93, [("m1", 62.77, "kaca"), ("m2", 64.09, "logam"), ("m3", 64.89, "kayu"), ("m4", 65.21, "plastik")]),
-    ("cj", "L", None, [("j1", 80.81, "lagi <b>jimat</b>"), ("j2", 81.19, "lagi <b>berbaloi</b>")])]
+CHIPS = [("cs", "T", 18.28, [("c1", 12.6, "1 tub <b>gam</b>"), ("c2", 16.4, "+ <b>scraper</b> sekali")]), ("cm", "L", 61.52, [("m1", 58.79, "kaca"), ("m2", 59.99, "logam"), ("m3", 60.73, "kayu"), ("m4", 61.11, "plastik")]),
+    ("cj", "L", None, [("j1", 67.37, "lagi <b>jimat</b>"), ("j2", 67.75, "lagi <b>berbaloi</b>")])]
 r = lambda x: f"{x:.3f}".rstrip("0").rstrip(".")
 clip = lambda i, a, b, tr, p, body: f'    <div id="{i}" class="ov clip" data-start="{r(a)}" data-duration="{r(b - a)}" data-track-index="{tr}"><div class="{p}">{body}</div></div>'
 divs, js = [], []
@@ -55,7 +54,7 @@ for cid, pl, end, items in CHIPS:
     divs.append(clip(f"o-{cid}", items[0][1] - 0.05, end + 0.18 if end else TOTAL, 4, pl, f'<div class="sp ch" id="{cid}">' + "".join(f'<span id="{i}">{h}</span>' for i, _, h in items) + "</div>"))
     for i, t, _ in items: show(f"#{i}", t, "pop")
     if end: hide(f"#{cid}", end)
-SCRIMS = [("L", 0, 7.2), ("L", 9.0, 10.75), ("T", 11.2, 18.4), ("L", 18.5, 20.5), ("L", 22.33, 28.03), ("T", 28.83, 33.88), ("L", 34.53, 49.18), ("T", 49.53, 60.03), ("L", 60.33, 66.13), ("L", 70.93, 75.08), ("L", 75.52, TOTAL)]
+SCRIMS = [("L", 0, 7.2), ("L", 9.0, 10.75), ("T", 11.2, 18.4), ("L", 18.5, 20.5), ("L", 22.33, 27.03), ("T", 27.03, 32.93), ("L", 32.93, 45.67), ("T", 45.67, 56.33), ("L", 56.33, 61.77), ("L", 62.08, TOTAL)]
 scrims = [clip(f"o-scrim{n}", a, b, 3, p, '<div class="scrim"></div>') for n, (p, a, b) in enumerate(SCRIMS)]
 head = open(sys.argv[2]).read().split('<div id="root"')[0]
 SH = "text-shadow: 0 2px 5px rgba(0,0,0,0.6), 0 3px 18px rgba(0,0,0,0.65);"
