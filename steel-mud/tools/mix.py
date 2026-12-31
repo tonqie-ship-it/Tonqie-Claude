@@ -14,7 +14,7 @@ for t in re.findall(r'<audio [^>]*>', open(sys.argv[1]).read()):
     if fo: e *= np.clip((int(dur*SR)-np.arange(n))/int(fo*SR),0,1)
     a = int(float(g('data-start'))*SR); n = min(n,N-a)
     parts[g('id') if g('id') in parts else 'sfx'][a:a+n] += (x*e[:,None])[:n]*float(g('data-volume'))
-o = sum(parts.values()); print('peak dB', round(20*np.log10(abs(o).max()),2), {k: db(v) for k,v in parts.items()})
+o = sum(parts.values()) * 1.14; print('peak dB', round(20*np.log10(abs(o).max()),2), {k: db(v) for k,v in parts.items()})
 for s in range(0,50,5): print(s, {k: db(v[s*SR:(s+5)*SR]) for k,v in parts.items()})
 print('loudest sfx (50 ms)', max(db(parts['sfx'][i:i+2400]) for i in range(0,N-2400,2400)))
 w = wave.open(sys.argv[2],'w'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
