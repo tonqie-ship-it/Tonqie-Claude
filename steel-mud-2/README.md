@@ -12,5 +12,5 @@ The user's own cut (27.6 s) with a 45.8 s kitchen how-to put in after "cara guna
 | 0:45.9 | smooth it with the scraper (3 shots) |
 | 1:04.3 | the finished corner |
 
-Steps: `tools/cut.py` (picture, then `voice`), `tools/music.sh`, `tools/compose.sh`, `tools/build.py`, `tools/overlays.py`, `tools/mix.py`, `tools/render1080.sh`.
+Steps, in this order: `tools/cut.py` (picture, then `voice`), `tools/music.sh`, `tools/compose.sh`, `tools/build.py` (adds the music only if `track.wav` already exists), `tools/overlays.py`, `tools/mix.py`, `tools/render1080.sh`.
 Footage, voice, music and renders are not in git.
