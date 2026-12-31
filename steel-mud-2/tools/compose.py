@@ -7,18 +7,18 @@ import cv2
 cv2.setNumThreads(1)
 S, B, OUT = sys.argv[1:4]
 SW, SH = 1080, 1920
-W, H, OW, OH, TOTAL = 1080, 1920, 1080, 1920, 2203  # W, H: size the transitions are made at
+W, H, OW, OH, TOTAL = 1080, 1920, 1080, 1920, 2469  # W, H: size the transitions are made at
 PX = W / 720  # blur sizes below are for 720 px
 A, Z = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (0, TOTAL)
-GAP, DEMO = [(1306, 1378)], [(616, 1306), (1378, 1990)]  # kitchen clips (own grade); all the rest is the user's cut: colour and light stay as filmed
-CLOSE = [(324, 553)]                               # hands and tube close to the lens: push from the middle
+GAP, DEMO = [(1086, 1279)], [(616, 938), (1023, 1086), (1279, 1979)]  # kitchen clips (own grade); all the rest is the user's outdoor footage: colour and light stay as filmed
+CLOSE = [(324, 553), (938, 1023), (1979, 2256)]  # hands, tube and boxes close to the lens: push from the middle
 SHOTS = [  # first frame, zoom at the start and end (talking shots are anchored near the top: the head stays in place)
     (0, 1.0, 1.04), (217, 1.04, 1.07), (324, 1.0, 1.03), (553, 1.0, 1.04),
-    (616, 1.0, 1.05), (814, 1.05, 1.0), (1018, 1.0, 1.04), (1138, 1.04, 1.0), (1306, 1.0, 1.04), (1378, 1.04, 1.0), (1498, 1.0, 1.05), (1750, 1.05, 1.0), (1930, 1.0, 1.02), (1990, 1.0, 1.02),
+    (616, 1.0, 1.04), (748, 1.03, 1.0), (846, 1.0, 1.03), (938, 1.0, 1.05), (1023, 1.0, 1.03), (1086, 1.0, 1.06), (1279, 1.04, 1.0), (1416, 1.0, 1.03), (1478, 1.0, 1.04), (1590, 1.0, 1.03), (1700, 1.0, 1.04), (1800, 1.04, 1.0), (1900, 1.0, 1.03), (1979, 1.0, 1.03), (2118, 1.0, 1.04), (2256, 1.0, 1.02),
 ]
 CUTS = [  # first frame of the new shot, kind, half length
-    (217, "zoom_in_s", 5), (324, "zoom_in", 7), (553, "zoom_out", 7), (616, "whip_left", 6), (814, "mist", 6), (1018, "whip_up", 6), (1138, "mist", 6), (1306, "whip_left", 6),
-    (1378, "whip_right", 6), (1498, "mist", 6), (1750, "mist", 6), (1930, "zoom_out", 6), (1990, "whip_right", 6),
+    (217, "zoom_in_s", 5), (324, "zoom_in", 7), (553, "zoom_out", 7),
+    (616, "whip_left", 6), (748, "mist", 6), (846, "whip_right", 6), (938, "whip_left", 6), (1023, "zoom_in", 6), (1086, "whip_up", 6), (1279, "mist", 6), (1416, "whip_left", 6), (1478, "mist", 6), (1590, "mist", 6), (1700, "whip_up", 6), (1800, "mist", 6), (1900, "mist", 6), (1979, "whip_right", 6), (2118, "zoom_in_s", 5), (2256, "whip_right", 6),
 ]
 
 
