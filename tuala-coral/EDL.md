@@ -32,3 +32,6 @@ Music: MusicGen, seed 51, "soft fresh minimal pop, light ukulele and soft piano.
 
 Revision 1 (user): removed the cutaway at 25 s (x1_lebar); v2 2.0–17.43 is one shot again, because the cut at its 0.7 s pause (~30 s) made the
 picture jump ("nampak sangkut"). The title fades and the pills move up from 39.77 s.
+
+Thumbnail: frame v1 7.15 s (closed-mouth smile, holding the towel), card v4 3.3 s (wet hand, "tes serap air"),
+hook "TUALA MANDI / sekali lap, kering!", chip "coral fleece · 70 x 140 cm". No grade, no promo text.
