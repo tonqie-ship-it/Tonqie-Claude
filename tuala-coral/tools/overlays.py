@@ -1,6 +1,6 @@
 import sys
 P = sys.argv[1]  # usage: python3 -I tools/overlays.py <project> <skill>/templates/overlays_aesthetic.html
-TOTAL = 65.4667
+TOTAL = 66.1667
 TITLE_START = 3.9
 # id, start, end(out tween time or None = hold), html, pulse time   (only what she says on camera)
 PILLS = [
@@ -10,19 +10,19 @@ PILLS = [
     ("s4", 13.8, 17.9667, "tes di tangan · <b>basah kena hujan</b>", 16.56),
     ("s5", 18.4667, 20.9334, "nampak? <b>kering dah</b>", 20.6067),
     ("s6", 21.4334, 28.3834, "coral fleece · <b>70 x 140 cm</b>", 24.7334),
-    ("s7", 28.5834, 35.6667, "anak-anak & <b>orang dewasa</b> boleh pakai", 32.6134),
-    ("s8", 36.1667, 38.8667, "atas dada · sampai <b>lutut</b>", 38.5067),
-    ("s9", 39.3667, 42.4334, "tips untuk yang <b>dah beli</b>", 41.7067),
-    ("s10", 42.9334, 45.2334, "sebelum guna · <b>basuh dulu</b>", 44.3667),
-    ("s11", 45.7334, 50.2667, "senang kering · ada <b>penyangkut</b>", 49.1867),
-    ("s12", 50.7667, 53.1, "tak tebal sangat · <b>tak nipis sangat</b>", 51.92),
-    ("s13", 53.25, 54.8667, "<b>sesuai</b> dengan harga", 53.6),
-    ("s14", 55.3667, 60.2, "tengah promo · beli <b>2 atau 3 pieces</b>", 58.0),
-    ("s15", 60.5, None, "buat pilihan <b>warna</b>", 63.4533),
+    ("s7", 28.5834, 36.3667, "anak-anak & <b>orang dewasa</b> boleh pakai", 33.3134),
+    ("s8", 36.8667, 39.5667, "atas dada · sampai <b>lutut</b>", 39.2067),
+    ("s9", 40.0667, 43.1334, "tips untuk yang <b>dah beli</b>", 42.4067),
+    ("s10", 43.6334, 45.9334, "sebelum guna · <b>basuh dulu</b>", 45.0667),
+    ("s11", 46.4334, 50.9667, "senang kering · ada <b>penyangkut</b>", 49.8867),
+    ("s12", 51.4667, 53.8, "tak tebal sangat · <b>tak nipis sangat</b>", 52.62),
+    ("s13", 53.95, 55.5667, "<b>sesuai</b> dengan harga", 54.3),
+    ("s14", 56.0667, 60.9, "tengah promo · beli <b>2 atau 3 pieces</b>", 58.7),
+    ("s15", 61.2, None, "buat pilihan <b>warna</b>", 64.1533),
 ]
 def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
-# v5 shots (from 39.07 s) frame her face high: the title fades out there and the pills move up into its place, so the text stays above her head.
-UP_AT = 39.0667
+# v5 shots (from 39.7667 s) frame her face high: the title fades out there and the pills move up into its place, so the text stays above her head.
+UP_AT = 39.7667
 UP = {pid for pid, st, *_ in PILLS if st >= UP_AT}
 divs, js = [], []
 for i, (pid, st, en, html, pulse) in enumerate(PILLS):

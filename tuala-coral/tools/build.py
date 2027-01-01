@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Tuala mandi coral fleece (style telekung) index.html generator. Five talking takes trimmed to the clean lines (tools/cut.sh): the absorbency
-test first, then size and fit, tips, promo, CTA; three short cutaways from the same takes, each over her voice.
+test first, then size and fit, tips, promo, CTA; two short cutaways from the same takes, each over her voice.
 Motion text, SFX, music and transitions are added. No colour grade (the user wants the original colours). Picture clips are muted; the voice is one continuous track.
 Usage: python3 -I tools/build.py <project_dir>"""
 import os, sys
@@ -14,23 +14,21 @@ CLIPS = [  # id, out start, dur, origin   (source times in tools/cut.sh and EDL.
     ("c03_kering", 10.2667, 3.2333, HAND),
     ("c04_tangan", 13.5, 4.6667, HAND),
     ("c05_keringtgn", 18.1667, 2.9667, HAND),
-    ("c06_saiz", 21.1334, 8.8333, FACE),
-    ("c07_dewasa", 29.9667, 5.9, FACE),
-    ("c08_dada", 35.8667, 3.2, FACE),
-    ("c09_tips", 39.0667, 3.5667, FACE),
-    ("c10_basuh", 42.6334, 2.8, FACE),
-    ("c11_sangkut", 45.4334, 5.0333, FACE),
-    ("c12_tebal", 50.4667, 4.6, FACE),
-    ("c13_promo", 55.0667, 5.3333, FACE),
-    ("c14_cta", 60.4, 5.0667, FACE),
+    ("c06_saiz", 21.1334, 15.4333, FACE),
+    ("c08_dada", 36.5667, 3.2, FACE),
+    ("c09_tips", 39.7667, 3.5667, FACE),
+    ("c10_basuh", 43.3334, 2.8, FACE),
+    ("c11_sangkut", 46.1334, 5.0333, FACE),
+    ("c12_tebal", 51.1667, 4.6, FACE),
+    ("c13_promo", 55.7667, 5.3333, FACE),
+    ("c14_cta", 61.1, 5.0667, FACE),
 ]
-TOTAL = 65.4667
+TOTAL = 66.1667
 BROLL = [  # cutaways over her voice, each on what she is saying
-    ("x1_lebar", 24.7334, 1.8333, FOOD),  # "70 x 140 cm"
-    ("x2_tekstur", 50.7, 2.0, FOOD),  # "nak kata tebal sangat tak, nipis sangat pun tak"
-    ("x3_bentang", 57.3, 2.0, FOOD),  # "kalau korang nak beli 2 pieces boleh"
+    ("x2_tekstur", 51.4, 2.0, FOOD),  # "nak kata tebal sangat tak, nipis sangat pun tak"
+    ("x3_bentang", 58.0, 2.0, FOOD),  # "kalau korang nak beli 2 pieces boleh"
 ]
-SNAPS = [("c01_hook", 1.7, 1.1), ("c03_kering", 12.9134, 1.1), ("c05_keringtgn", 20.6067, 1.1), ("c08_dada", 38.5067, 1.1), ("c14_cta", 63.4533, 1.1)]  # "absorbent", "kering", "kering", "lutut", "warna"
+SNAPS = [("c01_hook", 1.7, 1.1), ("c03_kering", 12.9134, 1.1), ("c05_keringtgn", 20.6067, 1.1), ("c08_dada", 39.2067, 1.1), ("c14_cta", 64.1533, 1.1)]  # "absorbent", "kering", "kering", "lutut", "warna"
 SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
     ("sx-chime", "chime-soft", 0.15, 2.5, 0.2),
     ("sx-cut0", "swish", 6.7, 0.5, 0.14),
@@ -38,35 +36,33 @@ SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
     ("sx-cut2", "swish", 13.4, 0.5, 0.1),
     ("sx-cut3", "swish", 18.0667, 0.5, 0.1),
     ("sx-cut4", "swish", 21.0334, 0.5, 0.14),
-    ("sx-cut5", "swish", 29.8667, 0.5, 0.1),
-    ("sx-cut6", "swish", 35.7667, 0.5, 0.1),
-    ("sx-cut7", "swish", 38.9667, 0.5, 0.14),
-    ("sx-cut8", "swish", 42.5334, 0.5, 0.1),
-    ("sx-cut9", "swish", 45.3334, 0.5, 0.1),
-    ("sx-cut10", "swish", 50.3667, 0.5, 0.1),
-    ("sx-cut11", "swish", 54.9667, 0.5, 0.14),
-    ("sx-cut12", "swish", 60.3, 0.5, 0.1),
-    ("sx-br0", "swish", 24.6334, 0.5, 0.09),
-    ("sx-br1", "swish", 50.6, 0.5, 0.09),
-    ("sx-br2", "swish", 57.2, 0.5, 0.09),
+    ("sx-cut5", "swish", 36.4667, 0.5, 0.1),
+    ("sx-cut6", "swish", 39.6667, 0.5, 0.14),
+    ("sx-cut7", "swish", 43.2334, 0.5, 0.1),
+    ("sx-cut8", "swish", 46.0334, 0.5, 0.1),
+    ("sx-cut9", "swish", 51.0667, 0.5, 0.1),
+    ("sx-cut10", "swish", 55.6667, 0.5, 0.14),
+    ("sx-cut11", "swish", 61.0, 0.5, 0.1),
+    ("sx-br0", "swish", 51.3, 0.5, 0.09),
+    ("sx-br1", "swish", 57.9, 0.5, 0.09),
     ("sx-p0", "bloop", 6.48, 0.24, 0.14),
     ("sx-p1", "tok", 8.82, 0.26, 0.14),
     ("sx-p2", "bloop", 12.8934, 0.24, 0.14),
     ("sx-p3", "tok", 16.54, 0.26, 0.14),
     ("sx-p4", "bloop", 20.5867, 0.24, 0.14),
     ("sx-p5", "tok", 24.7134, 0.26, 0.14),
-    ("sx-p6", "bloop", 32.5934, 0.24, 0.14),
-    ("sx-p7", "tok", 38.4867, 0.26, 0.14),
-    ("sx-p8", "bloop", 41.6867, 0.24, 0.14),
-    ("sx-p9", "tok", 44.3467, 0.26, 0.14),
-    ("sx-p10", "bloop", 49.1667, 0.24, 0.14),
-    ("sx-p11", "tok", 51.9, 0.26, 0.14),
-    ("sx-p12", "bloop", 53.58, 0.24, 0.14),
-    ("sx-p13", "tok", 57.98, 0.26, 0.14),
-    ("sx-p14", "bloop", 63.4333, 0.24, 0.14),
-    ("sx-notif", "notif-soft", 63.7667, 1.6, 0.12),
+    ("sx-p6", "bloop", 33.2934, 0.24, 0.14),
+    ("sx-p7", "tok", 39.1867, 0.26, 0.14),
+    ("sx-p8", "bloop", 42.3867, 0.24, 0.14),
+    ("sx-p9", "tok", 45.0467, 0.26, 0.14),
+    ("sx-p10", "bloop", 49.8667, 0.24, 0.14),
+    ("sx-p11", "tok", 52.6, 0.26, 0.14),
+    ("sx-p12", "bloop", 54.28, 0.24, 0.14),
+    ("sx-p13", "tok", 58.68, 0.26, 0.14),
+    ("sx-p14", "bloop", 64.1333, 0.24, 0.14),
+    ("sx-notif", "notif-soft", 64.4667, 1.6, 0.12),
 ]
-FLASH = [("fl1", 6.8, 0.14), ("fl2", 10.2667, 0.08), ("fl3", 13.5, 0.08), ("fl4", 18.1667, 0.08), ("fl5", 21.1334, 0.14), ("fl6", 29.9667, 0.08), ("fl7", 35.8667, 0.08), ("fl8", 39.0667, 0.14), ("fl9", 42.6334, 0.08), ("fl10", 45.4334, 0.08), ("fl11", 50.4667, 0.08), ("fl12", 55.0667, 0.14), ("fl13", 60.4, 0.08)]
+FLASH = [("fl1", 6.8, 0.14), ("fl2", 10.2667, 0.08), ("fl3", 13.5, 0.08), ("fl4", 18.1667, 0.08), ("fl5", 21.1334, 0.14), ("fl6", 36.5667, 0.08), ("fl7", 39.7667, 0.14), ("fl8", 43.3334, 0.08), ("fl9", 46.1334, 0.08), ("fl10", 51.1667, 0.08), ("fl11", 55.7667, 0.14), ("fl12", 61.1, 0.08)]
 MUSIC = os.path.exists(f"{P}/assets/bgm/track.wav")
 
 
