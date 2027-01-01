@@ -25,7 +25,7 @@ Colour: no grade, the original colours.
 
 Total 56.2 s. Left out: w05's repeated "bahagian muka pula awning dia ni" (8.7–11.0), w07's dangling "lepas tu.." (9.3–10.1), pauses.
 Cutaways (muted, over her voice; each covers a cut inside one take): x1_handbag w02 1.0–3.5 (into a handbag) across c05/c06; x2_kain w03 4.0–6.5
-(the telekung laid flat) across c08/c09; x3_lipat w03 20.0–22.5 (folding) across c12/c13.
+(the telekung laid flat) across c08/c09; x3_lipat w03 12.0–44.0 squeezed into 3.6 s (~8.9x timelapse of the whole fold into the pouch) across c12/c13.
 Text: her face sits high and the pouch fills the middle, so there is no persistent title; the hook and one pill at a time sit at y 300–365
 over the hijab crown. Brand on screen as printed on the label, "Hiqmah" (she says "Hikmah"); the model name she says ("Nour Travelite 2.0",
 Whisper also heard "Note Travel Light") is left off screen. "Awning" (the face brim) as she says it.

@@ -15,7 +15,7 @@ TOTAL=r(t)
 def o(cid,s): return r(st[cid]+s-src[cid])
 broll=[("x1_handbag",r(st["c06_tapak"]-1.6),2.5,'"... daripada Hiqmah" into "korang tengok eh" (covers the cut inside w07)'),
  ("x2_kain",r(st["c09_lycra"]-0.7),2.5,'"awning dia ni" into "tengok kain jenis lycra" (covers the cut inside w05)'),
- ("x3_lipat",r(st["c13_cta"]-0.8),2.5,'"boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)')]
+ ("x3_lipat",r(st["c13_cta"]-1.0),3.6,'timelapse of the fold, ~8.9x: "boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)')]
 B="\n".join(f'    ("{b}", {s}, {d}, FOOD),  # {c}' for b,s,d,c in broll)
 e=lambda c:r(st[c]+0.25); end=lambda c:r(st[c]-0.2)
 pills=[("s1",e("c02_set"),end("c03_ruang"),"bukan tisu · bukan sejadah · <b>telekung satu set</b>",o("c02_set",2.36)),

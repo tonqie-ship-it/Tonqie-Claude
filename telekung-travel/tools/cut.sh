@@ -13,6 +13,11 @@ cut() { n=$1; src=$2; a=$3; b=$4   # seconds
   ffmpeg -nostdin -v error -y -ss $a -i $src -t $t -vf "scale=1080:1920:flags=lanczos,fps=30,format=yuv420p" -frames:v $nf -c:v libx264 -preset medium -crf 18 -g 15 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -an -movflags +faststart $D/footage/$n.mp4
   echo "$n $a $t $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $D/footage/$n.mp4)/$nf"
 }
+fast() { n=$1; src=$2; a=$3; b=$4; d=$5   # source a..b squeezed into d seconds (timelapse)
+  f=$(python3 -c "print(f'{($b-$a)/$d:.6f}')"); nf=$(python3 -c "print(round($d*30))")
+  ffmpeg -nostdin -v error -y -ss $a -t $(python3 -c "print($b-$a)") -i $src -vf "setpts=(PTS-STARTPTS)/$f,scale=1080:1920:flags=lanczos,fps=30,format=yuv420p" -frames:v $nf -c:v libx264 -preset medium -crf 18 -g 15 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -an -movflags +faststart $D/footage/$n.mp4
+  echo "$n ${f}x $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $D/footage/$n.mp4)/$nf"
+}
 # talking clips, in order: name src in out
 TALK="c01_hook W12 3.0 5.966667
 c02_set W11 1.3 5.2
@@ -32,7 +37,7 @@ while read n s a b; do cut $n ${!s} $a $b; done <<< "$TALK"
 # cutaways (muted, over her voice)
 cut x1_handbag $W02 1.0 3.5     # pouch goes into a handbag, over the join c05/c06 ("besar tapak tangan je")
 cut x2_kain    $W03 4.0 6.5     # the telekung laid flat, over the join c08/c09 ("nylon korea ... lycra")
-cut x3_lipat   $W03 20.0 22.5   # folding it, over the join c12/c13 ("boleh dapatkan telekung ...")
+fast x3_lipat  $W03 12.0 44.0 3.6   # the whole fold into the pouch at ~8.9x, over the join c12/c13 ("boleh dapatkan telekung ...")
 cut x4_zip     $W02 4.5 7.0     # zipping the handbag shut, over "makan ruang ... tak muat" (spare)
 fi
 # voice clean-up: RNNoise speech denoiser (mix 0.85; the room is quieter than the towel video's rain), compressor, +6.5 dB.

@@ -27,7 +27,7 @@ TOTAL = 56.2001
 BROLL = [  # cutaways over her voice, each on what she is saying
     ("x1_handbag", 18.3001, 2.5, FOOD),  # "... daripada Hiqmah" into "korang tengok eh" (covers the cut inside w07)
     ("x2_kain", 34.9668, 2.5, FOOD),  # "awning dia ni" into "tengok kain jenis lycra" (covers the cut inside w05)
-    ("x3_lipat", 49.6001, 2.5, FOOD),  # "boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)
+    ("x3_lipat", 49.4001, 3.6, FOOD),  # timelapse of the fold, ~8.9x: "boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)
 ]
 SNAPS = [("c01_hook", 2.46, 1.1), ("c06_tapak", 21.2601, 1.1), ("c07_ringan", 24.8801, 1.1), ("c11_terbang", 45.4735, 1.1)]  # "ada apa", "tapak tangan", "230 gram", "anti terbang"
 SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
@@ -46,7 +46,7 @@ SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
     ("sx-cut11", "swish", 50.3001, 0.5, 0.1),
     ("sx-br0", "swish", 18.2001, 0.5, 0.09),
     ("sx-br1", "swish", 34.8668, 0.5, 0.09),
-    ("sx-br2", "swish", 49.5001, 0.5, 0.09),
+    ("sx-br2", "swish", 49.3001, 0.5, 0.09),
     ("sx-p0", "bloop", 4.0067, 0.24, 0.14),
     ("sx-p1", "tok", 9.7067, 0.26, 0.14),
     ("sx-p2", "bloop", 11.8067, 0.24, 0.14),
