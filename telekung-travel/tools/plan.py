@@ -4,7 +4,7 @@ Source times match tools/cut.sh. Run: python3 -I tools/plan.py, then build.py an
 import re
 def r(x): return round(x, 4)
 # id, source in, dur, camera origin
-clips=[("c01_hook",3.0,2.9667,"HAND"),("c02_set",1.3,3.9,"FACE"),("c03_ruang",0.3,5.8,"FACE"),("c04_tinggal",0.3,2.9667,"FACE"),
+clips=[("c01_hook",2.1,3.8667,"HAND"),("c02_set",1.3,3.9,"FACE"),("c03_ruang",0.3,5.8,"FACE"),("c04_tinggal",0.3,2.9667,"FACE"),
  ("c05_nour",0.6,4.2667,"HAND"),("c06_tapak",5.9,2.6,"HAND"),("c07_ringan",0.7,6.0667,"HAND"),("c08_material",0.366667,7.1,"FACE"),
  ("c09_lycra",11.733333,3.1333,"FACE"),("c10_border",0.6,4.8667,"FACE"),("c11_terbang",0.933333,2.7333,"FACE"),
  ("c12_cari",0.0,2.3,"HAND"),("c13_cta",4.9,5.8,"HAND")]
@@ -38,7 +38,7 @@ for p in pills: print(p, round((p[2] or TOTAL)-p[1],2))
 P="\n".join(f'    ("{a}", {b}, {c}, "{h}", {u}),' for a,b,c,h,u in pills)
 cuts=[st[c] for c,*_ in clips][1:]
 big={st["c02_set"],st["c05_nour"],st["c08_material"],st["c12_cari"]}
-sfx=[("sx-chime","chime-soft",0.15,2.5,0.2)]
+sfx=[("sx-catch","tok",0.66,0.26,0.12),("sx-chime","chime-soft",1.0,2.5,0.2)]  # tok on the catch, chime as the hook text lands
 for i,c in enumerate(cuts): sfx.append((f"sx-cut{i}","swish",r(c-0.1),0.5,0.14 if c in big else 0.1))
 for i,(b,s,du,_) in enumerate(broll): sfx.append((f"sx-br{i}","swish",r(s-0.1),0.5,0.09))
 for i,p in enumerate(pills): sfx.append((f"sx-p{i}","bloop" if i%2==0 else "tok",r(p[4]-0.02),0.24 if i%2==0 else 0.26,0.14))
@@ -46,7 +46,7 @@ sfx.append(("sx-notif","notif-soft",r(TOTAL-1.7),1.6,0.12))
 S="\n".join(f'    ("{a}", "{b}", {c}, {e_}, {f}),' for a,b,c,e_,f in sfx)
 fl=[(c,0.14 if c in big else 0.08) for c in cuts]
 FL=", ".join(f'("fl{i+1}", {t_}, {op})' for i,(t_,op) in enumerate(fl))
-snaps=f'[("c01_hook", 2.46, 1.1), ("c06_tapak", {o("c06_tapak",7.26)}, 1.1), ("c07_ringan", {o("c07_ringan",3.08)}, 1.1), ("c11_terbang", {o("c11_terbang",2.74)}, 1.1)]  # "ada apa", "tapak tangan", "230 gram", "anti terbang"'
+snaps=f'[("c01_hook", 3.36, 1.1), ("c06_tapak", {o("c06_tapak",7.26)}, 1.1), ("c07_ringan", {o("c07_ringan",3.08)}, 1.1), ("c11_terbang", {o("c11_terbang",2.74)}, 1.1)]  # "ada apa", "tapak tangan", "230 gram", "anti terbang"'
 new=f'''CLIPS = [  # id, out start, dur, origin   (source times in tools/cut.sh and EDL.md)
 {chr(10).join(lines)}
 ]

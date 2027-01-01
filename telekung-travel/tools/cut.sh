@@ -1,5 +1,5 @@
 #!/bin/bash
-# Telekung travel in a small pouch: twelve DJI takes (60p HEVC 1728x3072), cut to 30p 1080x1920, muted; her voice is one continuous track
+# Telekung travel in a small pouch (opens on her catching the tossed pouch, w12 2.1-3.0): twelve DJI takes (60p HEVC 1728x3072), cut to 30p 1080x1920, muted; her voice is one continuous track
 # from the same ranges. Order: hook "korang teka dalam beg kecil ni ada apa?", "telekung satu set", the problem (a normal telekung takes space,
 # gets left behind), the product (palm-sized, 230 g, hook), material, border, anti-terbang, CTA. Left out: the repeated "bahagian muka pula
 # awning dia ni", the dangling "lepas tu..", the first try of "boleh dapatkan telekung daripada.." in w01 (2.3-4.9, she restarts it), and pauses. w02 (into the handbag) and w03 (fabric, folding) have no usable speech: cutaways only,
@@ -19,7 +19,7 @@ fast() { n=$1; src=$2; a=$3; b=$4; d=$5   # source a..b squeezed into d seconds 
   echo "$n ${f}x $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $D/footage/$n.mp4)/$nf"
 }
 # talking clips, in order: name src in out
-TALK="c01_hook W12 3.0 5.966667
+TALK="c01_hook W12 2.1 5.966667
 c02_set W11 1.3 5.2
 c03_ruang W09 0.3 6.1
 c04_tinggal W10 0.3 3.266667

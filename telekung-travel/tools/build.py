@@ -9,61 +9,62 @@ P = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else ".")
 W, H = 1080, 1920
 FACE, FOOD, HAND = "50% 30%", "50% 50%", "50% 55%"
 CLIPS = [  # id, out start, dur, origin   (source times in tools/cut.sh and EDL.md)
-    ("c01_hook", 0, 2.9667, HAND),
-    ("c02_set", 2.9667, 3.9, FACE),
-    ("c03_ruang", 6.8667, 5.8, FACE),
-    ("c04_tinggal", 12.6667, 2.9667, FACE),
-    ("c05_nour", 15.6334, 4.2667, HAND),
-    ("c06_tapak", 19.9001, 2.6, HAND),
-    ("c07_ringan", 22.5001, 6.0667, HAND),
-    ("c08_material", 28.5668, 7.1, FACE),
-    ("c09_lycra", 35.6668, 3.1333, FACE),
-    ("c10_border", 38.8001, 4.8667, FACE),
-    ("c11_terbang", 43.6668, 2.7333, FACE),
-    ("c12_cari", 46.4001, 2.3, HAND),
-    ("c13_cta", 48.7001, 5.8, HAND),
+    ("c01_hook", 0, 3.8667, HAND),
+    ("c02_set", 3.8667, 3.9, FACE),
+    ("c03_ruang", 7.7667, 5.8, FACE),
+    ("c04_tinggal", 13.5667, 2.9667, FACE),
+    ("c05_nour", 16.5334, 4.2667, HAND),
+    ("c06_tapak", 20.8001, 2.6, HAND),
+    ("c07_ringan", 23.4001, 6.0667, HAND),
+    ("c08_material", 29.4668, 7.1, FACE),
+    ("c09_lycra", 36.5668, 3.1333, FACE),
+    ("c10_border", 39.7001, 4.8667, FACE),
+    ("c11_terbang", 44.5668, 2.7333, FACE),
+    ("c12_cari", 47.3001, 2.3, HAND),
+    ("c13_cta", 49.6001, 5.8, HAND),
 ]
-TOTAL = 54.5001
+TOTAL = 55.4001
 BROLL = [  # cutaways over her voice, each on what she is saying
-    ("x1_handbag", 18.3001, 2.5, FOOD),  # "... daripada Hiqmah" into "korang tengok eh" (covers the cut inside w07)
-    ("x3_lipat", 47.7001, 3.6, FOOD),  # timelapse of the fold, ~8.9x: "boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)
+    ("x1_handbag", 19.2001, 2.5, FOOD),  # "... daripada Hiqmah" into "korang tengok eh" (covers the cut inside w07)
+    ("x3_lipat", 48.6001, 3.6, FOOD),  # timelapse of the fold, ~8.9x: "boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)
 ]
-SNAPS = [("c01_hook", 2.46, 1.1), ("c06_tapak", 21.2601, 1.1), ("c07_ringan", 24.8801, 1.1), ("c11_terbang", 45.4735, 1.1)]  # "ada apa", "tapak tangan", "230 gram", "anti terbang"
+SNAPS = [("c01_hook", 3.36, 1.1), ("c06_tapak", 22.1601, 1.1), ("c07_ringan", 25.7801, 1.1), ("c11_terbang", 46.3735, 1.1)]  # "ada apa", "tapak tangan", "230 gram", "anti terbang"
 SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
-    ("sx-chime", "chime-soft", 0.15, 2.5, 0.2),
-    ("sx-cut0", "swish", 2.8667, 0.5, 0.14),
-    ("sx-cut1", "swish", 6.7667, 0.5, 0.1),
-    ("sx-cut2", "swish", 12.5667, 0.5, 0.1),
-    ("sx-cut3", "swish", 15.5334, 0.5, 0.14),
-    ("sx-cut4", "swish", 19.8001, 0.5, 0.1),
-    ("sx-cut5", "swish", 22.4001, 0.5, 0.1),
-    ("sx-cut6", "swish", 28.4668, 0.5, 0.14),
-    ("sx-cut7", "swish", 35.5668, 0.5, 0.1),
-    ("sx-cut8", "swish", 38.7001, 0.5, 0.1),
-    ("sx-cut9", "swish", 43.5668, 0.5, 0.1),
-    ("sx-cut10", "swish", 46.3001, 0.5, 0.14),
-    ("sx-cut11", "swish", 48.6001, 0.5, 0.1),
-    ("sx-br0", "swish", 18.2001, 0.5, 0.09),
-    ("sx-br1", "swish", 47.6001, 0.5, 0.09),
-    ("sx-p0", "bloop", 4.0067, 0.24, 0.14),
-    ("sx-p1", "tok", 9.7067, 0.26, 0.14),
-    ("sx-p2", "bloop", 11.8067, 0.24, 0.14),
-    ("sx-p3", "tok", 14.2467, 0.26, 0.14),
-    ("sx-p4", "bloop", 19.2334, 0.24, 0.14),
-    ("sx-p5", "tok", 21.2401, 0.26, 0.14),
-    ("sx-p6", "bloop", 24.8601, 0.24, 0.14),
-    ("sx-p7", "tok", 27.0801, 0.26, 0.14),
-    ("sx-p8", "bloop", 31.9401, 0.24, 0.14),
-    ("sx-p9", "tok", 34.8001, 0.26, 0.14),
-    ("sx-p10", "bloop", 36.9135, 0.24, 0.14),
-    ("sx-p11", "tok", 40.0001, 0.26, 0.14),
-    ("sx-p12", "bloop", 42.8401, 0.24, 0.14),
-    ("sx-p13", "tok", 45.4535, 0.26, 0.14),
-    ("sx-p14", "bloop", 47.6201, 0.24, 0.14),
-    ("sx-p15", "tok", 51.6601, 0.26, 0.14),
-    ("sx-notif", "notif-soft", 52.8001, 1.6, 0.12),
+    ("sx-catch", "tok", 0.66, 0.26, 0.12),
+    ("sx-chime", "chime-soft", 1.0, 2.5, 0.2),
+    ("sx-cut0", "swish", 3.7667, 0.5, 0.14),
+    ("sx-cut1", "swish", 7.6667, 0.5, 0.1),
+    ("sx-cut2", "swish", 13.4667, 0.5, 0.1),
+    ("sx-cut3", "swish", 16.4334, 0.5, 0.14),
+    ("sx-cut4", "swish", 20.7001, 0.5, 0.1),
+    ("sx-cut5", "swish", 23.3001, 0.5, 0.1),
+    ("sx-cut6", "swish", 29.3668, 0.5, 0.14),
+    ("sx-cut7", "swish", 36.4668, 0.5, 0.1),
+    ("sx-cut8", "swish", 39.6001, 0.5, 0.1),
+    ("sx-cut9", "swish", 44.4668, 0.5, 0.1),
+    ("sx-cut10", "swish", 47.2001, 0.5, 0.14),
+    ("sx-cut11", "swish", 49.5001, 0.5, 0.1),
+    ("sx-br0", "swish", 19.1001, 0.5, 0.09),
+    ("sx-br1", "swish", 48.5001, 0.5, 0.09),
+    ("sx-p0", "bloop", 4.9067, 0.24, 0.14),
+    ("sx-p1", "tok", 10.6067, 0.26, 0.14),
+    ("sx-p2", "bloop", 12.7067, 0.24, 0.14),
+    ("sx-p3", "tok", 15.1467, 0.26, 0.14),
+    ("sx-p4", "bloop", 20.1334, 0.24, 0.14),
+    ("sx-p5", "tok", 22.1401, 0.26, 0.14),
+    ("sx-p6", "bloop", 25.7601, 0.24, 0.14),
+    ("sx-p7", "tok", 27.9801, 0.26, 0.14),
+    ("sx-p8", "bloop", 32.8401, 0.24, 0.14),
+    ("sx-p9", "tok", 35.7001, 0.26, 0.14),
+    ("sx-p10", "bloop", 37.8135, 0.24, 0.14),
+    ("sx-p11", "tok", 40.9001, 0.26, 0.14),
+    ("sx-p12", "bloop", 43.7401, 0.24, 0.14),
+    ("sx-p13", "tok", 46.3535, 0.26, 0.14),
+    ("sx-p14", "bloop", 48.5201, 0.24, 0.14),
+    ("sx-p15", "tok", 52.5601, 0.26, 0.14),
+    ("sx-notif", "notif-soft", 53.7001, 1.6, 0.12),
 ]
-FLASH = [("fl1", 2.9667, 0.14), ("fl2", 6.8667, 0.08), ("fl3", 12.6667, 0.08), ("fl4", 15.6334, 0.14), ("fl5", 19.9001, 0.08), ("fl6", 22.5001, 0.08), ("fl7", 28.5668, 0.14), ("fl8", 35.6668, 0.08), ("fl9", 38.8001, 0.08), ("fl10", 43.6668, 0.08), ("fl11", 46.4001, 0.14), ("fl12", 48.7001, 0.08)]
+FLASH = [("fl1", 3.8667, 0.14), ("fl2", 7.7667, 0.08), ("fl3", 13.5667, 0.08), ("fl4", 16.5334, 0.14), ("fl5", 20.8001, 0.08), ("fl6", 23.4001, 0.08), ("fl7", 29.4668, 0.14), ("fl8", 36.5668, 0.08), ("fl9", 39.7001, 0.08), ("fl10", 44.5668, 0.08), ("fl11", 47.3001, 0.14), ("fl12", 49.6001, 0.08)]
 MUSIC = os.path.exists(f"{P}/assets/bgm/track.wav")
 
 
