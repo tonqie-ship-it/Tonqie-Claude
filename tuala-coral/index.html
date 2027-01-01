@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .cam video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; z-index: 40; mix-blend-mode: screen;
+        background: radial-gradient(110% 70% at 50% 35%, rgba(255,246,232,1) 0%, rgba(255,240,225,0.5) 50%, rgba(255,240,225,0) 85%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="65.467" data-width="1080" data-height="1920">
+      <div class="cam" id="cam-c01_hook" style="z-index:1">
+        <video id="v-c01_hook" class="clip" src="assets/footage/c01_hook.mp4" data-start="0" data-duration="6.8" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c02_kerusi" style="z-index:2">
+        <video id="v-c02_kerusi" class="clip" src="assets/footage/c02_kerusi.mp4" data-start="6.8" data-duration="3.467" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c03_kering" style="z-index:3">
+        <video id="v-c03_kering" class="clip" src="assets/footage/c03_kering.mp4" data-start="10.267" data-duration="3.233" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c04_tangan" style="z-index:4">
+        <video id="v-c04_tangan" class="clip" src="assets/footage/c04_tangan.mp4" data-start="13.5" data-duration="4.667" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c05_keringtgn" style="z-index:5">
+        <video id="v-c05_keringtgn" class="clip" src="assets/footage/c05_keringtgn.mp4" data-start="18.167" data-duration="2.967" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c06_saiz" style="z-index:6">
+        <video id="v-c06_saiz" class="clip" src="assets/footage/c06_saiz.mp4" data-start="21.133" data-duration="8.833" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c07_dewasa" style="z-index:7">
+        <video id="v-c07_dewasa" class="clip" src="assets/footage/c07_dewasa.mp4" data-start="29.967" data-duration="5.9" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c08_dada" style="z-index:8">
+        <video id="v-c08_dada" class="clip" src="assets/footage/c08_dada.mp4" data-start="35.867" data-duration="3.2" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c09_tips" style="z-index:9">
+        <video id="v-c09_tips" class="clip" src="assets/footage/c09_tips.mp4" data-start="39.067" data-duration="3.567" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c10_basuh" style="z-index:10">
+        <video id="v-c10_basuh" class="clip" src="assets/footage/c10_basuh.mp4" data-start="42.633" data-duration="2.8" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c11_sangkut" style="z-index:11">
+        <video id="v-c11_sangkut" class="clip" src="assets/footage/c11_sangkut.mp4" data-start="45.433" data-duration="5.033" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c12_tebal" style="z-index:12">
+        <video id="v-c12_tebal" class="clip" src="assets/footage/c12_tebal.mp4" data-start="50.467" data-duration="4.6" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c13_promo" style="z-index:13">
+        <video id="v-c13_promo" class="clip" src="assets/footage/c13_promo.mp4" data-start="55.067" data-duration="5.333" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-c14_cta" style="z-index:14">
+        <video id="v-c14_cta" class="clip" src="assets/footage/c14_cta.mp4" data-start="60.4" data-duration="5.067" data-track-index="0" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-x1_lebar" style="z-index:30">
+        <video id="v-x1_lebar" class="clip" src="assets/footage/x1_lebar.mp4" data-start="24.733" data-duration="1.833" data-track-index="1" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-x2_tekstur" style="z-index:30">
+        <video id="v-x2_tekstur" class="clip" src="assets/footage/x2_tekstur.mp4" data-start="50.7" data-duration="2" data-track-index="1" muted playsinline></video>
+      </div>
+      <div class="cam" id="cam-x3_bentang" style="z-index:30">
+        <video id="v-x3_bentang" class="clip" src="assets/footage/x3_bentang.mp4" data-start="57.3" data-duration="2" data-track-index="1" muted playsinline></video>
+      </div>
+      <div id="fl1" class="flash"></div>
+      <div id="fl2" class="flash"></div>
+      <div id="fl3" class="flash"></div>
+      <div id="fl4" class="flash"></div>
+      <div id="fl5" class="flash"></div>
+      <div id="fl6" class="flash"></div>
+      <div id="fl7" class="flash"></div>
+      <div id="fl8" class="flash"></div>
+      <div id="fl9" class="flash"></div>
+      <div id="fl10" class="flash"></div>
+      <div id="fl11" class="flash"></div>
+      <div id="fl12" class="flash"></div>
+      <div id="fl13" class="flash"></div>
+      <div id="overlays" data-composition-id="overlays" data-composition-src="compositions/overlays.html" data-start="0" data-duration="65.467" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:50"></div>
+      <audio id="sx-chime" class="clip" src="assets/sfx/chime-soft.mp3" data-start="0.15" data-duration="2.5" data-volume="0.2" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut0" class="clip" src="assets/sfx/swish.mp3" data-start="6.7" data-duration="0.5" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut1" class="clip" src="assets/sfx/swish.mp3" data-start="10.167" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut2" class="clip" src="assets/sfx/swish.mp3" data-start="13.4" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut3" class="clip" src="assets/sfx/swish.mp3" data-start="18.067" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut4" class="clip" src="assets/sfx/swish.mp3" data-start="21.033" data-duration="0.5" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut5" class="clip" src="assets/sfx/swish.mp3" data-start="29.867" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut6" class="clip" src="assets/sfx/swish.mp3" data-start="35.767" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut7" class="clip" src="assets/sfx/swish.mp3" data-start="38.967" data-duration="0.5" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut8" class="clip" src="assets/sfx/swish.mp3" data-start="42.533" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut9" class="clip" src="assets/sfx/swish.mp3" data-start="45.333" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut10" class="clip" src="assets/sfx/swish.mp3" data-start="50.367" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut11" class="clip" src="assets/sfx/swish.mp3" data-start="54.967" data-duration="0.5" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-cut12" class="clip" src="assets/sfx/swish.mp3" data-start="60.3" data-duration="0.5" data-volume="0.1" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-br0" class="clip" src="assets/sfx/swish.mp3" data-start="24.633" data-duration="0.5" data-volume="0.09" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-br1" class="clip" src="assets/sfx/swish.mp3" data-start="50.6" data-duration="0.5" data-volume="0.09" data-fade-out="0.12" data-track-index="4"></audio>
+      <audio id="sx-br2" class="clip" src="assets/sfx/swish.mp3" data-start="57.2" data-duration="0.5" data-volume="0.09" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p0" class="clip" src="assets/sfx/bloop.mp3" data-start="6.48" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="4"></audio>
+      <audio id="sx-p1" class="clip" src="assets/sfx/tok.mp3" data-start="8.82" data-duration="0.26" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p2" class="clip" src="assets/sfx/bloop.mp3" data-start="12.893" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p3" class="clip" src="assets/sfx/tok.mp3" data-start="16.54" data-duration="0.26" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p4" class="clip" src="assets/sfx/bloop.mp3" data-start="20.587" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p5" class="clip" src="assets/sfx/tok.mp3" data-start="24.713" data-duration="0.26" data-volume="0.14" data-fade-out="0.12" data-track-index="4"></audio>
+      <audio id="sx-p6" class="clip" src="assets/sfx/bloop.mp3" data-start="32.593" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p7" class="clip" src="assets/sfx/tok.mp3" data-start="38.487" data-duration="0.26" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p8" class="clip" src="assets/sfx/bloop.mp3" data-start="41.687" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p9" class="clip" src="assets/sfx/tok.mp3" data-start="44.347" data-duration="0.26" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p10" class="clip" src="assets/sfx/bloop.mp3" data-start="49.167" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p11" class="clip" src="assets/sfx/tok.mp3" data-start="51.9" data-duration="0.26" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p12" class="clip" src="assets/sfx/bloop.mp3" data-start="53.58" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p13" class="clip" src="assets/sfx/tok.mp3" data-start="57.98" data-duration="0.26" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-p14" class="clip" src="assets/sfx/bloop.mp3" data-start="63.433" data-duration="0.24" data-volume="0.14" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="sx-notif" class="clip" src="assets/sfx/notif-soft.mp3" data-start="63.767" data-duration="1.6" data-volume="0.12" data-fade-out="0.12" data-track-index="3"></audio>
+      <audio id="voice" class="clip" src="assets/voice/voice.wav" data-start="0" data-duration="65.467" data-volume="1" data-track-index="8"></audio>
+      <audio id="bgm" class="clip" src="assets/bgm/track.wav" data-start="0" data-duration="65.467" data-volume="0.2" data-fade-in="0.2" data-fade-out="1.2" data-track-index="9"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#cam-c01_hook", { scale: 1.04, transformOrigin: "50% 38%" }, { scale: 1.08, duration: 1.7, ease: "power1.inOut" }, 0);
+      tl.to("#cam-c01_hook", { scale: 1.1, duration: 0.14, ease: "power3.out" }, 1.7);
+      tl.to("#cam-c01_hook", { scale: 1.04, duration: 4.96, ease: "power1.inOut" }, 1.84);
+      tl.fromTo("#cam-c02_kerusi", { scale: 1.14, transformOrigin: "50% 45%" }, { scale: 1.08, duration: 3.467, ease: "power1.inOut" }, 6.8);
+      tl.fromTo("#cam-c03_kering", { scale: 1.04, transformOrigin: "50% 45%" }, { scale: 1.08, duration: 2.647, ease: "power1.inOut" }, 10.267);
+      tl.to("#cam-c03_kering", { scale: 1.1, duration: 0.14, ease: "power3.out" }, 12.913);
+      tl.to("#cam-c03_kering", { scale: 1.04, duration: 0.447, ease: "power1.inOut" }, 13.053);
+      tl.fromTo("#cam-c04_tangan", { scale: 1.14, transformOrigin: "50% 45%" }, { scale: 1.08, duration: 4.667, ease: "power1.inOut" }, 13.5);
+      tl.fromTo("#cam-c05_keringtgn", { scale: 1.04, transformOrigin: "50% 45%" }, { scale: 1.08, duration: 2.44, ease: "power1.inOut" }, 18.167);
+      tl.to("#cam-c05_keringtgn", { scale: 1.1, duration: 0.14, ease: "power3.out" }, 20.607);
+      tl.to("#cam-c05_keringtgn", { scale: 1.04, duration: 0.387, ease: "power1.inOut" }, 20.747);
+      tl.fromTo("#cam-c06_saiz", { scale: 1.14, transformOrigin: "50% 38%" }, { scale: 1.08, duration: 8.833, ease: "power1.inOut" }, 21.133);
+      tl.fromTo("#cam-c07_dewasa", { scale: 1.0, transformOrigin: "50% 38%" }, { scale: 1.06, duration: 5.9, ease: "power1.inOut" }, 29.967);
+      tl.fromTo("#cam-c08_dada", { scale: 1.04, transformOrigin: "50% 38%" }, { scale: 1.08, duration: 2.64, ease: "power1.inOut" }, 35.867);
+      tl.to("#cam-c08_dada", { scale: 1.1, duration: 0.14, ease: "power3.out" }, 38.507);
+      tl.to("#cam-c08_dada", { scale: 1.04, duration: 0.42, ease: "power1.inOut" }, 38.647);
+      tl.fromTo("#cam-c09_tips", { scale: 1.0, transformOrigin: "50% 38%" }, { scale: 1.06, duration: 3.567, ease: "power1.inOut" }, 39.067);
+      tl.fromTo("#cam-c10_basuh", { scale: 1.14, transformOrigin: "50% 38%" }, { scale: 1.08, duration: 2.8, ease: "power1.inOut" }, 42.633);
+      tl.fromTo("#cam-c11_sangkut", { scale: 1.0, transformOrigin: "50% 38%" }, { scale: 1.06, duration: 5.033, ease: "power1.inOut" }, 45.433);
+      tl.fromTo("#cam-c12_tebal", { scale: 1.14, transformOrigin: "50% 38%" }, { scale: 1.08, duration: 4.6, ease: "power1.inOut" }, 50.467);
+      tl.fromTo("#cam-c13_promo", { scale: 1.0, transformOrigin: "50% 38%" }, { scale: 1.06, duration: 5.333, ease: "power1.inOut" }, 55.067);
+      tl.fromTo("#cam-c14_cta", { scale: 1.04, transformOrigin: "50% 38%" }, { scale: 1.08, duration: 3.053, ease: "power1.inOut" }, 60.4);
+      tl.to("#cam-c14_cta", { scale: 1.1, duration: 0.14, ease: "power3.out" }, 63.453);
+      tl.to("#cam-c14_cta", { scale: 1.04, duration: 1.873, ease: "power1.inOut" }, 63.593);
+      tl.fromTo("#cam-x1_lebar", { scale: 1.0, transformOrigin: "50% 50%" }, { scale: 1.08, duration: 1.833, ease: "power1.inOut" }, 24.733);
+      tl.fromTo("#cam-x2_tekstur", { scale: 1.0, transformOrigin: "50% 50%" }, { scale: 1.08, duration: 2, ease: "power1.inOut" }, 50.7);
+      tl.fromTo("#cam-x3_bentang", { scale: 1.0, transformOrigin: "50% 50%" }, { scale: 1.08, duration: 2, ease: "power1.inOut" }, 57.3);
+      tl.fromTo("#fl1", { opacity: 0 }, { opacity: 0.14, duration: 0.06 }, 6.74);
+      tl.to("#fl1", { opacity: 0, duration: 0.35, ease: "power2.in" }, 6.8);
+      tl.fromTo("#fl2", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 10.207);
+      tl.to("#fl2", { opacity: 0, duration: 0.35, ease: "power2.in" }, 10.267);
+      tl.fromTo("#fl3", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 13.44);
+      tl.to("#fl3", { opacity: 0, duration: 0.35, ease: "power2.in" }, 13.5);
+      tl.fromTo("#fl4", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 18.107);
+      tl.to("#fl4", { opacity: 0, duration: 0.35, ease: "power2.in" }, 18.167);
+      tl.fromTo("#fl5", { opacity: 0 }, { opacity: 0.14, duration: 0.06 }, 21.073);
+      tl.to("#fl5", { opacity: 0, duration: 0.35, ease: "power2.in" }, 21.133);
+      tl.fromTo("#fl6", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 29.907);
+      tl.to("#fl6", { opacity: 0, duration: 0.35, ease: "power2.in" }, 29.967);
+      tl.fromTo("#fl7", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 35.807);
+      tl.to("#fl7", { opacity: 0, duration: 0.35, ease: "power2.in" }, 35.867);
+      tl.fromTo("#fl8", { opacity: 0 }, { opacity: 0.14, duration: 0.06 }, 39.007);
+      tl.to("#fl8", { opacity: 0, duration: 0.35, ease: "power2.in" }, 39.067);
+      tl.fromTo("#fl9", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 42.573);
+      tl.to("#fl9", { opacity: 0, duration: 0.35, ease: "power2.in" }, 42.633);
+      tl.fromTo("#fl10", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 45.373);
+      tl.to("#fl10", { opacity: 0, duration: 0.35, ease: "power2.in" }, 45.433);
+      tl.fromTo("#fl11", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 50.407);
+      tl.to("#fl11", { opacity: 0, duration: 0.35, ease: "power2.in" }, 50.467);
+      tl.fromTo("#fl12", { opacity: 0 }, { opacity: 0.14, duration: 0.06 }, 55.007);
+      tl.to("#fl12", { opacity: 0, duration: 0.35, ease: "power2.in" }, 55.067);
+      tl.fromTo("#fl13", { opacity: 0 }, { opacity: 0.08, duration: 0.06 }, 60.34);
+      tl.to("#fl13", { opacity: 0, duration: 0.35, ease: "power2.in" }, 60.4);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

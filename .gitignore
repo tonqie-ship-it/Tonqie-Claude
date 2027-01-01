@@ -126,3 +126,14 @@ rice-cooker/snap/
 rice-cooker/thumbnail/snap/
 rice-cooker/thumbnail/.hyperframes/
 rice-cooker/*-preview.mp4
+
+tuala-coral/assets/footage/
+tuala-coral/assets/bgm/
+tuala-coral/assets/voice/
+tuala-coral/renders/
+tuala-coral/.hyperframes/
+tuala-coral/.transcode-cache/
+tuala-coral/snap/
+tuala-coral/thumbnail/snap/
+tuala-coral/thumbnail/.hyperframes/
+tuala-coral/*-preview.mp4
