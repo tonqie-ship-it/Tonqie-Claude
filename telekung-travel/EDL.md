@@ -20,12 +20,12 @@ Colour: no grade, the original colours.
 | c09_lycra | w05 | 11.7333–14.8667 | 35.6668 | 3.1333 | "tengok kain jenis lycra, jadi sangat selesa tau" |
 | c10_border | w06 | 0.6–5.4667 | 38.8001 | 4.8667 | "hujung dia pula borderless keliling. Serius memang cantik" |
 | c11_terbang | w04 | 0.9333–3.6667 | 43.6668 | 2.7333 | "lagi satu korang, ya ini kan dia anti terbang ya" |
-| c12_cari | w01 | 0.0–4.0 | 46.4001 | 4.0 | "korang yang tengah cari telekung travel, boleh dapatkan" |
-| c13_cta | w01 | 4.9–10.7 | 50.4001 | 5.8 | "telekung daripada Hiqmah ni, buat pilihan warna, tengok sendiri tau korang dapat harga berapa" |
+| c12_cari | w01 | 0.0–2.3 | 46.4001 | 2.3 | "korang yang tengah cari telekung travel," |
+| c13_cta | w01 | 4.9–10.7 | 48.7001 | 5.8 | "boleh dapatkan telekung daripada Hiqmah ni, buat pilihan warna, tengok sendiri tau korang dapat harga berapa" |
 
-Total 56.2 s. Left out: w05's repeated "bahagian muka pula awning dia ni" (8.7–11.0), w07's dangling "lepas tu.." (9.3–10.1), pauses.
-Cutaways (muted, over her voice; each covers a cut inside one take): x1_handbag w02 1.0–3.5 (into a handbag) across c05/c06; x2_kain w03 4.0–6.5
-(the telekung laid flat) across c08/c09; x3_lipat w03 12.0–44.0 squeezed into 3.6 s (~8.9x timelapse of the whole fold into the pouch) across c12/c13.
+Total 54.5 s. Left out: the first try "boleh dapatkan telekung daripada.." in w01 (2.3–4.9, she restarts it), w05's repeated "bahagian muka pula awning dia ni" (8.7–11.0), w07's dangling "lepas tu.." (9.3–10.1), pauses.
+Cutaways (muted, over her voice; each covers a cut inside one take): x1_handbag w02 1.0–3.5 (into a handbag) across c05/c06;
+(x2_kain, the fabric over c08/c09 at 35 s, removed at the user's request); x3_lipat w03 12.0–44.0 squeezed into 3.6 s (~8.9x timelapse of the whole fold into the pouch) across c12/c13.
 Text: her face sits high and the pouch fills the middle, so there is no persistent title; the hook and one pill at a time sit at y 300–365
 over the hijab crown. Brand on screen as printed on the label, "Hiqmah" (she says "Hikmah"); the model name she says ("Nour Travelite 2.0",
 Whisper also heard "Note Travel Light") is left off screen. "Awning" (the face brim) as she says it.

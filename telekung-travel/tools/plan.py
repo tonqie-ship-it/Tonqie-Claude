@@ -7,14 +7,13 @@ def r(x): return round(x, 4)
 clips=[("c01_hook",3.0,2.9667,"HAND"),("c02_set",1.3,3.9,"FACE"),("c03_ruang",0.3,5.8,"FACE"),("c04_tinggal",0.3,2.9667,"FACE"),
  ("c05_nour",0.6,4.2667,"HAND"),("c06_tapak",5.9,2.6,"HAND"),("c07_ringan",0.7,6.0667,"HAND"),("c08_material",0.366667,7.1,"FACE"),
  ("c09_lycra",11.733333,3.1333,"FACE"),("c10_border",0.6,4.8667,"FACE"),("c11_terbang",0.933333,2.7333,"FACE"),
- ("c12_cari",0.0,4.0,"HAND"),("c13_cta",4.9,5.8,"HAND")]
+ ("c12_cari",0.0,2.3,"HAND"),("c13_cta",4.9,5.8,"HAND")]
 t=0; st={}; src={}; lines=[]
 for cid,si,du,org in clips:
     st[cid]=r(t); src[cid]=si; lines.append(f'    ("{cid}", {r(t)}, {du}, {org}),'); t+=du
 TOTAL=r(t)
 def o(cid,s): return r(st[cid]+s-src[cid])
 broll=[("x1_handbag",r(st["c06_tapak"]-1.6),2.5,'"... daripada Hiqmah" into "korang tengok eh" (covers the cut inside w07)'),
- ("x2_kain",r(st["c09_lycra"]-0.7),2.5,'"awning dia ni" into "tengok kain jenis lycra" (covers the cut inside w05)'),
  ("x3_lipat",r(st["c13_cta"]-1.0),3.6,'timelapse of the fold, ~8.9x: "boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)')]
 B="\n".join(f'    ("{b}", {s}, {d}, FOOD),  # {c}' for b,s,d,c in broll)
 e=lambda c:r(st[c]+0.25); end=lambda c:r(st[c]-0.2)

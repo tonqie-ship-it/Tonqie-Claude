@@ -20,14 +20,13 @@ CLIPS = [  # id, out start, dur, origin   (source times in tools/cut.sh and EDL.
     ("c09_lycra", 35.6668, 3.1333, FACE),
     ("c10_border", 38.8001, 4.8667, FACE),
     ("c11_terbang", 43.6668, 2.7333, FACE),
-    ("c12_cari", 46.4001, 4.0, HAND),
-    ("c13_cta", 50.4001, 5.8, HAND),
+    ("c12_cari", 46.4001, 2.3, HAND),
+    ("c13_cta", 48.7001, 5.8, HAND),
 ]
-TOTAL = 56.2001
+TOTAL = 54.5001
 BROLL = [  # cutaways over her voice, each on what she is saying
     ("x1_handbag", 18.3001, 2.5, FOOD),  # "... daripada Hiqmah" into "korang tengok eh" (covers the cut inside w07)
-    ("x2_kain", 34.9668, 2.5, FOOD),  # "awning dia ni" into "tengok kain jenis lycra" (covers the cut inside w05)
-    ("x3_lipat", 49.4001, 3.6, FOOD),  # timelapse of the fold, ~8.9x: "boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)
+    ("x3_lipat", 47.7001, 3.6, FOOD),  # timelapse of the fold, ~8.9x: "boleh dapatkan" into "telekung daripada Hiqmah ni" (covers the cut inside w01)
 ]
 SNAPS = [("c01_hook", 2.46, 1.1), ("c06_tapak", 21.2601, 1.1), ("c07_ringan", 24.8801, 1.1), ("c11_terbang", 45.4735, 1.1)]  # "ada apa", "tapak tangan", "230 gram", "anti terbang"
 SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
@@ -43,10 +42,9 @@ SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
     ("sx-cut8", "swish", 38.7001, 0.5, 0.1),
     ("sx-cut9", "swish", 43.5668, 0.5, 0.1),
     ("sx-cut10", "swish", 46.3001, 0.5, 0.14),
-    ("sx-cut11", "swish", 50.3001, 0.5, 0.1),
+    ("sx-cut11", "swish", 48.6001, 0.5, 0.1),
     ("sx-br0", "swish", 18.2001, 0.5, 0.09),
-    ("sx-br1", "swish", 34.8668, 0.5, 0.09),
-    ("sx-br2", "swish", 49.3001, 0.5, 0.09),
+    ("sx-br1", "swish", 47.6001, 0.5, 0.09),
     ("sx-p0", "bloop", 4.0067, 0.24, 0.14),
     ("sx-p1", "tok", 9.7067, 0.26, 0.14),
     ("sx-p2", "bloop", 11.8067, 0.24, 0.14),
@@ -62,10 +60,10 @@ SFX = [  # id, file, start, dur, vol  -- the soft set (tools/sfx.py), kept low
     ("sx-p12", "bloop", 42.8401, 0.24, 0.14),
     ("sx-p13", "tok", 45.4535, 0.26, 0.14),
     ("sx-p14", "bloop", 47.6201, 0.24, 0.14),
-    ("sx-p15", "tok", 53.3601, 0.26, 0.14),
-    ("sx-notif", "notif-soft", 54.5001, 1.6, 0.12),
+    ("sx-p15", "tok", 51.6601, 0.26, 0.14),
+    ("sx-notif", "notif-soft", 52.8001, 1.6, 0.12),
 ]
-FLASH = [("fl1", 2.9667, 0.14), ("fl2", 6.8667, 0.08), ("fl3", 12.6667, 0.08), ("fl4", 15.6334, 0.14), ("fl5", 19.9001, 0.08), ("fl6", 22.5001, 0.08), ("fl7", 28.5668, 0.14), ("fl8", 35.6668, 0.08), ("fl9", 38.8001, 0.08), ("fl10", 43.6668, 0.08), ("fl11", 46.4001, 0.14), ("fl12", 50.4001, 0.08)]
+FLASH = [("fl1", 2.9667, 0.14), ("fl2", 6.8667, 0.08), ("fl3", 12.6667, 0.08), ("fl4", 15.6334, 0.14), ("fl5", 19.9001, 0.08), ("fl6", 22.5001, 0.08), ("fl7", 28.5668, 0.14), ("fl8", 35.6668, 0.08), ("fl9", 38.8001, 0.08), ("fl10", 43.6668, 0.08), ("fl11", 46.4001, 0.14), ("fl12", 48.7001, 0.08)]
 MUSIC = os.path.exists(f"{P}/assets/bgm/track.wav")
 
 

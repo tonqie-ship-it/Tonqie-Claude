@@ -28,7 +28,7 @@
   </style>
 
   <div id="root" data-composition-id="overlays" data-width="1080" data-height="1920" data-layout-allow-overlap>
-    <div id="o-scrim" class="ov clip" data-start="0" data-duration="56.2" data-track-index="3"><div id="scrim" class="scrim"></div></div>
+    <div id="o-scrim" class="ov clip" data-start="0" data-duration="54.5" data-track-index="3"><div id="scrim" class="scrim"></div></div>
     <!-- HOOK: "korang teka dalam beg kecil ni ada apa?" -->
     <div id="o-hook" class="ov clip" data-start="0.05" data-duration="2.85" data-track-index="0">
       <div class="hk"><span id="hk-s" class="hk-s">DALAM BEG KECIL NI</span><span id="hk-b" class="hk-b">ada apa?</span></div>
@@ -49,8 +49,8 @@
     <div id="o-s12" class="ov clip" data-start="39" data-duration="3.56" data-track-index="2"><div class="sp up"><span id="s12">hujung · <b>borderless</b> keliling</span></div></div>
     <div id="o-s13" class="ov clip" data-start="42.53" data-duration="2.033" data-track-index="2"><div class="sp up"><span id="s13">serius <b>memang cantik</b></span></div></div>
     <div id="o-s14" class="ov clip" data-start="44.534" data-duration="2.097" data-track-index="2"><div class="sp up"><span id="s14">dia <b>anti terbang</b></span></div></div>
-    <div id="o-s15" class="ov clip" data-start="46.6" data-duration="3.88" data-track-index="2"><div class="sp up"><span id="s15">tengah cari <b>telekung travel</b>?</span></div></div>
-    <div id="o-s16" class="ov clip" data-start="50.45" data-duration="5.75" data-track-index="2"><div class="sp up"><span id="s16">buat pilihan <b>warna</b></span></div></div>
+    <div id="o-s15" class="ov clip" data-start="46.6" data-duration="2.18" data-track-index="2"><div class="sp up"><span id="s15">tengah cari <b>telekung travel</b>?</span></div></div>
+    <div id="o-s16" class="ov clip" data-start="48.75" data-duration="5.75" data-track-index="2"><div class="sp up"><span id="s16">buat pilihan <b>warna</b></span></div></div>
   </div>
 
   <script>
@@ -103,10 +103,10 @@
     tl.to("#s14", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 46.2);
     tl.to("#s14", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 45.474);
     tl.fromTo("#s15", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 46.65);
-    tl.to("#s15", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 50.2);
+    tl.to("#s15", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 48.5);
     tl.to("#s15", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 47.64);
-    tl.fromTo("#s16", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 50.5);
-    tl.to("#s16", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 53.38);
+    tl.fromTo("#s16", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 48.8);
+    tl.to("#s16", { scale: 1.08, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1 }, 51.68);
 
     window.__timelines["overlays"] = tl;
   </script>

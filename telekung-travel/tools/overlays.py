@@ -1,6 +1,6 @@
 import sys
 P = sys.argv[1]  # usage: python3 -I tools/overlays.py <project> <skill>/templates/overlays_aesthetic.html
-TOTAL = 56.2001
+TOTAL = 54.5001
 TITLE_START = 3.9
 # id, start, end(out tween time or None = hold), html, pulse time   (only what she says on camera)
 PILLS = [
@@ -18,8 +18,8 @@ PILLS = [
     ("s12", 39.0501, 42.3801, "hujung · <b>borderless</b> keliling", 40.0201),
     ("s13", 42.5801, 44.4335, "serius <b>memang cantik</b>", 42.8601),
     ("s14", 44.5835, 46.2001, "dia <b>anti terbang</b>", 45.4735),
-    ("s15", 46.6501, 50.2001, "tengah cari <b>telekung travel</b>?", 47.6401),
-    ("s16", 50.5001, None, "buat pilihan <b>warna</b>", 53.3801),
+    ("s15", 46.6501, 48.5001, "tengah cari <b>telekung travel</b>?", 47.6401),
+    ("s16", 48.8001, None, "buat pilihan <b>warna</b>", 51.6801),
 ]
 def r(x): return f"{x:.3f}".rstrip("0").rstrip(".")
 # Her face sits high in every take and the pouch fills the middle: no persistent title, one small pill at a time at y 318, over the hijab crown.

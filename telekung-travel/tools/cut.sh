@@ -2,7 +2,7 @@
 # Telekung travel in a small pouch: twelve DJI takes (60p HEVC 1728x3072), cut to 30p 1080x1920, muted; her voice is one continuous track
 # from the same ranges. Order: hook "korang teka dalam beg kecil ni ada apa?", "telekung satu set", the problem (a normal telekung takes space,
 # gets left behind), the product (palm-sized, 230 g, hook), material, border, anti-terbang, CTA. Left out: the repeated "bahagian muka pula
-# awning dia ni", the dangling "lepas tu..", and pauses. w02 (into the handbag) and w03 (fabric, folding) have no usable speech: cutaways only,
+# awning dia ni", the dangling "lepas tu..", the first try of "boleh dapatkan telekung daripada.." in w01 (2.3-4.9, she restarts it), and pauses. w02 (into the handbag) and w03 (fabric, folding) have no usable speech: cutaways only,
 # each over her voice, and each covers a cut inside one take so the picture does not jump. No colour grade. Times are source seconds.
 S=/tmp/claude-0/s/374207696616/scratchpad/f19/src
 W01=$S/w01_154705.mov; W02=$S/w02_154743.mov; W03=$S/w03_154808.mov; W04=$S/w04_154925.mov; W05=$S/w05_154947a.mov; W06=$S/w06_154947b.mov
@@ -30,13 +30,12 @@ c08_material W05 0.366667 7.466667
 c09_lycra W05 11.733333 14.866667
 c10_border W06 0.6 5.466667
 c11_terbang W04 0.933333 3.666667
-c12_cari W01 0.0 4.0
+c12_cari W01 0.0 2.3
 c13_cta W01 4.9 10.7"
 if [ -z "$ONLY_VOICE" ]; then
 while read n s a b; do cut $n ${!s} $a $b; done <<< "$TALK"
 # cutaways (muted, over her voice)
 cut x1_handbag $W02 1.0 3.5     # pouch goes into a handbag, over the join c05/c06 ("besar tapak tangan je")
-cut x2_kain    $W03 4.0 6.5     # the telekung laid flat, over the join c08/c09 ("nylon korea ... lycra")
 fast x3_lipat  $W03 12.0 44.0 3.6   # the whole fold into the pouch at ~8.9x, over the join c12/c13 ("boleh dapatkan telekung ...")
 cut x4_zip     $W02 4.5 7.0     # zipping the handbag shut, over "makan ruang ... tak muat" (spare)
 fi
