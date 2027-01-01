@@ -1,7 +1,7 @@
 # Tuala mandi coral fleece — edit decision list
 
 Sources (Drive folder, five DJI exports, 1728x3072 60p HEVC): v1 153916 (8.4 s), v2 153924 (43.6 s), v3 154013 (10.1 s), v4 154022 (13.6 s),
-v5 154033 (33.1 s). All cut to 30p 1080x1920, muted; the voice is one track from the same ranges (highpass, light denoise, compressor, +5 dB).
+v5 154033 (33.1 s). All cut to 30p 1080x1920, muted; the voice is one track from the same ranges (highpass, RNNoise speech denoiser for the rain, compressor, +5 dB).
 Colour: no grade, the original colours (user: "color original footage jangan grading").
 
 | clip | source | src in–out (s) | out start | dur | she says |

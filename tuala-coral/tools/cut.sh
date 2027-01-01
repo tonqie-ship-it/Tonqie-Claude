@@ -26,11 +26,17 @@ c11_sangkut V5 9.266667 14.3
 c12_tebal V5 15.966667 20.566667
 c13_promo V5 21.066667 26.4
 c14_cta V5 26.966667 32.033333"
+if [ -z "$ONLY_VOICE" ]; then
 while read n s a b; do cut $n ${!s} $a $b; done <<< "$TALK"
 # cutaways (muted, over her voice)
 cut x2_tekstur $V4 6.0 8.0          # close-up of the pile, over "tebal sangat tak, nipis sangat pun tak"
 cut x3_bentang $V5 10.0 12.0        # towel held open, over the promo
-# voice
+fi
+# voice clean-up (user: "cleankan sound suara"): RNNoise speech denoiser takes out the rain; pauses went from -39 to -47 dB RMS, speech kept at
+# -14 LUFS, and a re-transcription heard the words at least as clearly. Model: GregorR/rnnoise-models, somnolent-hogwash (sh.rnnn), downloaded here.
+RNN=/tmp/claude-0/s/374207696616/scratchpad/f18/sh.rnnn
+[ -f $RNN ] || curl -sSL -o $RNN https://raw.githubusercontent.com/GregorR/rnnoise-models/master/somnolent-hogwash-2018-09-01/sh.rnnn
+# voice (ONLY_VOICE=1 skips the picture; VCHAIN / VOUT override the clean-up chain and output for tests)
 IN=""; FC=""; L=""; i=0
 while read n s a b; do IN="$IN -i ${!s}"; FC="$FC[$i:a]atrim=$a:$b,asetpts=N/SR/TB,afade=t=in:d=0.015,afade=t=out:st=$(python3 -c "print(f'{$b-$a-0.015:.6f}')"):d=0.015[a$i];"; L="$L[a$i]"; i=$((i+1)); done <<< "$TALK"
-ffmpeg -nostdin -v error -y $IN -vn -filter_complex "${FC}${L}concat=n=$i:v=0:a=1,highpass=f=80,afftdn=nf=-25,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=80,volume=5dB,alimiter=limit=0.84,aresample=48000" -ac 2 $D/voice/voice.wav && echo "voice $(ffprobe -v error -show_entries format=duration -of csv=p=0 $D/voice/voice.wav)"
+ffmpeg -nostdin -v error -y $IN -vn -filter_complex "${FC}${L}concat=n=$i:v=0:a=1,${VCHAIN:-highpass=f=90,arnndn=m=$RNN:mix=1,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=80,volume=5dB,alimiter=limit=0.84},aresample=48000" -ac 2 ${VOUT:-$D/voice/voice.wav} && echo "voice $(ffprobe -v error -show_entries format=duration -of csv=p=0 ${VOUT:-$D/voice/voice.wav})"
